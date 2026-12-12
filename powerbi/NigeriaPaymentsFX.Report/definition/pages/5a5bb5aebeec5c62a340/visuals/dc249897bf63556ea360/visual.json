@@ -1,0 +1,324 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "dc249897bf63556ea360",
+  "position": {
+    "x": 20,
+    "y": 426,
+    "z": 4000,
+    "width": 820,
+    "height": 254,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "decomposition_total"
+                    }
+                  },
+                  "Property": "period"
+                }
+              },
+              "queryRef": "decomposition_total.period",
+              "nativeQueryRef": "period",
+              "displayName": "Period"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "decomposition_total"
+                        }
+                      },
+                      "Property": "nominal_mult"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(decomposition_total.nominal_mult)",
+              "nativeQueryRef": "Sum of nominal_mult",
+              "displayName": "Nominal"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "decomposition_total"
+                        }
+                      },
+                      "Property": "volume_mult"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(decomposition_total.volume_mult)",
+              "nativeQueryRef": "Sum of volume_mult",
+              "displayName": "Volume"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "decomposition_total"
+                        }
+                      },
+                      "Property": "real_ticket_mult"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(decomposition_total.real_ticket_mult)",
+              "nativeQueryRef": "Sum of real_ticket_mult",
+              "displayName": "Real ticket"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "decomposition_total"
+                        }
+                      },
+                      "Property": "inflation_mult"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(decomposition_total.inflation_mult)",
+              "nativeQueryRef": "Sum of inflation_mult",
+              "displayName": "Inflation"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "decomposition_total"
+                        }
+                      },
+                      "Property": "real_mult"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(decomposition_total.real_mult)",
+              "nativeQueryRef": "Sum of real_mult",
+              "displayName": "Real value"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "decomposition_total"
+                        }
+                      },
+                      "Property": "fx_mult"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(decomposition_total.fx_mult)",
+              "nativeQueryRef": "Sum of fx_mult",
+              "displayName": "FX (NGN per USD)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "decomposition_total"
+                        }
+                      },
+                      "Property": "usd_mult"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(decomposition_total.usd_mult)",
+              "nativeQueryRef": "Sum of usd_mult",
+              "displayName": "USD value"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "decomposition_total"
+                  }
+                },
+                "Property": "period"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Growth multipliers (Nominal = Volume x Real ticket x Inflation)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2937'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E7EB'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

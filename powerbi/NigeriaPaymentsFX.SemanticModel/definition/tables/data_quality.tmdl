@@ -1,0 +1,70 @@
+table data_quality
+	lineageTag: 871da90e-0aa6-5bb7-9147-d3f964c96fc2
+
+	column check_id
+		dataType: string
+		lineageTag: 10cf660c-5bbd-5b64-9a0a-18a2c964099e
+		summarizeBy: none
+		sourceColumn: check_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column layer
+		dataType: string
+		lineageTag: e5f19376-b256-5c54-8407-3eab6984aa5f
+		summarizeBy: none
+		sourceColumn: layer
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity
+		dataType: string
+		lineageTag: 026ab28d-4240-51f9-b85e-47dd377e5f15
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 21a66293-9621-5aac-bc54-7601ea07b33a
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column observed
+		dataType: string
+		lineageTag: 5e521c54-5370-51bf-a89a-df7a5c37f6bb
+		summarizeBy: none
+		sourceColumn: observed
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected
+		dataType: string
+		lineageTag: bdf9f5e9-fe86-5a44-958c-0f529dbdbf66
+		summarizeBy: none
+		sourceColumn: expected
+
+		annotation SummarizationSetBy = Automatic
+
+	column detail
+		dataType: string
+		lineageTag: 17f6bf23-39ed-5e35-805d-1d15f4a941dc
+		summarizeBy: none
+		sourceColumn: detail
+
+		annotation SummarizationSetBy = Automatic
+
+	partition data_quality = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CsvFolder & "\data_quality.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"check_id", type text}, {"layer", type text}, {"severity", type text}, {"status", type text}, {"observed", type text}, {"expected", type text}, {"detail", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

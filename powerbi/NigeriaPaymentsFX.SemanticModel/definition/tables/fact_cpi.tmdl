@@ -1,0 +1,66 @@
+table fact_cpi
+	lineageTag: dc7f9151-a77b-5b42-85e2-d913fd8c7a61
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: 21545775-290d-5f5a-bb2f-e4de67690422
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpi_series
+		dataType: string
+		lineageTag: c0dfdaea-624c-5b24-808e-69d7f066b7e8
+		summarizeBy: none
+		sourceColumn: cpi_series
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpi_index_2024
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e2437211-b90a-5573-8250-05dc0e708980
+		summarizeBy: none
+		sourceColumn: cpi_index_2024
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpi_source
+		dataType: string
+		lineageTag: 14fcf794-84e8-52c0-a8cb-09d39a530c55
+		summarizeBy: none
+		sourceColumn: cpi_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column yoy_pct_published
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 03ae20bb-5474-58bd-a844-058257cac1a8
+		summarizeBy: none
+		sourceColumn: yoy_pct_published
+
+		annotation SummarizationSetBy = Automatic
+
+	column raw_file_id
+		dataType: int64
+		isHidden
+		lineageTag: 790b2a1d-6556-5bd7-b2f3-c32517776b39
+		summarizeBy: none
+		sourceColumn: raw_file_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_cpi = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CsvFolder & "\fact_cpi.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date_key", Int64.Type}, {"cpi_series", type text}, {"cpi_index_2024", type number}, {"cpi_source", type text}, {"yoy_pct_published", type number}, {"raw_file_id", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
