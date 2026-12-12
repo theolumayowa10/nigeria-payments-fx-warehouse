@@ -153,7 +153,10 @@ def parse_workbook(path: Path, *, raw_file_id: int, vintage: str | None) -> QsbP
         found = find_tables(wb)
         for code in TABLES:
             if code not in found:
-                out.warnings.append(dict(code="table_not_found", location=path.name, detail=code))
+                # Older vintages can predate a table (C.1.1b, CPI 2024=100, first appears in 2025 bulletins).
+                # Only the latest vintage feeds the warehouse, so this matters only if it is the latest file.
+                out.warnings.append(dict(code="table_not_found", location=path.name,
+                                         detail=f"{code} not in vintage {vintage or '?'}"))
         for code, (sheet, title_idx, title) in found.items():
             rows = list(wb[sheet].iter_rows(values_only=True))
             r = parse_sheet(rows, table_code=code, sheet_name=sheet, title_idx=title_idx, title=title,
