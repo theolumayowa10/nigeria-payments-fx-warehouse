@@ -1,0 +1,72 @@
+name: CI
+
+# Runs on every push and pull request. CI cannot reach cbn.gov.ng or nigerianstat.gov.ng either,
+# so nothing here downloads data: the tests run on the committed fixtures, which are byte-identical
+# captures (JSON, HTML) or cell-by-cell dumps (Excel) of the real files.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: tests (SQLite, Python ${{ matrix.python }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.10", "3.13"]
+        include:
+          - os: windows-latest     # the project is developed on Windows with Anaconda
+            python: "3.12"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: python -m pytest -q
+
+  postgres:
+    name: PostgreSQL ${{ matrix.pg }} parity
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pg: ["13", "17"]
+    services:
+      postgres:
+        image: postgres:${{ matrix.pg }}
+        env:
+          POSTGRES_USER: ngpay
+          POSTGRES_PASSWORD: ngpay
+          POSTGRES_DB: ngpay
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ngpay"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      NGPAY_PG_DSN: postgresql://ngpay:ngpay@localhost:5432/ngpay
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev,postgres]"
+      # Builds the warehouse on PostgreSQL from the fixture landing data and compares every
+      # table and view, the headline totals and the Power BI export with the SQLite build.
+      - name: PostgreSQL parity tests (must run, not skip)
+        shell: bash   # -eo pipefail
+        run: |
+          python -m pytest -q tests/test_postgres.py -rs | tee out.txt
+          ! grep -q skipped out.txt
+      - name: CLI end to end on PostgreSQL (build, then compare with the SQLite build)
+        shell: bash
+        run: python ci/pg_cli_smoke.py

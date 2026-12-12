@@ -11,11 +11,11 @@ SELECT d.date_key, d.period_month, d.year, d.quarter, d.is_core_window, d.fx_reg
        f.value_ngn,
        cpi.cpi_index_2024,
        cpi.cpi_source,
-       f.value_ngn * 100.0 / cpi.cpi_index_2024 AS value_ngn_real_2024,  -- in average-2024 naira
+       f.value_ngn * 100.0 / NULLIF(cpi.cpi_index_2024, 0) AS value_ngn_real_2024,  -- in average-2024 naira
        fx.usd_ngn_avg,
        fx.fx_window,
-       f.value_ngn / fx.usd_ngn_avg          AS value_usd,              -- at the month's average primary rate
-       CASE WHEN f.volume > 0 THEN f.value_ngn / f.volume END AS avg_ticket_ngn,
+       f.value_ngn / NULLIF(fx.usd_ngn_avg, 0)          AS value_usd,              -- at the month's average primary rate
+       CASE WHEN f.volume > 0 THEN f.value_ngn / NULLIF(f.volume, 0) END AS avg_ticket_ngn,
        f.source_cell, f.vintage
 FROM fact_payments f
 JOIN dim_date d    ON d.date_key = f.date_key
@@ -31,6 +31,7 @@ SELECT date_key, period_month, year,
        SUM(value_ngn_real_2024) AS value_ngn_real_2024, SUM(value_usd) AS value_usd,
        COUNT(*) AS channels_reported,
        GROUP_CONCAT(channel_code, ',') AS channels
-FROM mart_payments_monthly
-WHERE in_core_total = 1 AND is_core_window = 1
+FROM (SELECT * FROM mart_payments_monthly
+      WHERE in_core_total = 1 AND is_core_window = 1
+      ORDER BY date_key, channel_code) o  -- ordered input keeps the channel list stable on both engines
 GROUP BY date_key, period_month, year;

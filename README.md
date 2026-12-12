@@ -1,5 +1,7 @@
 # Nigeria Payments & FX Warehouse
 
+[![CI](https://github.com/theolumayowa10/nigeria-payments-fx-warehouse/actions/workflows/ci.yml/badge.svg)](https://github.com/theolumayowa10/nigeria-payments-fx-warehouse/actions/workflows/ci.yml)
+
 **Business question:** after adjusting for inflation and naira devaluation, how have Nigerian payment volumes,
 values and channel mix (NIP, POS, mobile, web, ATM, cheque) really changed?
 
@@ -27,7 +29,7 @@ flowchart LR
         R[(raw store<br/>write-once, SHA-256)]
         L[(land_* tables<br/>one row per published cell)]
     end
-    subgraph WH[SQL warehouse, SQLite]
+    subgraph WH[SQL warehouse: SQLite, or PostgreSQL]
         S[stg_* staging<br/>typed, latest vintage, de-duplicated]
         F[dim_* / fact_*<br/>channel regimes, CPI splice]
         M[mart_* and an_* views<br/>real, USD, YoY, rolling, share]
@@ -105,8 +107,45 @@ python -m ngpay analyze         # export the an_* views to CSV and print the hea
 python -m ngpay decompose       # print the decomposition and draw the chart
 python -m ngpay export-powerbi  # refresh exports/powerbi/
 python -m ngpay status          # what was landed, row counts, parser warnings
-pytest                          # 68 tests on fixtures captured from the real files
+pytest                          # 68 tests on fixtures captured from the real files (+4 PostgreSQL tests)
 ```
+
+### Optional: PostgreSQL warehouse
+
+SQLite is the default because it needs no server. To build the same warehouse in PostgreSQL (13 or later):
+
+```bash
+pip install -e ".[postgres]"
+export NGPAY_PG_DSN="postgresql://user:password@localhost:5432/ngpay"   # Windows: set NGPAY_PG_DSN=...
+python -m ngpay --backend postgres build            # copies landing into schema "ngpay", runs sql/00..60
+python -m ngpay --backend postgres analyze          # analyze / decompose / export-powerbi read from PostgreSQL
+python -m ngpay compare-backends                    # every table and view must match the SQLite build
+```
+
+How it works, and why:
+
+- **One set of SQL files for both engines.** The SQL avoids engine-specific functions (for example, `dim_date` is
+  generated from an integer month counter instead of SQLite's `strftime` or PostgreSQL's `generate_series`). The two
+  functions PostgreSQL lacks, `round(double, int)` and `group_concat`, are added as small functions in the schema.
+  Maintaining two copies of 900 lines of SQL would let them drift apart.
+- **Landing stays in SQLite; the warehouse is rebuilt in PostgreSQL** by copying the landing tables, then running
+  the layers in one transaction inside a freshly recreated schema. A failed build leaves the previous one intact.
+- **Proved, not assumed.** `compare-backends` (and the CI job) compares all 42 warehouse tables and views row by
+  row, to a relative tolerance of 1e-9, plus the Power BI export. On the real data all 42 are identical. The only
+  difference is the wording of data quality messages, which embed formatted numbers (`1398.0` vs `1398`).
+- Every denominator is wrapped in `NULLIF(…, 0)`: SQLite quietly returns NULL on division by zero, PostgreSQL stops
+  with an error, and this keeps both returning NULL.
+
+### Continuous integration
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push and pull request:
+
+- the test suite on Ubuntu with Python 3.10 and 3.13, and on Windows with Python 3.12;
+- PostgreSQL 13 and 17 service containers: the parity tests, then the CLI end to end
+  ([`ci/pg_cli_smoke.py`](ci/pg_cli_smoke.py): land the fixtures, parse, build on both engines, compare, export).
+
+CI cannot reach the CBN or NBS sites either, so it never downloads anything. It tests against the committed
+fixtures, which are byte-identical captures (JSON, HTML) or cell-by-cell dumps (Excel) of the real files.
 
 The machine running `fetch` must reach `www.cbn.gov.ng` and `microdata.nigerianstat.gov.ng`. If it can't, download
 the files in a browser and register them with
@@ -116,9 +155,10 @@ the files in a browser and register them with
 
 | Path | What it is |
 |---|---|
-| `src/ngpay/` | ETL (fetch, raw store, parsers, landing), warehouse runner, analysis export, decomposition, Power BI export |
+| `src/ngpay/` | ETL (fetch, raw store, parsers, landing), warehouse runner, PostgreSQL backend, analysis export, decomposition, Power BI export |
 | `sql/00…60_*.sql` | reference mappings, staging, core, marts, data quality, reconciliation, analysis views |
-| `tests/` | 68 pytest tests; fixtures are byte-identical captures or cell dumps of the real files |
+| `tests/` | 72 pytest tests (4 need PostgreSQL); fixtures are byte-identical captures or cell dumps of the real files |
+| `.github/workflows/`, `ci/` | CI: tests on every push, PostgreSQL parity and CLI end-to-end check |
 | `exports/powerbi/` | [Power BI-ready star schema](exports/powerbi/README.md), DAX measures, data dictionary, manifest |
 | `docs/` | one write-up per step, plus the [findings](docs/findings.md) |
 

@@ -17,6 +17,8 @@ dependencies = [
 [project.optional-dependencies]
 legacy = ["xlrd>=2.0"]   # only for pre-2015 .xls bulletin vintages
 dev = ["pytest>=7"]
+postgres = ["psycopg[binary]>=3.1"]   # optional PostgreSQL warehouse backend
+charts = ["matplotlib>=3.7"]          # optional Step 5 chart
 
 [project.scripts]
 ngpay = "ngpay.cli:main"

@@ -7,15 +7,23 @@ import csv
 import sqlite3
 from pathlib import Path
 
-VIEWS = ["an_core_total_annual", "an_core_total_monthly", "an_channel_annual", "an_channel_mix_shift",
-         "an_channel_monthly", "an_value_by_basis", "an_fx_monthly"]
+# view -> ORDER BY, so the CSVs are identical whichever database engine produced them
+VIEWS = {
+    "an_core_total_annual": "year",
+    "an_core_total_monthly": "date_key",
+    "an_channel_annual": "year, channel_code, regime_code",
+    "an_channel_mix_shift": "channel_code",
+    "an_channel_monthly": "date_key, channel_code, regime_code",
+    "an_value_by_basis": "date_key, channel_code, regime_code, value_basis",
+    "an_fx_monthly": "date_key",
+}
 
 
 def export_csv(con: sqlite3.Connection, out_dir: Path) -> dict[str, int]:
     out_dir.mkdir(parents=True, exist_ok=True)
     counts = {}
-    for v in VIEWS:
-        cur = con.execute(f"SELECT * FROM {v}")
+    for v, order in VIEWS.items():
+        cur = con.execute(f"SELECT * FROM {v} ORDER BY {order}")
         cols = [d[0] for d in cur.description]
         rows = cur.fetchall()
         with open(out_dir / f"{v}.csv", "w", newline="", encoding="utf-8") as fh:

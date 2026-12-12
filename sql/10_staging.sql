@@ -51,7 +51,7 @@ FROM land_qsb_cell c
 JOIN stg_qsb_latest_file f ON f.raw_file_id = c.raw_file_id
 WHERE c.table_code = 'D13' AND c.row_kind = 'period'
 GROUP BY 1, 2, c.raw_file_id, c.vintage
-HAVING usd_ngn_avg IS NOT NULL OR usd_ngn_eop IS NOT NULL;
+HAVING MAX(CASE WHEN TRIM(c.header_1_raw) IN ('Monthly Averages', 'End-Period') THEN c.value_num END) IS NOT NULL;
 
 DROP TABLE IF EXISTS stg_fx_annual_published;
 CREATE TABLE stg_fx_annual_published AS
@@ -70,13 +70,13 @@ DROP TABLE IF EXISTS stg_fx_daily;
 CREATE TABLE stg_fx_daily AS
 SELECT d.rate_date,
        substr(d.rate_date, 1, 7)                          AS period_month,
-       CAST(d.weighted_avg_rate_raw AS REAL)             AS usd_ngn_wavg,
-       CAST(d.closing_rate_raw AS REAL)                  AS usd_ngn_close,
-       CAST(d.highest_rate_raw AS REAL)                  AS usd_ngn_high,
-       CAST(d.lowest_rate_raw AS REAL)                   AS usd_ngn_low,
-       CAST(d.simple_avg_rate_raw AS REAL)               AS usd_ngn_simple_avg,
-       CAST(NULLIF(TRIM(d.nfem_total_turnover_raw), '') AS REAL)      AS nfem_turnover_usd,
-       CAST(NULLIF(TRIM(d.interbank_total_turnover_raw), '') AS REAL) AS interbank_turnover_usd,
+       CAST(d.weighted_avg_rate_raw AS DOUBLE PRECISION)             AS usd_ngn_wavg,
+       CAST(d.closing_rate_raw AS DOUBLE PRECISION)                  AS usd_ngn_close,
+       CAST(d.highest_rate_raw AS DOUBLE PRECISION)                  AS usd_ngn_high,
+       CAST(d.lowest_rate_raw AS DOUBLE PRECISION)                   AS usd_ngn_low,
+       CAST(d.simple_avg_rate_raw AS DOUBLE PRECISION)               AS usd_ngn_simple_avg,
+       CAST(NULLIF(TRIM(d.nfem_total_turnover_raw), '') AS DOUBLE PRECISION)      AS nfem_turnover_usd,
+       CAST(NULLIF(TRIM(d.interbank_total_turnover_raw), '') AS DOUBLE PRECISION) AS interbank_turnover_usd,
        CAST(NULLIF(TRIM(d.no_of_deals_raw), '') AS INTEGER)           AS nfem_deals,
        d.raw_file_id
 FROM land_nfem_daily d
@@ -97,7 +97,7 @@ WITH files AS (
     SELECT l.base, c.*,
            CASE WHEN TRIM(c.header_1_raw) = 'All Items Index' THEN 'HEADLINE'
                 WHEN TRIM(c.header_1_raw) = 'Food' THEN 'FOOD'
-                WHEN TRIM(REPLACE(c.header_1_raw, char(10), ' ')) LIKE 'All Items less Farm Produce and Energy%' THEN 'CORE'
+                WHEN TRIM(c.header_1_raw) LIKE 'All Items less Farm Produce%Energy%' THEN 'CORE'  -- % also spans the line break
            END AS cpi_series
     FROM land_nbs_cpi_cell c JOIN latest l ON l.raw_file_id = c.raw_file_id
 )

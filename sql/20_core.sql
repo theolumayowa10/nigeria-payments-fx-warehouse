@@ -14,25 +14,34 @@ INSERT INTO ref_settings VALUES
 
 -- ---------------------------------------------------------------- dim_date (month grain)
 DROP TABLE IF EXISTS dim_date;
+-- Built from an integer month counter (year*12 + month-1) so the same SQL runs on SQLite and
+-- PostgreSQL without date functions, which differ between the two.
 CREATE TABLE dim_date AS
-WITH RECURSIVE m(d) AS (
-    SELECT date('2003-01-01')
-    UNION ALL SELECT date(d, '+1 month') FROM m WHERE d < date('2026-12-01')
+WITH RECURSIVE n(i) AS (
+    SELECT 2003 * 12
+    UNION ALL SELECT i + 1 FROM n WHERE i < 2026 * 12 + 11
+), m AS (
+    SELECT i / 12 AS y, i % 12 + 1 AS mo,
+           CAST(i / 12 AS TEXT) || '-' || CASE WHEN i % 12 + 1 < 10 THEN '0' ELSE '' END || CAST(i % 12 + 1 AS TEXT) AS ym
+    FROM n
 )
-SELECT CAST(strftime('%Y%m', d) AS INTEGER)            AS date_key,
-       strftime('%Y-%m', d)                            AS period_month,
-       d                                               AS month_start,
-       date(d, '+1 month', '-1 day')                   AS month_end,
-       CAST(strftime('%Y', d) AS INTEGER)              AS year,
-       (CAST(strftime('%m', d) AS INTEGER) + 2) / 3    AS quarter,
-       CAST(strftime('%m', d) AS INTEGER)              AS month,
-       strftime('%Y', d) || '-Q' || ((CAST(strftime('%m', d) AS INTEGER) + 2) / 3) AS year_quarter,
-       CASE WHEN strftime('%Y-%m', d) BETWEEN (SELECT value FROM ref_settings WHERE key='core_window_start')
-                                          AND (SELECT value FROM ref_settings WHERE key='core_window_end')
+SELECT y * 100 + mo                                    AS date_key,
+       ym                                              AS period_month,
+       ym || '-01'                                     AS month_start,
+       ym || '-' || CAST(CASE WHEN mo IN (4, 6, 9, 11) THEN 30
+                              WHEN mo <> 2 THEN 31
+                              WHEN (y % 4 = 0 AND y % 100 <> 0) OR y % 400 = 0 THEN 29
+                              ELSE 28 END AS TEXT)     AS month_end,
+       y                                               AS year,
+       (mo + 2) / 3                                    AS quarter,
+       mo                                              AS month,
+       CAST(y AS TEXT) || '-Q' || CAST((mo + 2) / 3 AS TEXT) AS year_quarter,
+       CASE WHEN ym BETWEEN (SELECT value FROM ref_settings WHERE key='core_window_start')
+                        AND (SELECT value FROM ref_settings WHERE key='core_window_end')
             THEN 1 ELSE 0 END                          AS is_core_window,
-       CASE WHEN strftime('%Y-%m', d) < (SELECT value FROM ref_settings WHERE key='fx_unification')
+       CASE WHEN ym < (SELECT value FROM ref_settings WHERE key='fx_unification')
             THEN 'pre_unification' ELSE 'unified' END  AS fx_regime,
-       CASE WHEN strftime('%Y-%m', d) < '2020-01' THEN 'pre_2020_interbank_only'
+       CASE WHEN ym < '2020-01' THEN 'pre_2020_interbank_only'
             ELSE 'from_2020_incl_intrabank' END        AS payments_scope_regime
 FROM m;
 
@@ -91,9 +100,9 @@ FROM stg_fx_daily s JOIN dim_date d ON d.period_month = s.period_month;
 DROP TABLE IF EXISTS core_cpi_splice;
 CREATE TABLE core_cpi_splice AS
 SELECT o.cpi_series,
-       AVG(o.index_value / n.index_value) AS splice_factor,
-       MIN(o.index_value / n.index_value) AS min_ratio,
-       MAX(o.index_value / n.index_value) AS max_ratio,
+       AVG(o.index_value / NULLIF(n.index_value, 0)) AS splice_factor,
+       MIN(o.index_value / NULLIF(n.index_value, 0)) AS min_ratio,
+       MAX(o.index_value / NULLIF(n.index_value, 0)) AS max_ratio,
        COUNT(*)                           AS overlap_months,
        MIN(o.period_month)                AS overlap_from,
        MAX(o.period_month)                AS overlap_to

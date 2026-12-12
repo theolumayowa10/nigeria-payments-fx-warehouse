@@ -188,7 +188,7 @@ def write(con: sqlite3.Connection, results: dict[str, list[dict]], out_dir: Path
     for name, rows in results.items():
         cols = list(rows[0])
         con.execute(f"DROP TABLE IF EXISTS {name}")
-        con.execute(f"CREATE TABLE {name} ({', '.join(cols)})")
+        con.execute(f"CREATE TABLE {name} ({', '.join(f'{c} {_sql_type(rows, c)}' for c in cols)})")
         con.executemany(f"INSERT INTO {name} VALUES ({', '.join('?' * len(cols))})",
                         [tuple(r[c] for c in cols) for r in rows])
         with open(out_dir / f"{name}.csv", "w", newline="", encoding="utf-8") as fh:
@@ -198,6 +198,16 @@ def write(con: sqlite3.Connection, results: dict[str, list[dict]], out_dir: Path
         counts[name] = len(rows)
     con.commit()
     return counts
+
+
+def _sql_type(rows: list[dict], col: str) -> str:
+    """Column type from the values (typed DDL is required by PostgreSQL, harmless in SQLite)."""
+    vals = [r[col] for r in rows if r[col] is not None]
+    if vals and all(isinstance(v, int) and not isinstance(v, bool) for v in vals):
+        return "BIGINT"
+    if vals and all(isinstance(v, (int, float)) for v in vals):
+        return "DOUBLE PRECISION"
+    return "TEXT"
 
 
 def print_summary(results: dict[str, list[dict]]) -> None:

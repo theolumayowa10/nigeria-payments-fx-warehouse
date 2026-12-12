@@ -175,7 +175,8 @@ def export_powerbi(con: sqlite3.Connection, out_dir: Path) -> dict:
     raw = [dict(r) for r in con.execute(
         """SELECT raw_file_id, source_id, source_url, sha256, size_bytes, vintage, acquisition, fetched_at_utc
            FROM raw_file_manifest ORDER BY raw_file_id""")]
-    dq = con.execute("""SELECT SUM(severity='error' AND status='fail'), SUM(severity='warn' AND status='fail')
+    dq = con.execute("""SELECT SUM(CASE WHEN severity = 'error' AND status = 'fail' THEN 1 ELSE 0 END),
+                               SUM(CASE WHEN severity = 'warn' AND status = 'fail' THEN 1 ELSE 0 END)
                         FROM dq_result""").fetchone()
     manifest = {
         "exported_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
