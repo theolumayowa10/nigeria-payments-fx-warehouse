@@ -1,0 +1,21 @@
+channel_key,channel_code,channel_name,channel_group,regime_code,valid_from,valid_to,in_core_total,evidence,definition_note,sort_order,a9_label
+1,CHEQUE,Cheque,Cheque,CHEQUE_EXCL_INTRA,2003-01,2019-12,0,cbn_footnote,Before 2020: inter-bank only.,1,Cheque
+2,CHEQUE,Cheque,Cheque,CHEQUE_INCL_INTRA,2020-01,9999-12,1,cbn_footnote,From 2020 includes intra-bank (A.9 footnote).,1,Cheque
+3,ATM,ATM,ATM,ATM_EXCL_INTRA,2009-01,2019-12,0,cbn_footnote,Before 2020: inter-bank only.,2,ATM
+4,ATM,ATM,ATM,ATM_INCL_INTRA,2020-01,9999-12,1,cbn_footnote,From 2020 includes intra-bank (A.9 footnote).,2,ATM
+5,POS,Point of sale,POS,POS_EXCL_INTRA,2009-01,2019-12,0,cbn_footnote,Before 2020: inter-bank only.,3,POS
+6,POS,Point of sale,POS,POS_INCL_INTRA,2020-01,9999-12,1,cbn_footnote,From 2020 includes intra-bank (A.9 footnote).,3,POS
+7,WEB,Web / internet,Web,WEB_ONLY,2009-01,2019-12,0,reconciled,Web/internet payments excluding NIP (2019: 103m txns vs NIP 1.15bn).,4,WEB Pay (Internet)
+8,WEB,Web / internet,Web,WEB_INCL_NIP_INTRA,2020-01,9999-12,1,inferred,"From 2020 Web jumps ~30x as NIP goes n.a.: NIP transfers appear to be reported under Web. Inferred from the numbers, not stated by CBN.",4,WEB Pay (Internet)
+9,MOBILE,Mobile,Mobile,MOBILE_PAY_UNVERIFIED,2009-01,2018-12,0,unverified,Labelled Mobile Pay; definition before 2019 not verifiable from public sources.,5,Mobile Pay
+10,MOBILE,Mobile,Mobile,MOBILE_MONEY,2019-01,2020-12,0,reconciled,Equals the mobile money (MMO) row of the e-payment page in 2019 and 2020.,5,Mobile Pay
+11,MOBILE,Mobile,Mobile,MOBILE_APP_BANK,2021-01,9999-12,1,reconciled,"Equals ""Mobile App transfers (not mobile money)"" on the e-payment page from 2021.",5,Mobile Pay
+12,NIP,NIBSS Instant Payment,NIP,NIP_STANDALONE,2012-01,2020-04,0,reconciled,Reported separately until Apr 2020.,6,NIP
+13,NIP,NIBSS Instant Payment,NIP,NIP_RETURNED_OVERLAP_UNKNOWN,2025-01,9999-12,0,inferred,"Reported again from Jan 2025 while Web did not fall; overlap with Web undocumented, so excluded from totals.",6,NIP
+14,NEFT,NIBSS Electronic Funds Transfer,Other,NEFT_PRE_MERGE,2012-01,2018-09,0,cbn_footnote,From Oct 2018 NEFT data is folded into NAPS (A.9 footnote).,7,NEFT
+15,NEFT,NIBSS Electronic Funds Transfer,Other,NEFT_2021_ON,2021-01,9999-12,0,reconciled,"Matches NEFT TRANSFERS on the e-payment page. Not one of the six channels in the business question, and the series ends Jun 2025, so kept out of the like-for-like total.",7,NEFT
+16,MCASH,m-Cash,Other,LEGACY,2009-01,9999-12,0,unverified,"Small legacy channel, discontinued Apr 2020.",8,m-Cash
+17,EBILLSPAY,eBillsPay,Other,LEGACY,2009-01,9999-12,0,unverified,Discontinued Apr 2020.,9,EBILLSPAY
+18,REMITA,Remita,Other,LEGACY,2009-01,9999-12,0,unverified,Discontinued Dec 2019.,10,REMITA
+19,NAPS,ACH / NAPS / PMS,Other,LEGACY,2009-01,9999-12,0,cbn_footnote,Includes NEFT Oct 2018 to Dec 2019; discontinued Dec 2019.,11,ACH/NAPS/PMS
+20,CENTRALPAY,CentralPay,Other,LEGACY,2009-01,9999-12,0,unverified,Discontinued Apr 2020.,12,CENTRAL PAY

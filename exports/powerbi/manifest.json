@@ -1,0 +1,95 @@
+{
+  "exported_at_utc": "2026-12-12T20:26:45+00:00",
+  "row_counts": {
+    "dim_date": 288,
+    "dim_channel": 20,
+    "fact_payments": 1549,
+    "fact_fx_monthly": 476,
+    "fact_fx_daily": 503,
+    "fact_cpi": 858,
+    "decomposition_total": 6,
+    "decomposition_channel": 30,
+    "decomposition_ticket_mix": 6,
+    "decomposition_channel_contribution": 30,
+    "data_quality": 23,
+    "value_basis": 3
+  },
+  "data_quality": {
+    "blocking_failures": 0,
+    "warnings": 4
+  },
+  "core_window": "2021-01 to 2026-03",
+  "sources": "Central Bank of Nigeria (QSB tables A.9, C.1.1b, D.13; NFEM daily rates; e-payment page) and National Bureau of Statistics (CPI). Derived data, not an official CBN or NBS series.",
+  "raw_files": [
+    {
+      "raw_file_id": 1,
+      "source_id": "cbn_qsb_index",
+      "source_url": "https://www.cbn.gov.ng/api/GetQtrlyStatBulletin",
+      "sha256": "b174ffc781eed71b875c47af6e6baf0beadb0ec9d365eb9ee8cbe21fa7529750",
+      "size_bytes": 77690,
+      "vintage": null,
+      "acquisition": "manual_import",
+      "fetched_at_utc": "2026-12-12T19:34:14+00:00"
+    },
+    {
+      "raw_file_id": 2,
+      "source_id": "cbn_qsb_tables",
+      "source_url": "https://www.cbn.gov.ng/Out/2026/STD/Q2%202026%20bulletin_Combine.xlsx",
+      "sha256": "60349b7f2d58a6379274508048fa2b9bc6400185692c7abbeb282ad779e83b37",
+      "size_bytes": 10442683,
+      "vintage": "stabull-2026-no2b",
+      "acquisition": "manual_import",
+      "fetched_at_utc": "2026-12-12T19:34:14+00:00"
+    },
+    {
+      "raw_file_id": 3,
+      "source_id": "cbn_nfem_daily",
+      "source_url": "https://www.cbn.gov.ng/api/GetAllNFEM_Rates",
+      "sha256": "9fe823eb57a0e2bec7813bbe168694b3d234177f5c915658634b78b91a2c0223",
+      "size_bytes": 143638,
+      "vintage": null,
+      "acquisition": "manual_import",
+      "fetched_at_utc": "2026-12-12T19:34:14+00:00"
+    },
+    {
+      "raw_file_id": 4,
+      "source_id": "cbn_epayment_page",
+      "source_url": "https://www.cbn.gov.ng/PaymentsSystem/ePaymentStatistics.html",
+      "sha256": "95e6dd1210365331c422884b45393a54aea4fe5504b12066585817b741edefc9",
+      "size_bytes": 61362,
+      "vintage": null,
+      "acquisition": "manual_import",
+      "fetched_at_utc": "2026-12-12T19:34:15+00:00"
+    },
+    {
+      "raw_file_id": 5,
+      "source_id": "nbs_cpi_catalog",
+      "source_url": "https://microdata.nigerianstat.gov.ng/index.php/catalog/154/related-materials",
+      "sha256": "5178a190d5566b508fa3ee674d185ef566885cdc7e80862825b2519bdfba7853",
+      "size_bytes": 245335,
+      "vintage": null,
+      "acquisition": "manual_import",
+      "fetched_at_utc": "2026-12-12T19:34:15+00:00"
+    },
+    {
+      "raw_file_id": 6,
+      "source_id": "nbs_cpi_file",
+      "source_url": "https://microdata.nigerianstat.gov.ng/index.php/catalog/154/download/1441",
+      "sha256": "7f0386edaf151d17785895f0f582e1b2fd8992fb03f8b7d2383afa587f375ec7",
+      "size_bytes": 2580344,
+      "vintage": "October 2026 CPI Report",
+      "acquisition": "manual_import",
+      "fetched_at_utc": "2026-12-12T19:34:15+00:00"
+    },
+    {
+      "raw_file_id": 7,
+      "source_id": "nbs_cpi_file",
+      "source_url": "https://microdata.nigerianstat.gov.ng/index.php/catalog/154/download/1127",
+      "sha256": "800a5af98121ba3b4732773bf42879cd744f7e14203ec7f4beaab49997bb6406",
+      "size_bytes": 633607,
+      "vintage": "December 2024 CPI Tables",
+      "acquisition": "manual_import",
+      "fetched_at_utc": "2026-12-12T19:36:33+00:00"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+table,column,description
+dim_date,date_key,Month key YYYYMM. Primary key.
+dim_date,month_start,First day of the month (date). Use as the axis.
+dim_date,month_end,Last day of the month (date).
+dim_date,period_month,Month as text YYYY-MM.
+dim_date,year,Calendar year.
+dim_date,quarter,Calendar quarter 1-4.
+dim_date,month,Month number 1-12.
+dim_date,year_quarter,"Year and quarter as text, e.g. 2025-Q3."
+dim_date,month_index,year*12+month. Consecutive integer used by the YoY measures (12 back = same month last year).
+dim_date,is_core_window,"1 for Jan 2021 to Mar 2026, the like-for-like analysis window."
+dim_date,fx_regime,"pre_unification before Jun 2023, unified from Jun 2023."
+dim_date,payments_scope_regime,Whether A9 includes intra-bank transactions (from 2020).
+dim_channel,channel_key,"Surrogate key, one per channel definition period. Primary key."
+dim_channel,channel_code,"Channel (ATM, CHEQUE, MOBILE, POS, WEB, NIP, NEFT, ...). Not unique: one row per definition."
+dim_channel,channel_name,Display name.
+dim_channel,channel_group,Reporting group.
+dim_channel,regime_code,"Definition period, e.g. MOBILE_MONEY (2019-20) vs MOBILE_APP_BANK (2021+). Unique."
+dim_channel,valid_from,First month (YYYY-MM) of this definition.
+dim_channel,valid_to,"Last month of this definition, blank if current."
+dim_channel,in_core_total,"1 if part of the like-for-like five-channel total (Cheque, ATM, POS, Web incl. NIP, Mobile app)."
+dim_channel,evidence,"How the definition break is known: cbn_footnote, reconciled, inferred or unverified."
+dim_channel,definition_note,Plain-language note on the definition.
+dim_channel,sort_order,Display order for channel_code. Use 'Sort by column'.
+dim_channel,a9_label,Row label as printed in CBN QSB table A.9.
+fact_payments,date_key,FK to dim_date.
+fact_payments,channel_key,FK to dim_channel.
+fact_payments,volume,Number of transactions (CBN A.9).
+fact_payments,value_ngn,Value in naira (A.9 publishes N million; multiplied by 1e6).
+fact_payments,value_ngn_real_2024,value_ngn x 100 / headline CPI (2024=100) for the same month. Average-2024 naira. Additive.
+fact_payments,value_usd,value_ngn / that month's average primary NGN per USD rate. Additive.
+fact_payments,cpi_index_2024,Headline CPI used for the month (2024=100). Do not sum.
+fact_payments,usd_ngn_avg,NGN per USD used for the month. Do not sum.
+fact_payments,source_cell,"Workbook cell the value came from, e.g. A9!F256."
+fact_payments,vintage,QSB edition the value came from.
+fact_payments,raw_file_id,Row in manifest.json raw_files (lineage).
+fact_fx_monthly,date_key,FK to dim_date.
+fact_fx_monthly,fx_window,"IE_NFEM (I&E / NFEM), INTERBANK or WDAS_RDAS (CBN D.13)."
+fact_fx_monthly,usd_ngn_avg,Monthly average NGN per USD.
+fact_fx_monthly,usd_ngn_eop,End-of-period NGN per USD.
+fact_fx_monthly,is_primary,"1 for the series used in conversions: IE_NFEM from Apr 2017, INTERBANK before."
+fact_fx_monthly,vintage,QSB edition.
+fact_fx_monthly,raw_file_id,Lineage.
+fact_fx_daily,rate_date,Trading day (date).
+fact_fx_daily,date_key,FK to dim_date (month of the day).
+fact_fx_daily,usd_ngn_wavg,"NFEM weighted average rate (CBN daily API, Dec 2024 on)."
+fact_fx_daily,usd_ngn_close,Closing rate.
+fact_fx_daily,usd_ngn_high,Day high.
+fact_fx_daily,usd_ngn_low,Day low.
+fact_fx_daily,nfem_turnover_usd,NFEM turnover in USD as published.
+fact_fx_daily,raw_file_id,Lineage.
+fact_cpi,date_key,FK to dim_date.
+fact_cpi,cpi_series,"HEADLINE, FOOD or CORE."
+fact_cpi,cpi_index_2024,"Index, 2024=100. Before 2023: NBS Nov2009=100 series divided by the constant splice factor."
+fact_cpi,cpi_source,nbs_2024_base or nbs_nov2009_base_rescaled.
+fact_cpi,yoy_pct_published,Year-on-year inflation as published by NBS (not recomputed).
+fact_cpi,raw_file_id,Lineage.
+decomposition_total,period,"Comparison, e.g. '2025 vs 2021'."
+decomposition_total,kind,"annual, span (first to last full year) or latest_ytd (same months, latest year vs prior)."
+decomposition_total,months,Months in each side of the comparison.
+decomposition_total,nominal_log,Effect in log points (ln ratio). volume + real_ticket + inflation = nominal; volume + usd_ticket + fx = nominal.
+decomposition_total,nominal_mult,exp(log): the multiplier. Multipliers multiply to the nominal multiplier.
+decomposition_total,volume_log,Effect in log points (ln ratio). volume + real_ticket + inflation = nominal; volume + usd_ticket + fx = nominal.
+decomposition_total,volume_mult,exp(log): the multiplier. Multipliers multiply to the nominal multiplier.
+decomposition_total,real_ticket_log,Effect in log points (ln ratio). volume + real_ticket + inflation = nominal; volume + usd_ticket + fx = nominal.
+decomposition_total,real_ticket_mult,exp(log): the multiplier. Multipliers multiply to the nominal multiplier.
+decomposition_total,inflation_log,Effect in log points (ln ratio). volume + real_ticket + inflation = nominal; volume + usd_ticket + fx = nominal.
+decomposition_total,inflation_mult,exp(log): the multiplier. Multipliers multiply to the nominal multiplier.
+decomposition_total,usd_ticket_log,Effect in log points (ln ratio). volume + real_ticket + inflation = nominal; volume + usd_ticket + fx = nominal.
+decomposition_total,usd_ticket_mult,exp(log): the multiplier. Multipliers multiply to the nominal multiplier.
+decomposition_total,fx_log,Effect in log points (ln ratio). volume + real_ticket + inflation = nominal; volume + usd_ticket + fx = nominal.
+decomposition_total,fx_mult,exp(log): the multiplier. Multipliers multiply to the nominal multiplier.
+decomposition_total,real_log,Effect in log points (ln ratio). volume + real_ticket + inflation = nominal; volume + usd_ticket + fx = nominal.
+decomposition_total,real_mult,exp(log): the multiplier. Multipliers multiply to the nominal multiplier.
+decomposition_total,usd_log,Effect in log points (ln ratio). volume + real_ticket + inflation = nominal; volume + usd_ticket + fx = nominal.
+decomposition_total,usd_mult,exp(log): the multiplier. Multipliers multiply to the nominal multiplier.
+decomposition_total,fx_beyond_inflation_log,Effect in log points (ln ratio). volume + real_ticket + inflation = nominal; volume + usd_ticket + fx = nominal.
+decomposition_total,fx_beyond_inflation_mult,exp(log): the multiplier. Multipliers multiply to the nominal multiplier.
+decomposition_total,volume_share_of_nominal,Effect / nominal log growth. Blank when |nominal| < 0.05 log points.
+decomposition_total,real_ticket_share_of_nominal,Effect / nominal log growth. Blank when |nominal| < 0.05 log points.
+decomposition_total,inflation_share_of_nominal,Effect / nominal log growth. Blank when |nominal| < 0.05 log points.
+decomposition_total,usd_ticket_share_of_nominal,Effect / nominal log growth. Blank when |nominal| < 0.05 log points.
+decomposition_total,fx_share_of_nominal,Effect / nominal log growth. Blank when |nominal| < 0.05 log points.
+decomposition_channel,period,"Comparison, e.g. '2025 vs 2021'."
+decomposition_channel,kind,"annual, span (first to last full year) or latest_ytd (same months, latest year vs prior)."
+decomposition_channel,channel_code,Join to dim_channel[channel_code] is many-to-many; use as its own table or slice by code.
+decomposition_channel,nominal_log,"Same columns as decomposition_total, per channel."
+decomposition_channel,nominal_mult,"Same columns as decomposition_total, per channel."
+decomposition_channel,volume_log,"Same columns as decomposition_total, per channel."
+decomposition_channel,volume_mult,"Same columns as decomposition_total, per channel."
+decomposition_channel,real_ticket_log,"Same columns as decomposition_total, per channel."
+decomposition_channel,real_ticket_mult,"Same columns as decomposition_total, per channel."
+decomposition_channel,inflation_log,"Same columns as decomposition_total, per channel."
+decomposition_channel,inflation_mult,"Same columns as decomposition_total, per channel."
+decomposition_channel,usd_ticket_log,"Same columns as decomposition_total, per channel."
+decomposition_channel,usd_ticket_mult,"Same columns as decomposition_total, per channel."
+decomposition_channel,fx_log,"Same columns as decomposition_total, per channel."
+decomposition_channel,fx_mult,"Same columns as decomposition_total, per channel."
+decomposition_channel,real_log,"Same columns as decomposition_total, per channel."
+decomposition_channel,real_mult,"Same columns as decomposition_total, per channel."
+decomposition_channel,usd_log,"Same columns as decomposition_total, per channel."
+decomposition_channel,usd_mult,"Same columns as decomposition_total, per channel."
+decomposition_channel,fx_beyond_inflation_log,"Same columns as decomposition_total, per channel."
+decomposition_channel,fx_beyond_inflation_mult,"Same columns as decomposition_total, per channel."
+decomposition_channel,volume_share_of_nominal,"Same columns as decomposition_total, per channel."
+decomposition_channel,real_ticket_share_of_nominal,"Same columns as decomposition_total, per channel."
+decomposition_channel,inflation_share_of_nominal,"Same columns as decomposition_total, per channel."
+decomposition_channel,usd_ticket_share_of_nominal,"Same columns as decomposition_total, per channel."
+decomposition_channel,fx_share_of_nominal,"Same columns as decomposition_total, per channel."
+decomposition_ticket_mix,period,"Comparison, e.g. '2025 vs 2021'."
+decomposition_ticket_mix,kind,"annual, span (first to last full year) or latest_ytd (same months, latest year vs prior)."
+decomposition_ticket_mix,real_ticket_base,Real average ticket (2024 naira) in the base period.
+decomposition_ticket_mix,real_ticket_comp,Real average ticket in the comparison period.
+decomposition_ticket_mix,change_ngn,"Difference = within_ngn + mix_ngn (exact, midpoint shift-share)."
+decomposition_ticket_mix,within_ngn,Part due to tickets changing inside each channel.
+decomposition_ticket_mix,mix_ngn,Part due to volume moving between channels with different ticket sizes.
+decomposition_ticket_mix,within_log,"Real-ticket log effect attributed to within, pro rata."
+decomposition_ticket_mix,mix_log,"Real-ticket log effect attributed to mix, pro rata."
+decomposition_channel_contribution,period,"Comparison, e.g. '2025 vs 2021'."
+decomposition_channel_contribution,kind,"annual, span (first to last full year) or latest_ytd (same months, latest year vs prior)."
+decomposition_channel_contribution,channel_code,"Channel code (matches dim_channel[channel_code], which is not unique)."
+decomposition_channel_contribution,real_base,Channel real value (2024 naira) in the base period.
+decomposition_channel_contribution,real_comp,Channel real value (2024 naira) in the comparison period.
+decomposition_channel_contribution,contribution_to_real_growth,(channel real value comp - base) / total real value base. Sums to total real growth.
+decomposition_channel_contribution,usd_contribution,Same in USD.
+decomposition_channel_contribution,volume_contribution,Same for transaction volume.
+data_quality,check_id,Check name.
+data_quality,layer,Warehouse layer checked.
+data_quality,severity,error blocks the build; warn and info do not.
+data_quality,status,pass or fail.
+data_quality,observed,What was found.
+data_quality,expected,What the check expects.
+data_quality,detail,Extra detail.
+value_basis,value_basis,Key used by the [Value] measure.
+value_basis,value_basis_label,Slicer label.
+value_basis,sort_order,Display order.

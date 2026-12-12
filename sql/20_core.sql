@@ -54,7 +54,7 @@ SELECT d.date_key,
        c.channel_key,
        s.channel_code,
        s.volume,
-       s.value_ngn_mn * 1000000.0 AS value_ngn,           -- published in N million
+       ROUND(s.value_ngn_mn * 1000000.0, 2) AS value_ngn, -- published in N million (2 dp); ROUND removes float noise
        c.in_core_total,
        s.raw_file_id, s.vintage, s.source_cell
 FROM stg_payments_monthly s

@@ -8,6 +8,7 @@
     python -m ngpay all                 # fetch, parse and build
     python -m ngpay analyze             # export the an_* analysis views to CSV, print headline tables
     python -m ngpay decompose           # split nominal growth into volume, inflation and FX effects
+    python -m ngpay export-powerbi      # star-schema CSVs + data dictionary + manifest for Power BI
     python -m ngpay status              # what is landed, row counts, warnings
 """
 from __future__ import annotations
@@ -76,6 +77,8 @@ def main(argv=None) -> int:
     sub.add_parser("status")
     sub.add_parser("analyze")
     sub.add_parser("decompose")
+    ep = sub.add_parser("export-powerbi")
+    ep.add_argument("--out", type=Path, default=Path("exports/powerbi"))
     ip = sub.add_parser("import-raw")
     ip.add_argument("path", type=Path)
     ip.add_argument("--source", required=True, choices=sorted(SOURCES))
@@ -98,6 +101,12 @@ def main(argv=None) -> int:
         for v, n in export_csv(con, out).items():
             print(f"  {v:<24} {n:>6,} rows -> {out / (v + '.csv')}")
         print_headline(con)
+        return 0
+    if a.cmd == "export-powerbi":
+        from .export import export_powerbi
+        for t, n in export_powerbi(con, a.out).items():
+            print(f"  {t:<36} {n:>6,} rows")
+        print(f"\nWritten to {a.out.resolve()}")
         return 0
     if a.cmd == "decompose":
         from . import decompose as dc

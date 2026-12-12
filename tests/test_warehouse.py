@@ -174,3 +174,41 @@ def test_decomposition_identities(wh, tmp_path):
     counts = dc.write(con, res, tmp_path)
     assert counts["dc_total"] == 6 and (tmp_path / "dc_total.csv").exists()
     assert q(con, "SELECT COUNT(*) FROM dc_channel")[0][0] == 30
+
+
+# ---------------------------------------------------------------- Step 6: Power BI export
+
+def test_powerbi_export(wh, tmp_path):
+    import csv
+    import json
+    from ngpay.export import export_powerbi
+    con, _ = wh
+    counts = export_powerbi(con, tmp_path)
+    read = lambda n: list(csv.DictReader(open(tmp_path / f"{n}.csv", encoding="utf-8")))
+    for name, n in counts.items():
+        assert len(read(name)) == n, name
+    dates = {r["date_key"] for r in read("dim_date")}
+    chans = {r["channel_key"] for r in read("dim_channel")}
+    assert len(dates) == counts["dim_date"] and len(chans) == counts["dim_channel"]      # unique keys
+    pay = read("fact_payments")
+    assert len({(r["date_key"], r["channel_key"]) for r in pay}) == len(pay)              # unique grain
+    for f in ("fact_payments", "fact_fx_monthly", "fact_fx_daily", "fact_cpi"):
+        assert {r["date_key"] for r in read(f)} <= dates, f                               # no orphan rows
+    assert {r["channel_key"] for r in pay} <= chans
+    # plain numbers only: Power BI must never see scientific notation or thousands separators
+    for f in ("fact_payments", "fact_cpi", "decomposition_total"):
+        for r in read(f):
+            for k, v in r.items():
+                assert "e+" not in v and "e-" not in v.lower().replace("e-payment", ""), (f, k, v)
+    # the export reproduces the analysis: core 2025 nominal and real totals from the CSV alone
+    core = {r["channel_key"] for r in read("dim_channel") if r["in_core_total"] == "1"}
+    win = {r["date_key"] for r in read("dim_date") if r["is_core_window"] == "1" and r["year"] == "2025"}
+    nom = sum(float(r["value_ngn"]) for r in pay if r["channel_key"] in core and r["date_key"] in win)
+    real = sum(float(r["value_ngn_real_2024"]) for r in pay if r["channel_key"] in core and r["date_key"] in win)
+    exp = q(con, "SELECT value_ngn, value_ngn_real_2024 FROM an_core_total_annual WHERE year = 2025")[0]
+    assert abs(nom - exp[0]) / exp[0] < 1e-12 and abs(real - exp[1]) / exp[1] < 1e-12
+    # every column documented, manifest carries lineage
+    assert all(r["description"] for r in read("data_dictionary"))
+    m = json.loads((tmp_path / "manifest.json").read_text())
+    assert m["data_quality"]["blocking_failures"] == 0 and len(m["raw_files"]) == 6
+    assert all(len(f["sha256"]) == 64 for f in m["raw_files"])
