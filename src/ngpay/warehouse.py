@@ -6,6 +6,7 @@
     sql/30_marts.sql          nominal / real / USD payments mart
     sql/40_data_quality.sql   dq_result
     sql/50_reconciliation.sql recon_* tables, appended to dq_result
+    sql/60_analysis.sql       an_* analysis views (YoY, rolling, share, real and USD bases)
 """
 from __future__ import annotations
 
@@ -19,8 +20,20 @@ logger = logging.getLogger("ngpay.warehouse")
 SQL_DIR = Path(__file__).resolve().parents[2] / "sql"
 
 
+def ensure_math_functions(con: sqlite3.Connection) -> None:
+    """POWER() is only built into SQLite when compiled with math functions
+    (most builds since 3.35). Register a Python fallback so the CAGR columns
+    work on any Python install."""
+    try:
+        con.execute("SELECT power(2, 3)").fetchone()
+    except sqlite3.OperationalError:
+        con.create_function("power", 2, lambda x, y: None if x is None or y is None or x < 0 else x ** y,
+                            deterministic=True)
+
+
 def build(con: sqlite3.Connection, sql_dir: Path = SQL_DIR, step_logger=None) -> list[sqlite3.Row]:
     from datetime import datetime, timezone
+    ensure_math_functions(con)
     for path in sorted(sql_dir.glob("[0-9][0-9]_*.sql")):
         started = datetime.now(timezone.utc).isoformat(timespec="seconds")
         con.executescript(path.read_text(encoding="utf-8"))

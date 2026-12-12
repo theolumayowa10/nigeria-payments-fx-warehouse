@@ -80,3 +80,65 @@ def test_reconciliations(wh):
     # R1: every 2019-2024 channel-year matches; the only mismatches are 2018 (pre-window, documented)
     bad = q(con, "SELECT DISTINCT year FROM recon_payments_a9_vs_epayment WHERE status='mismatch'")
     assert bad in ([], [(2018,)])
+
+
+# ---------------------------------------------------------------- Step 4: analysis views
+
+def test_analysis_views_build(wh):
+    con, _ = wh
+    n = q(con, "SELECT COUNT(*) FROM mart_payments_monthly")[0][0]
+    assert q(con, "SELECT COUNT(*) FROM an_channel_monthly")[0][0] == n
+    assert q(con, "SELECT COUNT(*) FROM an_value_by_basis")[0][0] == 3 * n
+    assert q(con, "SELECT COUNT(*) FROM an_core_total_monthly")[0][0] == 63
+
+
+def test_channel_shares_sum_to_one(wh):
+    con, _ = wh
+    bad = q(con, """SELECT date_key FROM an_channel_monthly WHERE in_core_total = 1
+                    GROUP BY date_key HAVING ABS(SUM(share_value) - 1) > 1e-9 OR ABS(SUM(share_volume) - 1) > 1e-9""")
+    assert bad == []
+    assert q(con, "SELECT COUNT(*) FROM an_channel_monthly WHERE in_core_total = 0 AND share_value IS NOT NULL")[0][0] == 0
+
+
+def test_yoy_matches_manual_join_and_respects_regimes(wh):
+    con, _ = wh
+    # every non-null YoY equals a hand-written self-join on the same channel definition, 12 months back
+    diff = q(con, """SELECT a.channel_code, a.period_month FROM an_channel_monthly a
+                     LEFT JOIN mart_payments_monthly p ON p.channel_code = a.channel_code
+                          AND p.regime_code = a.regime_code AND p.date_key = a.date_key - 100
+                     WHERE a.yoy_value_real IS NOT NULL
+                       AND (p.date_key IS NULL OR ABS(a.yoy_value_real - (a.value_ngn_real_2024 / p.value_ngn_real_2024 - 1)) > 1e-9)""")
+    assert diff == []
+    # and every month that has a same-definition predecessor gets a YoY
+    missing = q(con, """SELECT COUNT(*) FROM an_channel_monthly a JOIN mart_payments_monthly p
+                        ON p.channel_code = a.channel_code AND p.regime_code = a.regime_code AND p.date_key = a.date_key - 100
+                        WHERE a.yoy_volume IS NULL AND p.volume > 0""")[0][0]
+    assert missing == 0
+    # mobile changes definition in Jan 2021, so no YoY until Jan 2022
+    yoy = dict(q(con, """SELECT period_month, yoy_volume IS NOT NULL FROM an_channel_monthly
+                         WHERE channel_code = 'MOBILE' AND period_month IN ('2021-01', '2021-12', '2022-01')"""))
+    assert yoy == {"2021-01": 0, "2021-12": 0, "2022-01": 1}
+
+
+def test_rolling_windows_only_when_complete(wh):
+    con, _ = wh
+    r = dict((m, (a, s)) for m, a, s in q(con, """SELECT period_month, volume_3m_avg, volume_12m_sum FROM an_channel_monthly
+                       WHERE channel_code = 'MOBILE' AND period_month IN ('2021-02', '2021-03', '2021-11', '2021-12')"""))
+    assert r["2021-02"] == (None, None) and r["2021-03"][0] is not None and r["2021-11"][1] is None
+    exp = q(con, """SELECT SUM(volume) FROM mart_payments_monthly WHERE channel_code = 'MOBILE'
+                    AND regime_code = 'MOBILE_APP_BANK' AND period_month BETWEEN '2021-01' AND '2021-12'""")[0][0]
+    assert r["2021-12"][1] == exp
+
+
+def test_annual_views(wh):
+    con, _ = wh
+    rows = {y: (m, full, yoy) for y, m, full, yoy in q(con,
+            "SELECT year, months, is_full_year, yoy_value_real FROM an_core_total_annual")}
+    assert rows[2021][2] is None and rows[2022][2] is not None
+    assert rows[2026][:2] == (3, 0) and rows[2026][2] is None          # partial year never compared
+    # annual real value is the sum of monthly real values (each month deflated by its own CPI)
+    a = q(con, "SELECT value_ngn_real_2024 FROM an_core_total_annual WHERE year = 2023")[0][0]
+    m = q(con, "SELECT SUM(value_ngn_real_2024) FROM an_core_total_monthly WHERE year = 2023")[0][0]
+    assert abs(a - m) < 1e-3
+    mix = q(con, "SELECT year_from, year_to, COUNT(*), SUM(share_value_to) FROM an_channel_mix_shift GROUP BY 1, 2")[0]
+    assert mix[:3] == (2021, 2025, 5) and abs(mix[3] - 1) < 1e-9

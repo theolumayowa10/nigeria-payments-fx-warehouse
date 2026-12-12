@@ -6,6 +6,7 @@
     python -m ngpay import-raw PATH --source cbn_qsb_tables --url URL [--vintage REF]
     python -m ngpay build               # run the SQL layers + data quality + reconciliation
     python -m ngpay all                 # fetch, parse and build
+    python -m ngpay analyze             # export the an_* analysis views to CSV, print headline tables
     python -m ngpay status              # what is landed, row counts, warnings
 """
 from __future__ import annotations
@@ -17,6 +18,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .analysis import export_csv, print_headline
 from .config import SOURCES, Settings
 from .fetch import run_fetch
 from .landing import connect
@@ -71,6 +73,7 @@ def main(argv=None) -> int:
     ap = sub.add_parser("all")
     ap.add_argument("--only", choices=["cbn", "nbs"], action="append")
     sub.add_parser("status")
+    sub.add_parser("analyze")
     ip = sub.add_parser("import-raw")
     ip.add_argument("path", type=Path)
     ip.add_argument("--source", required=True, choices=sorted(SOURCES))
@@ -87,6 +90,12 @@ def main(argv=None) -> int:
     con = connect(settings.db_path)
     if a.cmd == "status":
         status(con)
+        return 0
+    if a.cmd == "analyze":
+        out = settings.data_dir / "analysis"
+        for v, n in export_csv(con, out).items():
+            print(f"  {v:<24} {n:>6,} rows -> {out / (v + '.csv')}")
+        print_headline(con)
         return 0
 
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex[:6]
