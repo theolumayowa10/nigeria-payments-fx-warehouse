@@ -142,3 +142,35 @@ def test_annual_views(wh):
     assert abs(a - m) < 1e-3
     mix = q(con, "SELECT year_from, year_to, COUNT(*), SUM(share_value_to) FROM an_channel_mix_shift GROUP BY 1, 2")[0]
     assert mix[:3] == (2021, 2025, 5) and abs(mix[3] - 1) < 1e-9
+
+
+# ---------------------------------------------------------------- Step 5: decomposition
+
+def test_decomposition_identities(wh, tmp_path):
+    import math
+    from ngpay import decompose as dc
+    con, _ = wh
+    res = dc.run(con)
+    kinds = [r["kind"] for r in res["dc_total"]]
+    assert kinds.count("annual") == 4 and kinds.count("span") == 1 and kinds[-1] == "latest_ytd"
+    for r in res["dc_total"] + res["dc_channel"]:
+        assert abs(r["nominal_log"] - (r["volume_log"] + r["real_ticket_log"] + r["inflation_log"])) < 1e-9
+        assert abs(r["nominal_log"] - (r["volume_log"] + r["usd_ticket_log"] + r["fx_log"])) < 1e-9
+        assert abs(r["nominal_mult"] - r["volume_mult"] * r["real_ticket_mult"] * r["inflation_mult"]) < 1e-9
+    # span result agrees with the Step 4 annual view
+    span = next(r for r in res["dc_total"] if r["kind"] == "span")
+    y = dict(q(con, "SELECT year, value_ngn_real_2024 FROM an_core_total_annual"))
+    assert abs(span["real_mult"] - y[2025] / y[2021]) < 1e-9
+    # ticket mix split is exact and channel contributions add up to total real growth
+    for m in res["dc_ticket_mix"]:
+        assert abs(m["change_ngn"] - (m["within_ngn"] + m["mix_ngn"])) < 1e-6
+    for p in {r["period"] for r in res["dc_total"]}:
+        tot = next(r for r in res["dc_total"] if r["period"] == p)
+        contrib = sum(c["contribution_to_real_growth"] for c in res["dc_channel_contribution"] if c["period"] == p)
+        assert abs(contrib - (tot["real_mult"] - 1)) < 1e-9
+    # shares of a near-zero nominal change are suppressed rather than shown as huge numbers
+    for r in res["dc_total"]:
+        assert (r["volume_share_of_nominal"] is None) == (abs(r["nominal_log"]) < dc.SHARE_MIN_NOMINAL_LOG)
+    counts = dc.write(con, res, tmp_path)
+    assert counts["dc_total"] == 6 and (tmp_path / "dc_total.csv").exists()
+    assert q(con, "SELECT COUNT(*) FROM dc_channel")[0][0] == 30
