@@ -93,7 +93,9 @@ CREATE TABLE IF NOT EXISTS land_qsb_cell (
     excel_row      INTEGER NOT NULL,
     excel_col      TEXT NOT NULL,
     period_raw     TEXT,
-    period_month   TEXT,              -- YYYY-MM
+    row_kind       TEXT NOT NULL,     -- 'period' (one month) | 'summary' (published aggregate row)
+    summary_year   INTEGER,           -- for summary rows: the year of the months above it
+    period_month   TEXT,              -- YYYY-MM, NULL for summary rows
     header_1_raw   TEXT,              -- e.g. channel, or 'Monthly Averages'
     header_2_raw   TEXT,              -- e.g. 'Vol ', 'Val (N''Mil)', 'I&E /NFEM'
     weight_raw     TEXT,              -- C.1.1b basket weight row, if any
