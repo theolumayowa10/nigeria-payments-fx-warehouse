@@ -22,7 +22,7 @@ def test_tables_found_by_title_not_sheet_name(parsed):
 
 
 def test_a9_shape_and_lineage(parsed):
-    a9 = cells(parsed, "A9")
+    a9 = cells(parsed, "A9", row_kind="period")
     periods = sorted({c["period_month"] for c in a9})
     assert periods[0] == "2003-01" and periods[-1] == "2026-03" and len(periods) == 279
     assert len(a9) == 279 * 24  # 12 channels x (Vol, Val) per month, every cell landed incl. 'n. a.'
@@ -78,3 +78,16 @@ def test_c11b_cpi_and_weights(parsed):
 def test_no_unexpected_warnings(parsed):
     codes = {w["code"] for w in parsed.warnings}
     assert codes <= {"extra_header_rows_ignored"}, parsed.warnings[:5]
+
+
+def test_d13_annual_average_rows_are_cells_not_notes(parsed):
+    rows = cells(parsed, "D13", row_kind="summary", header_1_raw="Monthly Averages", header_2_raw="I&E /NFEM")
+    years = {c["summary_year"] for c in rows}
+    assert 2018 in years and 2025 in years
+    assert all(c["period_month"] is None and c["period_raw"].startswith("Annual Average") for c in rows)
+    assert not [n for n in parsed.notes if n["note_raw"].startswith("Annual Average")]
+    # the published 2025 annual average equals the mean of the 12 published monthly averages
+    months = [c["value_num"] for c in cells(parsed, "D13", row_kind="period", header_1_raw="Monthly Averages",
+                                            header_2_raw="I&E /NFEM") if c["period_month"].startswith("2025")]
+    pub = next(c["value_num"] for c in rows if c["summary_year"] == 2025)
+    assert len(months) == 12 and abs(sum(months) / 12 - pub) < 0.01

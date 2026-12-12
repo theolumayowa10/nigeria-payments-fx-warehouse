@@ -100,26 +100,37 @@ def parse_sheet(rows: list[tuple], *, table_code: str, sheet_name: str, title_id
     for i in range(first_data, len(rows)):
         r = rows[i]
         period = to_month(r[0])
+        row_kind = "period"
         if period is None:
-            texts = [str(v) for v in r if text_or_none(v) is not None and isinstance(v, str)]
-            if texts:
-                res.notes.append(dict(raw_file_id=raw_file_id, table_code=table_code, sheet_name=sheet_name,
-                                      excel_row=i + 1, note_raw=" ".join(texts)))
-            continue
-        if period in seen_periods:
+            has_numbers = any(to_number(r[c]) is not None for c in value_cols)
+            if has_numbers and text_or_none(r[0]) is not None and prev_period:
+                # A published aggregate row inside the table, e.g. D.13 'Annual Average'.
+                # Landed as cells (useful for reconciliation), tagged with the year it closes.
+                row_kind = "summary"
+            else:
+                texts = [str(v) for v in r if text_or_none(v) is not None and isinstance(v, str)]
+                if texts:
+                    res.notes.append(dict(raw_file_id=raw_file_id, table_code=table_code, sheet_name=sheet_name,
+                                          excel_row=i + 1, note_raw=" ".join(texts)))
+                continue
+        if row_kind == "summary":
+            pass
+        elif period in seen_periods:
             res.warnings.append(dict(code="duplicate_period", location=f"{sheet_name}!A{i + 1}",
                                      detail=f"{period} also at row {seen_periods[period]}"))
-        seen_periods[period] = i + 1
-        if prev_period and period <= prev_period:
-            res.warnings.append(dict(code="period_not_increasing", location=f"{sheet_name}!A{i + 1}",
-                                     detail=f"{period} after {prev_period}"))
-        prev_period = period
+        if row_kind == "period":
+            seen_periods[period] = i + 1
+            if prev_period and period <= prev_period:
+                res.warnings.append(dict(code="period_not_increasing", location=f"{sheet_name}!A{i + 1}",
+                                         detail=f"{period} after {prev_period}"))
+            prev_period = period
         for c in value_cols:
             v = r[c]
             num = to_number(v)
             res.cells.append(dict(
                 raw_file_id=raw_file_id, vintage=vintage, table_code=table_code, sheet_name=sheet_name,
                 table_title=title, excel_row=i + 1, excel_col=col_letter(c), period_raw=cell_text(r[0]),
+                row_kind=row_kind, summary_year=int(prev_period[:4]) if row_kind == "summary" else None,
                 period_month=period, header_1_raw=cell_text(h1[c]), header_2_raw=cell_text(h2[c]),
                 weight_raw=cell_text(weight_row[c]) if weight_row else None, value_raw=cell_text(v),
                 value_num=num, is_na_marker=int(num is None and is_na(v)),
