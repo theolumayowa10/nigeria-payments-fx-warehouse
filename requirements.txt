@@ -3,3 +3,4 @@ openpyxl>=3.1
 beautifulsoup4>=4.12
 lxml>=4.9
 pytest>=7
+matplotlib>=3.7   # optional: only for the Step 5 chart

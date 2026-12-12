@@ -7,6 +7,7 @@
     python -m ngpay build               # run the SQL layers + data quality + reconciliation
     python -m ngpay all                 # fetch, parse and build
     python -m ngpay analyze             # export the an_* analysis views to CSV, print headline tables
+    python -m ngpay decompose           # split nominal growth into volume, inflation and FX effects
     python -m ngpay status              # what is landed, row counts, warnings
 """
 from __future__ import annotations
@@ -74,6 +75,7 @@ def main(argv=None) -> int:
     ap.add_argument("--only", choices=["cbn", "nbs"], action="append")
     sub.add_parser("status")
     sub.add_parser("analyze")
+    sub.add_parser("decompose")
     ip = sub.add_parser("import-raw")
     ip.add_argument("path", type=Path)
     ip.add_argument("--source", required=True, choices=sorted(SOURCES))
@@ -96,6 +98,16 @@ def main(argv=None) -> int:
         for v, n in export_csv(con, out).items():
             print(f"  {v:<24} {n:>6,} rows -> {out / (v + '.csv')}")
         print_headline(con)
+        return 0
+    if a.cmd == "decompose":
+        from . import decompose as dc
+        res = dc.run(con)
+        out = settings.data_dir / "analysis"
+        for t, n in dc.write(con, res, out).items():
+            print(f"  {t:<26} {n:>4} rows -> table {t} and {out / (t + '.csv')}")
+        dc.print_summary(res)
+        png = dc.chart(res, out / "decomposition.png")
+        print(f"\nChart: {png}" if png else "\nChart skipped (pip install matplotlib)")
         return 0
 
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex[:6]
@@ -120,6 +132,12 @@ def main(argv=None) -> int:
             if dq_errors:
                 step(step="build:dq", status="failed", rows_out=dq_errors, started_at=_now(),
                      message=f"{dq_errors} blocking data quality failure(s)")
+            else:
+                # keep the dc_* decomposition tables in step with the facts they are computed from
+                from . import decompose as dc
+                started = _now()
+                n = dc.write(con, dc.run(con), settings.data_dir / "analysis")
+                step(step="build:decompose", status="ok", rows_out=sum(n.values()), started_at=started)
         failed = con.execute("SELECT COUNT(*) FROM etl_step_log WHERE run_id=? AND status='failed'",
                              (run_id,)).fetchone()[0]
         final = "failed" if failed else "ok"
