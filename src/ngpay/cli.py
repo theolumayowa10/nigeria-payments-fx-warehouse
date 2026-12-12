@@ -4,6 +4,8 @@
     python -m ngpay fetch [--only cbn]  # download and land raw files only
     python -m ngpay parse               # re-parse landed raw files (offline)
     python -m ngpay import-raw PATH --source cbn_qsb_tables --url URL [--vintage REF]
+    python -m ngpay build               # run the SQL layers + data quality + reconciliation
+    python -m ngpay all                 # fetch, parse and build
     python -m ngpay status              # what is landed, row counts, warnings
 """
 from __future__ import annotations
@@ -21,6 +23,7 @@ from .landing import connect
 from .logging_setup import log, setup_logging
 from .pipeline import run_parse
 from .raw_store import import_file
+from .warehouse import build, print_dq
 
 logger = logging.getLogger("ngpay.cli")
 
@@ -64,6 +67,9 @@ def main(argv=None) -> int:
         sp = sub.add_parser(name)
         sp.add_argument("--only", choices=["cbn", "nbs"], action="append")
     sub.add_parser("parse")
+    sub.add_parser("build")
+    ap = sub.add_parser("all")
+    ap.add_argument("--only", choices=["cbn", "nbs"], action="append")
     sub.add_parser("status")
     ip = sub.add_parser("import-raw")
     ip.add_argument("path", type=Path)
@@ -96,10 +102,15 @@ def main(argv=None) -> int:
                              vintage=a.vintage, notes=a.notes)
             step(step="import-raw", source_id=a.source, raw_file_id=rf.raw_file_id, status="ok", rows_out=1,
                  started_at=_now(), message=str(rf.path))
-        if a.cmd in ("run", "fetch"):
+        if a.cmd in ("run", "fetch", "all"):
             run_fetch(con, settings, tuple(a.only or ("cbn", "nbs")), step_logger=step)
-        if a.cmd in ("run", "parse"):
+        if a.cmd in ("run", "parse", "all"):
             run_parse(con, run_id, step_logger=step)
+        if a.cmd in ("build", "all"):
+            dq_errors = print_dq(build(con, step_logger=step))
+            if dq_errors:
+                step(step="build:dq", status="failed", rows_out=dq_errors, started_at=_now(),
+                     message=f"{dq_errors} blocking data quality failure(s)")
         failed = con.execute("SELECT COUNT(*) FROM etl_step_log WHERE run_id=? AND status='failed'",
                              (run_id,)).fetchone()[0]
         final = "failed" if failed else "ok"

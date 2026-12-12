@@ -22,8 +22,8 @@ repository's cleaned layers is derived from their publications and is not an off
 | Step | Status |
 |---|---|
 | 1. Source audit | Done ([audit notes](docs/step1_source_audit.md)) |
-| 2. Python ETL to raw landing tables | Built and tested; awaiting review |
-| 3. SQL warehouse (staging, cleaned, marts, DQ, reconciliation) | Not started |
+| 2. Python ETL to raw landing tables | Done |
+| 3. SQL warehouse (staging, cleaned, marts, DQ, reconciliation) | Built; awaiting review ([design and results](docs/step3_warehouse.md)) |
 | 4. SQL analysis | Not started |
 | 5. Python decomposition of nominal growth | Not started |
 | 6. Findings, ERD, Power BI export | Not started |
@@ -34,9 +34,9 @@ repository's cleaned layers is derived from their publications and is not an off
 python -m venv .venv
 # Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -e ".[dev]"
-python -m ngpay run          # fetch all sources, land raw files, parse into data/landing/landing.db
+python -m ngpay all          # fetch, parse into landing, build the SQL warehouse, run DQ + reconciliation
 python -m ngpay status       # what was landed, row counts, parser warnings
-pytest                       # 54 tests against fixtures captured from the real files
+pytest                       # 61 tests against fixtures captured from the real files
 ```
 
 The machine running `fetch` must be able to reach `www.cbn.gov.ng` and `microdata.nigerianstat.gov.ng`.
@@ -50,7 +50,7 @@ is copied byte for byte, with its origin recorded as `manual_import`.
 fetch ──> data/raw/<source_id>/<fetch date>/<original file name>   (write-once, read-only, SHA-256)
             │
             └─> raw_file_manifest (url, sha256, size, HTTP headers, vintage, fetched_at)
-parse ──> land_* tables in data/landing/landing.db (SQLite), one row per published cell
+parse ──> land_* tables in data/warehouse.db (SQLite), one row per published cell
             └─> etl_run, etl_step_log, land_parse_warning, plus a JSON-lines log in logs/
 ```
 
