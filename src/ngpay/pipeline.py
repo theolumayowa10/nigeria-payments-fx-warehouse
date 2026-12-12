@@ -53,7 +53,17 @@ def parse_one(con: sqlite3.Connection, m: sqlite3.Row, run_id: str) -> tuple[int
     else:
         raise ValueError(f"no parser for source {sid}")
 
+    # Landing holds the current snapshot of each source and vintage. When a source is re-fetched and its
+    # bytes changed (the NBS catalogue page and the NFEM feed change between runs), the older raw file
+    # stays in the raw store for history, but its landed rows are replaced, so a re-run never stacks
+    # a second copy of the same rows.
+    superseded = [r[0] for r in con.execute(
+        """SELECT raw_file_id FROM raw_file_manifest
+           WHERE source_id = ? AND COALESCE(vintage, '') = COALESCE(?, '') AND raw_file_id < ?""",
+        (sid, m["vintage"], rid))]
     with transaction(con):
+        for old in superseded:
+            clear_raw_file(con, old, list(tables) + ["land_parse_warning"])
         clear_raw_file(con, rid, list(tables) + ["land_parse_warning"])
         n = sum(insert_rows(con, t, rows) for t, rows in tables.items())
         insert_rows(con, "land_parse_warning", _warn_rows(warnings, rid, sid, run_id))
