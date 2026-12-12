@@ -100,4 +100,4 @@ class Settings:
 
     @property
     def db_path(self) -> Path:
-        return self.data_dir / "landing" / "landing.db"
+        return self.data_dir / "warehouse.db"  # landing, staging, core and mart layers in one file

@@ -6,5 +6,6 @@ venv/
 .pytest_cache/
 # Raw downloads and the landing DB are reproducible from the fetch step and can be large.
 data/raw/
+data/*.db
 data/landing/*.db
 logs/
