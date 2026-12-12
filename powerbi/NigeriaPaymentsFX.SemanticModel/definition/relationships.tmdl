@@ -1,0 +1,19 @@
+relationship c9073bf3-33da-5047-90a5-0f0ec60fdd5c
+	fromColumn: fact_payments.date_key
+	toColumn: dim_date.date_key
+
+relationship ed0655bc-243f-577f-8504-e467b48ffce3
+	fromColumn: fact_payments.channel_key
+	toColumn: dim_channel.channel_key
+
+relationship fcd8768d-6d7e-5399-a603-b3a2df84e075
+	fromColumn: fact_fx_monthly.date_key
+	toColumn: dim_date.date_key
+
+relationship 586d5dc2-42de-502a-97e7-1fbe3b0e8c0d
+	fromColumn: fact_fx_daily.date_key
+	toColumn: dim_date.date_key
+
+relationship dff6ba21-52df-585c-98e3-9bd4966323a5
+	fromColumn: fact_cpi.date_key
+	toColumn: dim_date.date_key

@@ -1,0 +1,104 @@
+table decomposition_ticket_mix
+	lineageTag: 402311cc-b3b4-5ef5-9874-27ddd3b1b12c
+
+	column period
+		dataType: string
+		lineageTag: 18520f34-a0d1-56b3-ae73-d79ee6aaf37d
+		summarizeBy: none
+		sourceColumn: period
+		sortByColumn: period_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column kind
+		dataType: string
+		lineageTag: cef5faff-1758-549d-960b-1792a78f44bc
+		summarizeBy: none
+		sourceColumn: kind
+
+		annotation SummarizationSetBy = Automatic
+
+	column real_ticket_base
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4be7277f-4bc7-5d1e-8938-74555291080a
+		summarizeBy: sum
+		sourceColumn: real_ticket_base
+
+		annotation SummarizationSetBy = Automatic
+
+	column real_ticket_comp
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 21439e4b-ad46-5de5-971b-b2e00af5e227
+		summarizeBy: sum
+		sourceColumn: real_ticket_comp
+
+		annotation SummarizationSetBy = Automatic
+
+	column change_ngn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bdea0221-2e2e-5f25-84d0-6c8fc69e709d
+		summarizeBy: sum
+		sourceColumn: change_ngn
+
+		annotation SummarizationSetBy = Automatic
+
+	column within_ngn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0706cedd-a202-5fdf-be35-e81fbb1e691b
+		summarizeBy: sum
+		sourceColumn: within_ngn
+
+		annotation SummarizationSetBy = Automatic
+
+	column mix_ngn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 349ba1a3-1f8d-5193-a2da-771ef136fa1e
+		summarizeBy: sum
+		sourceColumn: mix_ngn
+
+		annotation SummarizationSetBy = Automatic
+
+	column within_log
+		dataType: double
+		formatString: 0.000
+		lineageTag: 866bf1ed-b8dc-582e-b7c0-630492a4782e
+		summarizeBy: sum
+		sourceColumn: within_log
+
+		annotation SummarizationSetBy = Automatic
+
+	column mix_log
+		dataType: double
+		formatString: 0.000
+		lineageTag: 6441f05f-cd27-52cc-9e93-364beee90efb
+		summarizeBy: sum
+		sourceColumn: mix_log
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_order
+		dataType: int64
+		isHidden
+		lineageTag: d0886570-b67f-5f53-918d-7f8f204c083c
+		summarizeBy: none
+		sourceColumn: period_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition decomposition_ticket_mix = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CsvFolder & "\decomposition_ticket_mix.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"period", type text}, {"kind", type text}, {"real_ticket_base", type number}, {"real_ticket_comp", type number}, {"change_ngn", type number}, {"within_ngn", type number}, {"mix_ngn", type number}, {"within_log", type number}, {"mix_log", type number}}, "en-US"),
+				    Ordered = Table.AddColumn(Typed, "period_order", each if [kind] = "annual" then Number.FromText(Text.Start([period], 4)) else if [kind] = "latest_ytd" then 3000 else 4000, Int64.Type)
+				in
+				    Ordered
+
+	annotation PBI_ResultType = Table
