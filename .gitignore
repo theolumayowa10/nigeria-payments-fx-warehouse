@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+# Raw downloads and the landing DB are reproducible from the fetch step and can be large.
+data/raw/
+data/landing/*.db
+logs/
