@@ -1,0 +1,110 @@
+// DAX measures for the Nigeria Payments & FX model.
+// Create them in a measure table (Home > Enter data > empty table "_Measures"), then paste each one.
+// Written against the CSV export in this folder. They have not been run in Power BI from this repository's
+// pipeline (no Power BI in CI), so check the "Core Value" card against findings: 2025 nominal = N3,062.0 tn.
+//
+// Design: every "Core" measure is restricted to the like-for-like five channels inside the core window
+// (Jan 2021 to Mar 2026). That makes YoY automatically blank where the prior year is a different definition.
+// YoY uses dim_date[month_index] (year*12+month) instead of time-intelligence functions, because the date
+// table is monthly and Power BI time intelligence expects a contiguous daily calendar.
+
+// ---------- base sums (fact columns are additive; never sum CPI or FX columns) ----------
+Transactions = SUM ( fact_payments[volume] )
+Value NGN = SUM ( fact_payments[value_ngn] )
+Value Real NGN 2024 = SUM ( fact_payments[value_ngn_real_2024] )
+Value USD = SUM ( fact_payments[value_usd] )
+
+// one measure that follows the value_basis slicer (nominal naira / real 2024 naira / USD)
+Value =
+VAR b = SELECTEDVALUE ( value_basis[value_basis], "nominal_ngn" )
+RETURN
+    SWITCH ( b, "real_ngn_2024", [Value Real NGN 2024], "usd", [Value USD], [Value NGN] )
+
+// ---------- like-for-like core ----------
+Core Transactions =
+CALCULATE ( [Transactions], dim_channel[in_core_total] = 1, dim_date[is_core_window] = 1 )
+
+Core Value =
+CALCULATE ( [Value], dim_channel[in_core_total] = 1, dim_date[is_core_window] = 1 )
+
+Core Avg Ticket = DIVIDE ( [Core Value], [Core Transactions] )
+
+Value Share =
+DIVIDE ( [Core Value], CALCULATE ( [Core Value], REMOVEFILTERS ( dim_channel ) ) )
+
+Volume Share =
+DIVIDE ( [Core Transactions], CALCULATE ( [Core Transactions], REMOVEFILTERS ( dim_channel ) ) )
+
+// ---------- year on year: same months one year earlier, only if both sides have the same month count ----------
+Core Value LY =
+VAR months = FILTER ( VALUES ( dim_date[month_index] ), NOT ISBLANK ( [Core Transactions] ) )
+VAR lo = MINX ( months, dim_date[month_index] )
+VAR hi = MAXX ( months, dim_date[month_index] )
+VAR n = COUNTROWS ( months )
+VAR ly =
+    CALCULATE (
+        [Core Value],
+        REMOVEFILTERS ( dim_date ),
+        dim_date[month_index] >= lo - 12,
+        dim_date[month_index] <= hi - 12
+    )
+VAR nly =
+    CALCULATE (
+        COUNTROWS ( FILTER ( VALUES ( dim_date[month_index] ), NOT ISBLANK ( [Core Transactions] ) ) ),
+        REMOVEFILTERS ( dim_date ),
+        dim_date[month_index] >= lo - 12,
+        dim_date[month_index] <= hi - 12
+    )
+RETURN
+    IF ( n > 0 && nly = n, ly )
+
+Core Value YoY % = DIVIDE ( [Core Value] - [Core Value LY], [Core Value LY] )
+
+Core Transactions LY =
+VAR months = FILTER ( VALUES ( dim_date[month_index] ), NOT ISBLANK ( [Core Transactions] ) )
+VAR lo = MINX ( months, dim_date[month_index] )
+VAR hi = MAXX ( months, dim_date[month_index] )
+VAR n = COUNTROWS ( months )
+VAR nly =
+    CALCULATE (
+        COUNTROWS ( FILTER ( VALUES ( dim_date[month_index] ), NOT ISBLANK ( [Core Transactions] ) ) ),
+        REMOVEFILTERS ( dim_date ),
+        dim_date[month_index] >= lo - 12,
+        dim_date[month_index] <= hi - 12
+    )
+RETURN
+    IF (
+        n > 0 && nly = n,
+        CALCULATE (
+            [Core Transactions],
+            REMOVEFILTERS ( dim_date ),
+            dim_date[month_index] >= lo - 12,
+            dim_date[month_index] <= hi - 12
+        )
+    )
+
+Core Transactions YoY % =
+DIVIDE ( [Core Transactions] - [Core Transactions LY], [Core Transactions LY] )
+
+// ---------- rolling 12 months ending at the last month in context; blank unless all 12 months exist ----------
+Core Value R12M =
+VAR hi = MAXX ( FILTER ( VALUES ( dim_date[month_index] ), NOT ISBLANK ( [Core Transactions] ) ), dim_date[month_index] )
+VAR win =
+    CALCULATETABLE (
+        FILTER ( VALUES ( dim_date[month_index] ), NOT ISBLANK ( [Core Transactions] ) ),
+        REMOVEFILTERS ( dim_date ),
+        dim_date[month_index] > hi - 12,
+        dim_date[month_index] <= hi
+    )
+RETURN
+    IF (
+        COUNTROWS ( win ) = 12,
+        CALCULATE ( [Core Value], REMOVEFILTERS ( dim_date ), dim_date[month_index] > hi - 12, dim_date[month_index] <= hi )
+    )
+
+// ---------- context series (averages, never sums) ----------
+CPI Headline (2024=100) =
+CALCULATE ( AVERAGE ( fact_cpi[cpi_index_2024] ), fact_cpi[cpi_series] = "HEADLINE" )
+
+NGN per USD (avg) =
+CALCULATE ( AVERAGE ( fact_fx_monthly[usd_ngn_avg] ), fact_fx_monthly[is_primary] = 1 )

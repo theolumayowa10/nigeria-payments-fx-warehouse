@@ -1,99 +1,165 @@
 # Nigeria Payments & FX Warehouse
 
-**Business question:** after adjusting for inflation and naira devaluation, how have Nigerian payment
-volumes, values and channel mix (NIP, POS, mobile, web, ATM, cheque) really changed?
+**Business question:** after adjusting for inflation and naira devaluation, how have Nigerian payment volumes,
+values and channel mix (NIP, POS, mobile, web, ATM, cheque) really changed?
 
-The project uses only public regulator publications, with no access requests and no Kaggle:
+**Answer in one line:** from 2021 to 2025 the number of payments tripled and naira value rose 4.6x, but real value
+only doubled (×1.92) and dollar value rose a quarter (×1.25). Payments got smaller and moved to POS and mobile, and
+real value has been falling year on year since October 2025.
+→ **[One-page findings](docs/findings.md)**
 
-| Source | Publisher | What we use | Format |
-|---|---|---|---|
-| Quarterly Statistical Bulletin, Table A.9 | CBN | Monthly payment volume and value by channel, 2003 to Mar 2026 | Excel (one workbook per quarter) |
-| Quarterly Statistical Bulletin, Table D.13 | CBN | Monthly ₦/US$ rates (I&E/NFEM from Apr 2017) | Excel |
-| Quarterly Statistical Bulletin, Table C.1.1b | CBN (from NBS) | CPI, base 2024 = 100 | Excel |
-| NFEM daily rates | CBN | Daily official rate, Dec 2024 onward | JSON API behind the rates page |
-| e-Payment statistics page | CBN | Annual totals incl. USSD, RTGS, Direct Debit, 2018 to H1 2024 | HTML |
-| CPI releases | NBS | Old base (Nov 2009 = 100) 1995 to 2024, new base (2024 = 100) 2023 onward | Excel, zip of Excel and PDF |
+![Decomposition of nominal growth](docs/img/decomposition.png)
 
-Source attribution: **Central Bank of Nigeria** and **National Bureau of Statistics**. Everything in this
-repository's cleaned layers is derived from their publications and is not an official CBN or NBS series.
+Built only from public regulator publications, with no access requests and no Kaggle. Every number in the marts traces
+back to a cell in a hashed, untouched raw file.
 
-## Project status
+## Architecture
 
-| Step | Status |
-|---|---|
-| 1. Source audit | Done ([audit notes](docs/step1_source_audit.md)) |
-| 2. Python ETL to raw landing tables | Done |
-| 3. SQL warehouse (staging, cleaned, marts, DQ, reconciliation) | Approved ([design and results](docs/step3_warehouse.md)) |
-| 4. SQL analysis (YoY, rolling, channel share, real and USD views) | Approved ([views, choices and results](docs/step4_analysis.md)) |
-| 5. Python decomposition of nominal growth | Built; awaiting review ([method, choices and results](docs/step5_decomposition.md)) |
-| 6. Findings, ERD, Power BI export | Not started |
+```mermaid
+flowchart LR
+    subgraph Sources
+        A[CBN QSB workbook<br/>A.9 payments, D.13 FX, C.1.1b CPI]
+        B[CBN NFEM daily API]
+        C[CBN e-payment page]
+        D[NBS CPI releases]
+    end
+    subgraph ETL[Python ETL]
+        R[(raw store<br/>write-once, SHA-256)]
+        L[(land_* tables<br/>one row per published cell)]
+    end
+    subgraph WH[SQL warehouse, SQLite]
+        S[stg_* staging<br/>typed, latest vintage, de-duplicated]
+        F[dim_* / fact_*<br/>channel regimes, CPI splice]
+        M[mart_* and an_* views<br/>real, USD, YoY, rolling, share]
+        Q[dq_result and recon_*<br/>17 checks + 5 reconciliations]
+    end
+    A & B & C & D --> R --> L --> S --> F --> M
+    F --> Q
+    M --> P[Python decomposition<br/>dc_* tables + chart]
+    M & P --> X[Power BI CSV export]
+```
 
-## Running the ETL
+## Entity relationship diagram (core star schema)
+
+```mermaid
+erDiagram
+    dim_date ||--o{ fact_payments : date_key
+    dim_channel ||--o{ fact_payments : channel_key
+    dim_date ||--o{ fact_fx : date_key
+    dim_date ||--o{ fact_fx_daily : date_key
+    dim_date ||--o{ fact_cpi : date_key
+    dim_date {
+        int date_key PK "YYYYMM"
+        text period_month
+        int is_core_window "Jan 2021 to Mar 2026"
+        text fx_regime "pre_unification | unified"
+        text payments_scope_regime "intra-bank included from 2020"
+    }
+    dim_channel {
+        int channel_key PK
+        text channel_code
+        text regime_code "one row per definition period"
+        text valid_from
+        text valid_to
+        int in_core_total "like-for-like five channels"
+        text evidence "cbn_footnote reconciled inferred unverified"
+    }
+    fact_payments {
+        int date_key FK
+        int channel_key FK
+        real volume
+        real value_ngn
+        text source_cell "e.g. A9!F256"
+    }
+    fact_fx {
+        int date_key FK
+        text fx_window "IE_NFEM INTERBANK WDAS_RDAS"
+        real usd_ngn_avg
+        real usd_ngn_eop
+        int is_primary
+    }
+    fact_fx_daily {
+        text rate_date PK
+        int date_key FK
+        real usd_ngn_wavg
+    }
+    fact_cpi {
+        int date_key FK
+        text cpi_series "HEADLINE FOOD CORE"
+        real cpi_index_2024
+        text cpi_source "2024 base or rescaled 2009 base"
+    }
+```
+
+`mart_payments_monthly` joins these into one row per channel-month with nominal, real (2024 naira) and USD values.
+The `an_*` analysis views and `dc_*` decomposition tables sit on top. See [the warehouse design](docs/step3_warehouse.md).
+
+## Run it
 
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -e ".[dev]"
-python -m ngpay all          # fetch, parse into landing, build the SQL warehouse, run DQ + reconciliation
-python -m ngpay status       # what was landed, row counts, parser warnings
-python -m ngpay analyze      # export the an_* analysis views to CSV and print the headline tables
-python -m ngpay decompose    # split nominal growth into volume, inflation and FX effects (+ chart)
-pytest                       # 67 tests against fixtures captured from the real files
+python -m ngpay all             # fetch, parse, build warehouse, DQ, reconciliation, decomposition
+python -m ngpay analyze         # export the an_* views to CSV and print the headline tables
+python -m ngpay decompose       # print the decomposition and draw the chart
+python -m ngpay export-powerbi  # refresh exports/powerbi/
+python -m ngpay status          # what was landed, row counts, parser warnings
+pytest                          # 68 tests on fixtures captured from the real files
 ```
 
-The machine running `fetch` must be able to reach `www.cbn.gov.ng` and `microdata.nigerianstat.gov.ng`.
-If it can't, save the files some other way and register them with
-`python -m ngpay import-raw PATH --source cbn_qsb_tables --url <original URL> --vintage <refNo>`. The file
-is copied byte for byte, with its origin recorded as `manual_import`.
+The machine running `fetch` must reach `www.cbn.gov.ng` and `microdata.nigerianstat.gov.ng`. If it can't, download
+the files in a browser and register them with
+`python -m ngpay import-raw PATH --source cbn_qsb_tables --url <original URL> --vintage <refNo>`.
 
-## Step 2 design: raw and landing layers
+## Repository
 
-```
-fetch ──> data/raw/<source_id>/<fetch date>/<original file name>   (write-once, read-only, SHA-256)
-            │
-            └─> raw_file_manifest (url, sha256, size, HTTP headers, vintage, fetched_at)
-parse ──> land_* tables in data/warehouse.db (SQLite), one row per published cell
-            └─> etl_run, etl_step_log, land_parse_warning, plus a JSON-lines log in logs/
-```
+| Path | What it is |
+|---|---|
+| `src/ngpay/` | ETL (fetch, raw store, parsers, landing), warehouse runner, analysis export, decomposition, Power BI export |
+| `sql/00…60_*.sql` | reference mappings, staging, core, marts, data quality, reconciliation, analysis views |
+| `tests/` | 68 pytest tests; fixtures are byte-identical captures or cell dumps of the real files |
+| `exports/powerbi/` | [Power BI-ready star schema](exports/powerbi/README.md), DAX measures, data dictionary, manifest |
+| `docs/` | one write-up per step, plus the [findings](docs/findings.md) |
 
-The choices, and why:
+## How it was built
 
-- **Raw files are never modified.** Bytes are written once, set read-only and hashed. A changed file from
-  the publisher becomes a new file next to the old one, so earlier bulletin vintages survive. Before
-  parsing, each file's hash is checked again.
-- **Landing is long and verbatim.** Each published cell becomes a row that keeps the publisher's labels
-  and cell text (`header_1_raw`, `value_raw`, ...), plus a parsed number. Each row also carries the Excel
-  row and column and a `raw_file_id`, so any number in a later mart can be traced back to its source cell.
-  Landing does no renaming, unit conversion, de-duplication or imputation. That work belongs to staging
-  in Step 3, where it can be reviewed in SQL.
-- **Tables are found by printed title, not sheet name.** Sheet names drift between vintages (`D13 ` has a
-  trailing space). The parser finds "Table A.9: Selected Payments System Statistics" wherever it sits.
-- **Problems are recorded, not fixed.** Duplicate NFEM days, `n. a.` markers, a stale workbook title and a
-  missing year label in the NBS file each produce a row in `land_parse_warning`, and the data is kept as
-  published.
-- **Footnotes are data.** Table footnotes (for example "From 2020 data captured includes intra-bank
-  transactions") land in `land_qsb_note`. They document the definition breaks the warehouse has to model.
-- **SQLite for landing.** It is one portable file with no server to run, which keeps the portfolio easy
-  to reproduce. The SQL in Steps 3 and 4 will stay ANSI-leaning so it ports to PostgreSQL.
-- **PDFs are kept, not parsed.** Every series we need has an Excel, JSON or HTML original, which is more
-  faithful than extracting tables from a PDF. The NBS PDFs (the rebasing note, and the monthly reports
-  inside the zips) stay in the raw store as documentation.
+| Step | Write-up |
+|---|---|
+| 1. Source audit: formats, date ranges, terms, definition breaks | [step1_source_audit.md](docs/step1_source_audit.md) |
+| 2. Python ETL into raw landing tables | [step2_etl.md](docs/step2_etl.md) |
+| 3. SQL warehouse: staging, core, marts, data quality, reconciliation | [step3_warehouse.md](docs/step3_warehouse.md) |
+| 4. SQL analysis: YoY, rolling, channel share, real and USD views | [step4_analysis.md](docs/step4_analysis.md) |
+| 5. Python decomposition into volume, inflation and FX effects | [step5_decomposition.md](docs/step5_decomposition.md) |
+| 6. Findings, ERD, Power BI export | this README, [findings.md](docs/findings.md), [exports/powerbi](exports/powerbi/README.md) |
 
-### Landing tables
+Each write-up explains the choices made and why each beats the alternative.
 
-| Table | Grain | Source |
-|---|---|---|
-| `raw_file_manifest` | one landed file | all |
-| `land_qsb_index` | one bulletin catalogue entry | CBN QSB API |
-| `land_qsb_cell` | one cell of A.9, D.13 or C.1.1b, per vintage | CBN QSB workbooks |
-| `land_qsb_note` | one footnote line | CBN QSB workbooks |
-| `land_nfem_daily` | one record of the NFEM payload (duplicates kept, ranked) | CBN NFEM API |
-| `land_epayment_annual` | one row of an annual e-payment table | CBN e-payment page |
-| `land_epayment_note` | one note under a table | CBN e-payment page |
-| `land_nbs_cpi_release` | one file in the NBS CPI catalogue | NBS NADA |
-| `land_nbs_cpi_cell` | one cell of NBS CPI Table 1, per release | NBS CPI workbooks |
-| `land_parse_warning` | one anomaly a parser saw and left alone | all |
-| `etl_run`, `etl_step_log` | one run, one step | pipeline |
+## Sources and terms
+
+| Source | Publisher | What is used | Format |
+|---|---|---|---|
+| Quarterly Statistical Bulletin, Table A.9 | CBN | Monthly payment volume and value by channel, 2003 to Mar 2026 | Excel |
+| Quarterly Statistical Bulletin, Table D.13 | CBN | Monthly ₦/US$ rates (I&E/NFEM from Apr 2017) | Excel |
+| Quarterly Statistical Bulletin, Table C.1.1b | CBN (from NBS) | CPI, 2024 = 100 (cross-check) | Excel |
+| NFEM daily rates | CBN | Daily official rate, Dec 2024 onward (cross-check) | JSON API |
+| e-Payment statistics page | CBN | Annual channel totals 2018 to H1 2024 (reconciliation) | HTML |
+| CPI releases | NBS | Old base (Nov 2009 = 100) to 2024, new base (2024 = 100) from 2023 | Excel, zip |
+
+CBN's website terms allow reproduction with CBN stated as the source and no amendment of the content. NBS files are
+labelled "Public use"; no other terms were found. Attribution: **Central Bank of Nigeria** and **National Bureau of
+Statistics**. The cleaned layers and exports are derived data, not an official CBN or NBS series. Raw files are not
+committed; `fetch` downloads them and `exports/powerbi/manifest.json` records their SHA-256.
+
+## Assumptions (all signed off during review)
+
+1. **Like-for-like total** = Cheque, ATM, POS, Web (incl. NIP) and mobile-app transfers, Jan 2021 to Mar 2026. NEFT
+   and NIP after its 2025 return are excluded, because their overlap with Web is unknown.
+2. **Primary FX series** = I&E/NFEM monthly average from Apr 2017, interbank before. USD values are converted monthly.
+3. **CPI splice:** before 2023, the NBS Nov 2009 = 100 index is divided by a constant 7.618, which is the observed
+   old/new ratio in every one of the 24 overlap months (2023 to 2024; identical to 12 decimal places, which suggests NBS rescaled the old series rather than re-estimating it).
+4. **Real values** are in average-2024 naira, deflated monthly by headline CPI.
+5. Nothing is imputed. `n.a.` months are absent, not zero.
 
 ## Known definition breaks (from the audit)
 
