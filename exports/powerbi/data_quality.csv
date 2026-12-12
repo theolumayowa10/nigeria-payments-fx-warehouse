@@ -1,15 +1,15 @@
 check_id,layer,severity,status,observed,expected,detail
 cpi_headline_continuous_2003_on,core,error,pass,0,0,months since 2003-01 without a headline CPI
 cpi_recomputed_yoy_matches_published,core,warn,pass,0,0,months where YoY recomputed from the spliced index differs from NBS published YoY by >0.05pp: 
-cpi_splice_ratio_constant_core,core,error,pass,"factor 5.853642 over 24 months, spread 5.33e-15",constant ratio over >=12 overlap months,old base / new base must be a pure rescale for the splice to be valid
-cpi_splice_ratio_constant_food,core,error,pass,"factor 9.586202 over 24 months, spread 1.78e-15",constant ratio over >=12 overlap months,old base / new base must be a pure rescale for the splice to be valid
-cpi_splice_ratio_constant_headline,core,error,pass,"factor 7.618304 over 24 months, spread 1.78e-15",constant ratio over >=12 overlap months,old base / new base must be a pure rescale for the splice to be valid
+cpi_splice_ratio_constant_core,core,error,pass,"factor 5.853642 over 24 months, spread 0.0",constant ratio over >=12 overlap months,old base / new base must be a pure rescale for the splice to be valid
+cpi_splice_ratio_constant_food,core,error,pass,"factor 9.586202 over 24 months, spread 0.0",constant ratio over >=12 overlap months,old base / new base must be a pure rescale for the splice to be valid
+cpi_splice_ratio_constant_headline,core,error,pass,"factor 7.618304 over 24 months, spread 0.0",constant ratio over >=12 overlap months,old base / new base must be a pure rescale for the splice to be valid
 fact_fx_daily_unique_date,core,error,pass,0,0,duplicate NFEM dates after de-duplication
 fact_fx_one_primary_per_month,core,error,pass,0,0,months with more or fewer than one primary rate
 fact_payments_regime_coverage,core,error,pass,0,0,staged channel-months with a value that fall in no definition regime (would be silently dropped)
 fact_payments_unique_grain,core,error,pass,0,0,"duplicate (date_key, channel_code) rows"
-fx_daily_wavg_within_high_low,core,warn,fail,1,0,"publisher inconsistency, kept as published: weighted average outside [low, high] on 2026-03-06 (wavg 1393.26, low 1398.00, high 1404.00)"
-fx_monthly_jump_over_20pct,core,warn,fail,5,review,"primary-rate months moving >20% vs prior month: 2016-07 (+27%), 2017-04 (+23%), 2023-06 (+32%), 2023-07 (+26%), 2024-02 (+59%)"
+fx_daily_wavg_within_high_low,core,warn,fail,1,0,"publisher inconsistency, kept as published: weighted average outside [low, high] on 2026-03-06 (wavg 1393.26, low 1398.0, high 1404.0)"
+fx_monthly_jump_over_20pct,core,warn,fail,5,review,"primary-rate months moving >20% vs prior month: 2016-07 (27.0%), 2017-04 (23.0%), 2023-06 (32.0%), 2023-07 (26.0%), 2024-02 (59.0%)"
 payments_non_negative,core,error,pass,0,0,negative volume or value
 payments_value_without_volume,core,warn,pass,0,0,channel-months with only one of volume/value published
 core_window_channels_complete,mart,error,pass,0,0,core-window months missing any of the 5 like-for-like channels: 

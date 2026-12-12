@@ -32,9 +32,9 @@ win AS (
     SELECT b.*,
            -- channel share of the like-for-like total in the same month
            CASE WHEN in_core_total = 1 THEN volume * 1.0
-                / SUM(volume)    FILTER (WHERE in_core_total = 1) OVER (PARTITION BY date_key) END AS share_volume,
+                / NULLIF(SUM(volume)    FILTER (WHERE in_core_total = 1) OVER (PARTITION BY date_key), 0) END AS share_volume,
            CASE WHEN in_core_total = 1 THEN value_ngn
-                / SUM(value_ngn) FILTER (WHERE in_core_total = 1) OVER (PARTITION BY date_key) END AS share_value,
+                / NULLIF(SUM(value_ngn) FILTER (WHERE in_core_total = 1) OVER (PARTITION BY date_key), 0) END AS share_value,
            -- same month last year, same definition
            LAG(date_key, 12)            OVER w AS ly_date_key,
            LAG(volume, 12)              OVER w AS ly_volume,
@@ -58,12 +58,12 @@ win AS (
 SELECT date_key, period_month, year, quarter, month_index, is_core_window,
        channel_code, channel_name, channel_group, regime_code, in_core_total,
        volume, value_ngn, value_ngn_real_2024, value_usd, avg_ticket_ngn,
-       CASE WHEN volume > 0 THEN value_ngn_real_2024 / volume END AS avg_ticket_real_2024,
+       CASE WHEN volume > 0 THEN value_ngn_real_2024 / NULLIF(volume, 0) END AS avg_ticket_real_2024,
        share_volume, share_value,
-       CASE WHEN ly_date_key = date_key - 100 THEN volume * 1.0 / ly_volume - 1 END              AS yoy_volume,
-       CASE WHEN ly_date_key = date_key - 100 THEN value_ngn / ly_value_ngn - 1 END              AS yoy_value_nominal,
-       CASE WHEN ly_date_key = date_key - 100 THEN value_ngn_real_2024 / ly_value_real - 1 END   AS yoy_value_real,
-       CASE WHEN ly_date_key = date_key - 100 THEN value_usd / ly_value_usd - 1 END              AS yoy_value_usd,
+       CASE WHEN ly_date_key = date_key - 100 THEN volume * 1.0 / NULLIF(ly_volume, 0) - 1 END              AS yoy_volume,
+       CASE WHEN ly_date_key = date_key - 100 THEN value_ngn / NULLIF(ly_value_ngn, 0) - 1 END              AS yoy_value_nominal,
+       CASE WHEN ly_date_key = date_key - 100 THEN value_ngn_real_2024 / NULLIF(ly_value_real, 0) - 1 END   AS yoy_value_real,
+       CASE WHEN ly_date_key = date_key - 100 THEN value_usd / NULLIF(ly_value_usd, 0) - 1 END              AS yoy_value_usd,
        CASE WHEN n_3m  = 3  THEN vol_3m_avg  END AS volume_3m_avg,
        CASE WHEN n_3m  = 3  THEN real_3m_avg END AS value_real_3m_avg,
        CASE WHEN n_12m = 12 THEN vol_12m_sum   END AS volume_12m_sum,
@@ -110,24 +110,24 @@ w AS (
 )
 SELECT date_key, period_month, year, channels,
        volume, value_ngn, value_ngn_real_2024, value_usd,
-       value_ngn / volume           AS avg_ticket_ngn,
-       value_ngn_real_2024 / volume AS avg_ticket_real_2024,
-       value_usd / volume           AS avg_ticket_usd,
+       value_ngn / NULLIF(volume, 0)           AS avg_ticket_ngn,
+       value_ngn_real_2024 / NULLIF(volume, 0) AS avg_ticket_real_2024,
+       value_usd / NULLIF(volume, 0)           AS avg_ticket_usd,
        cpi_index_2024, usd_ngn_avg,
-       CASE WHEN ly_date_key = date_key - 100 THEN volume * 1.0 / ly_volume - 1 END            AS yoy_volume,
-       CASE WHEN ly_date_key = date_key - 100 THEN value_ngn / ly_value_ngn - 1 END            AS yoy_value_nominal,
-       CASE WHEN ly_date_key = date_key - 100 THEN value_ngn_real_2024 / ly_value_real - 1 END AS yoy_value_real,
-       CASE WHEN ly_date_key = date_key - 100 THEN value_usd / ly_value_usd - 1 END            AS yoy_value_usd,
-       CASE WHEN ly_date_key = date_key - 100 THEN cpi_index_2024 / ly_cpi - 1 END             AS yoy_cpi_inflation,
-       CASE WHEN ly_date_key = date_key - 100 THEN usd_ngn_avg / ly_fx - 1 END                 AS yoy_naira_per_usd,
+       CASE WHEN ly_date_key = date_key - 100 THEN volume * 1.0 / NULLIF(ly_volume, 0) - 1 END            AS yoy_volume,
+       CASE WHEN ly_date_key = date_key - 100 THEN value_ngn / NULLIF(ly_value_ngn, 0) - 1 END            AS yoy_value_nominal,
+       CASE WHEN ly_date_key = date_key - 100 THEN value_ngn_real_2024 / NULLIF(ly_value_real, 0) - 1 END AS yoy_value_real,
+       CASE WHEN ly_date_key = date_key - 100 THEN value_usd / NULLIF(ly_value_usd, 0) - 1 END            AS yoy_value_usd,
+       CASE WHEN ly_date_key = date_key - 100 THEN cpi_index_2024 / NULLIF(ly_cpi, 0) - 1 END             AS yoy_cpi_inflation,
+       CASE WHEN ly_date_key = date_key - 100 THEN usd_ngn_avg / NULLIF(ly_fx, 0) - 1 END                 AS yoy_naira_per_usd,
        CASE WHEN n_12m = 12 THEN vol_12m  END AS volume_12m_sum,
        CASE WHEN n_12m = 12 THEN nom_12m  END AS value_nominal_12m_sum,
        CASE WHEN n_12m = 12 THEN real_12m END AS value_real_12m_sum,
        CASE WHEN n_12m = 12 THEN usd_12m  END AS value_usd_12m_sum,
-       100.0 * volume / vol_first               AS idx_volume,
-       100.0 * value_ngn / nom_first            AS idx_value_nominal,
-       100.0 * value_ngn_real_2024 / real_first AS idx_value_real,
-       100.0 * value_usd / usd_first            AS idx_value_usd
+       100.0 * volume / NULLIF(vol_first, 0)               AS idx_volume,
+       100.0 * value_ngn / NULLIF(nom_first, 0)            AS idx_value_nominal,
+       100.0 * value_ngn_real_2024 / NULLIF(real_first, 0) AS idx_value_real,
+       100.0 * value_usd / NULLIF(usd_first, 0)            AS idx_value_usd
 FROM w;
 
 -- ---------------------------------------------------------------------
@@ -148,8 +148,8 @@ WITH y AS (
 s AS (
     SELECT y.*,
            CASE WHEN months = 12 THEN 1 ELSE 0 END AS is_full_year,
-           volume * 1.0 / SUM(volume) OVER (PARTITION BY year)  AS share_volume,
-           value_ngn / SUM(value_ngn) OVER (PARTITION BY year)  AS share_value
+           volume * 1.0 / NULLIF(SUM(volume) OVER (PARTITION BY year), 0)  AS share_volume,
+           value_ngn / NULLIF(SUM(value_ngn) OVER (PARTITION BY year), 0)  AS share_value
     FROM y
 )
 SELECT year, months, is_full_year, channel_code, channel_name, regime_code,
@@ -159,13 +159,13 @@ SELECT year, months, is_full_year, channel_code, channel_name, regime_code,
        RANK() OVER (PARTITION BY year ORDER BY volume DESC)    AS rank_by_volume,
        -- YoY only between two full years of the same definition
        CASE WHEN is_full_year = 1 AND LAG(is_full_year) OVER p = 1 AND LAG(year) OVER p = year - 1
-            THEN volume * 1.0 / LAG(volume) OVER p - 1 END                         AS yoy_volume,
+            THEN volume * 1.0 / NULLIF(LAG(volume) OVER p, 0) - 1 END                         AS yoy_volume,
        CASE WHEN is_full_year = 1 AND LAG(is_full_year) OVER p = 1 AND LAG(year) OVER p = year - 1
-            THEN value_ngn / LAG(value_ngn) OVER p - 1 END                         AS yoy_value_nominal,
+            THEN value_ngn / NULLIF(LAG(value_ngn) OVER p, 0) - 1 END                         AS yoy_value_nominal,
        CASE WHEN is_full_year = 1 AND LAG(is_full_year) OVER p = 1 AND LAG(year) OVER p = year - 1
-            THEN value_ngn_real_2024 / LAG(value_ngn_real_2024) OVER p - 1 END     AS yoy_value_real,
+            THEN value_ngn_real_2024 / NULLIF(LAG(value_ngn_real_2024) OVER p, 0) - 1 END     AS yoy_value_real,
        CASE WHEN is_full_year = 1 AND LAG(is_full_year) OVER p = 1 AND LAG(year) OVER p = year - 1
-            THEN value_usd / LAG(value_usd) OVER p - 1 END                         AS yoy_value_usd,
+            THEN value_usd / NULLIF(LAG(value_usd) OVER p, 0) - 1 END                         AS yoy_value_usd,
        CASE WHEN LAG(year) OVER p = year - 1
             THEN 100 * (share_value - LAG(share_value) OVER p) END                 AS share_value_change_pp,
        CASE WHEN LAG(year) OVER p = year - 1
@@ -189,18 +189,18 @@ WITH y AS (
 )
 SELECT year, months, CASE WHEN months = 12 THEN 1 ELSE 0 END AS is_full_year,
        volume, value_ngn, value_ngn_real_2024, value_usd,
-       value_ngn / volume AS avg_ticket_ngn,
-       value_ngn_real_2024 / volume AS avg_ticket_real_2024,
-       value_ngn / value_ngn_real_2024 * 100 AS implied_deflator,   -- value-weighted CPI actually applied
-       value_ngn / value_usd                 AS implied_fx,         -- value-weighted naira per USD applied
+       value_ngn / NULLIF(volume, 0) AS avg_ticket_ngn,
+       value_ngn_real_2024 / NULLIF(volume, 0) AS avg_ticket_real_2024,
+       value_ngn / NULLIF(value_ngn_real_2024, 0) * 100 AS implied_deflator,   -- value-weighted CPI actually applied
+       value_ngn / NULLIF(value_usd, 0)                 AS implied_fx,         -- value-weighted naira per USD applied
        cpi_avg, fx_avg,
-       CASE WHEN months = 12 AND LAG(months) OVER o = 12 THEN volume * 1.0 / LAG(volume) OVER o - 1 END AS yoy_volume,
-       CASE WHEN months = 12 AND LAG(months) OVER o = 12 THEN value_ngn / LAG(value_ngn) OVER o - 1 END AS yoy_value_nominal,
+       CASE WHEN months = 12 AND LAG(months) OVER o = 12 THEN volume * 1.0 / NULLIF(LAG(volume) OVER o, 0) - 1 END AS yoy_volume,
+       CASE WHEN months = 12 AND LAG(months) OVER o = 12 THEN value_ngn / NULLIF(LAG(value_ngn) OVER o, 0) - 1 END AS yoy_value_nominal,
        CASE WHEN months = 12 AND LAG(months) OVER o = 12
-            THEN value_ngn_real_2024 / LAG(value_ngn_real_2024) OVER o - 1 END AS yoy_value_real,
-       CASE WHEN months = 12 AND LAG(months) OVER o = 12 THEN value_usd / LAG(value_usd) OVER o - 1 END AS yoy_value_usd,
-       CASE WHEN months = 12 AND LAG(months) OVER o = 12 THEN cpi_avg / LAG(cpi_avg) OVER o - 1 END     AS yoy_cpi_avg,
-       CASE WHEN months = 12 AND LAG(months) OVER o = 12 THEN fx_avg / LAG(fx_avg) OVER o - 1 END       AS yoy_fx_avg
+            THEN value_ngn_real_2024 / NULLIF(LAG(value_ngn_real_2024) OVER o, 0) - 1 END AS yoy_value_real,
+       CASE WHEN months = 12 AND LAG(months) OVER o = 12 THEN value_usd / NULLIF(LAG(value_usd) OVER o, 0) - 1 END AS yoy_value_usd,
+       CASE WHEN months = 12 AND LAG(months) OVER o = 12 THEN cpi_avg / NULLIF(LAG(cpi_avg) OVER o, 0) - 1 END     AS yoy_cpi_avg,
+       CASE WHEN months = 12 AND LAG(months) OVER o = 12 THEN fx_avg / NULLIF(LAG(fx_avg) OVER o, 0) - 1 END       AS yoy_fx_avg
 FROM y
 WINDOW o AS (ORDER BY year);
 
@@ -220,10 +220,10 @@ SELECT a.year AS year_from, z.year AS year_to, a.channel_code, a.channel_name,
        a.share_value  AS share_value_from,  z.share_value  AS share_value_to,
        100 * (z.share_value - a.share_value)   AS share_value_change_pp,
        -- compound annual growth rate over the span
-       POWER(z.volume * 1.0 / a.volume, 1.0 / (z.year - a.year)) - 1                   AS cagr_volume,
-       POWER(z.value_ngn / a.value_ngn, 1.0 / (z.year - a.year)) - 1                   AS cagr_value_nominal,
-       POWER(z.value_ngn_real_2024 / a.value_ngn_real_2024, 1.0 / (z.year - a.year)) - 1 AS cagr_value_real,
-       POWER(z.value_usd / a.value_usd, 1.0 / (z.year - a.year)) - 1                   AS cagr_value_usd
+       POWER(z.volume * 1.0 / NULLIF(a.volume, 0), 1.0 / NULLIF(z.year - a.year, 0)) - 1                   AS cagr_volume,
+       POWER(z.value_ngn / NULLIF(a.value_ngn, 0), 1.0 / NULLIF(z.year - a.year, 0)) - 1                   AS cagr_value_nominal,
+       POWER(z.value_ngn_real_2024 / NULLIF(a.value_ngn_real_2024, 0), 1.0 / NULLIF(z.year - a.year, 0)) - 1 AS cagr_value_real,
+       POWER(z.value_usd / NULLIF(a.value_usd, 0), 1.0 / NULLIF(z.year - a.year, 0)) - 1                   AS cagr_value_usd
 FROM a JOIN z ON z.channel_code = a.channel_code AND z.regime_code = a.regime_code;
 
 -- ---------------------------------------------------------------------
@@ -271,9 +271,9 @@ WITH f AS (
 )
 SELECT date_key, period_month, year, fx_regime, fx_window, usd_ngn_avg, usd_ngn_eop,
        CASE WHEN LAG(month_index) OVER o = month_index - 1
-            THEN usd_ngn_avg / LAG(usd_ngn_avg) OVER o - 1 END       AS mom_naira_per_usd,
+            THEN usd_ngn_avg / NULLIF(LAG(usd_ngn_avg) OVER o, 0) - 1 END       AS mom_naira_per_usd,
        CASE WHEN LAG(month_index, 12) OVER o = month_index - 12
-            THEN usd_ngn_avg / LAG(usd_ngn_avg, 12) OVER o - 1 END   AS yoy_naira_per_usd,
+            THEN usd_ngn_avg / NULLIF(LAG(usd_ngn_avg, 12) OVER o, 0) - 1 END   AS yoy_naira_per_usd,
        CASE WHEN COUNT(*) OVER r3 = 3 THEN AVG(usd_ngn_avg) OVER r3 END AS usd_ngn_3m_avg
 FROM f
 WINDOW o  AS (ORDER BY month_index),

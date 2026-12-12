@@ -28,12 +28,12 @@ WITH page AS (
 SELECT p.year, p.period_start || '..' || p.period_end AS period, p.channel_code, p.epay_label,
        a.months_found, a.months_expected,
        p.volume AS published_volume, a.volume AS a9_volume,
-       ROUND(100.0 * (a.volume - p.volume) / p.volume, 4) AS volume_diff_pct,
+       ROUND(100.0 * (a.volume - p.volume) / NULLIF(p.volume, 0), 4) AS volume_diff_pct,
        p.value_ngn AS published_value_ngn, a.value_ngn AS a9_value_ngn,
-       ROUND(100.0 * (a.value_ngn - p.value_ngn) / p.value_ngn, 4) AS value_diff_pct,
+       ROUND(100.0 * (a.value_ngn - p.value_ngn) / NULLIF(p.value_ngn, 0), 4) AS value_diff_pct,
        CASE WHEN a.months_found < a.months_expected THEN 'a9_incomplete'
-            WHEN ABS(a.volume - p.volume) / p.volume <= 0.005
-             AND ABS(a.value_ngn - p.value_ngn) / p.value_ngn <= 0.005 THEN 'match'
+            WHEN ABS(a.volume - p.volume) / NULLIF(p.volume, 0) <= 0.005
+             AND ABS(a.value_ngn - p.value_ngn) / NULLIF(p.value_ngn, 0) <= 0.005 THEN 'match'
             ELSE 'mismatch' END AS status
 FROM page p JOIN a9 a ON a.year = p.year AND a.channel_code = p.channel_code
 ORDER BY p.year, p.channel_code;
@@ -122,5 +122,5 @@ INSERT INTO dq_result
 SELECT 'recon_R3_end_period', 'reconciliation', 'warn',
        CASE WHEN COUNT(*) = 0 THEN 'pass' ELSE 'fail' END, COUNT(*), '0',
        'months where D.13 end-period differs from the last daily weighted average by >N0.10: '
-       || COALESCE(GROUP_CONCAT(period_month || printf(' (%.4f vs %.4f)', d13_eop, last_day_wavg), ', '), '')
+       || COALESCE(GROUP_CONCAT(period_month || ' (' || ROUND(d13_eop, 4) || ' vs ' || ROUND(last_day_wavg, 4) || ')', ', '), '')
 FROM recon_fx_monthly_vs_daily WHERE status = 'eop_mismatch';
