@@ -212,3 +212,51 @@ def test_powerbi_export(wh, tmp_path):
     m = json.loads((tmp_path / "manifest.json").read_text())
     assert m["data_quality"]["blocking_failures"] == 0 and len(m["raw_files"]) == 6
     assert all(len(f["sha256"]) == 64 for f in m["raw_files"])
+
+
+# ---------------------------------------------------------------- several QSB vintages landed
+
+def test_older_vintages_are_landed_but_never_used(tmp_path, qsb_xlsx, nbs_dec24_xlsx, nbs_oct26_zip):
+    """`fetch` lands the latest bulletin plus Q4 2025 and Q4 2024. An older vintage may lack C.1.1b
+    and may carry different (pre-revision) numbers; neither may reach the warehouse."""
+    import json
+    from .conftest import build_workbook
+    cells = json.loads((FIX / "qsb_cells.json").read_text())
+    old_a9 = [list(r) for r in cells["A9"]]
+    for r in old_a9:                      # pretend every A.9 number was later revised
+        for i, v in enumerate(r):
+            if i > 0 and isinstance(v, (int, float)):
+                r[i] = v * 2
+    old = tmp_path / "Q4_2024_bulletin.xlsx"
+    old.write_bytes(build_workbook({"Menu": cells["Menu"], "A9": old_a9, "D13 ": cells["D13 "]}))
+
+    def make(with_old):
+        d = tmp_path / ("multi" if with_old else "single")
+        con = connect(d / "warehouse.db")
+        files = [(FIX / "qsb_index.json", "cbn_qsb_index", None),
+                 (qsb_xlsx, "cbn_qsb_tables", "stabull-2026-no2b"),
+                 (FIX / "nfem_rates.json", "cbn_nfem_daily", None),
+                 (FIX / "epayment_stats.html", "cbn_epayment_page", None),
+                 (nbs_dec24_xlsx, "nbs_cpi_file", "December 2024 CPI Tables"),
+                 (nbs_oct26_zip, "nbs_cpi_file", "October 2026 CPI Report")]
+        if with_old:
+            files.insert(1, (old, "cbn_qsb_tables", "stabull-2024-no4b"))   # landed first, so a lower id
+        for path, sid, vintage in files:
+            import_file(con, d / "raw", path=path, source_id=sid, source_url="test://fixture", vintage=vintage)
+        run_parse(con, "t")
+        return con, {r["check_id"]: r for r in build(con)}
+
+    single, _ = make(False)
+    multi, dq = make(True)
+    assert q(multi, "SELECT COUNT(*) FROM land_qsb_cell")[0][0] > q(single, "SELECT COUNT(*) FROM land_qsb_cell")[0][0]
+    assert q(multi, "SELECT detail FROM land_parse_warning WHERE code = 'table_not_found'") == \
+        [("C1.1b not in vintage stabull-2024-no4b",)]
+    assert q(multi, "SELECT DISTINCT vintage FROM fact_payments") == [("stabull-2026-no2b",)]
+    for t in ("fact_payments", "fact_fx", "fact_cpi", "an_core_total_annual"):
+        # identical apart from the lineage id, which differs because the old file was landed first
+        cols = ", ".join(r[1] for r in multi.execute(f"PRAGMA table_info({t})") if r[1] != "raw_file_id")
+        sql = f"SELECT {cols} FROM {t} ORDER BY 1, 2"
+        assert q(multi, sql) == q(single, sql), t
+    assert dq["qsb_vintage_used"]["detail"] == \
+        "QSB workbooks landed: 2; warehouse built from stabull-2026-no2b only"
+    assert not [k for k, r in dq.items() if r["severity"] == "error" and r["status"] == "fail"]

@@ -45,6 +45,15 @@ SELECT 'nfem_payload_duplicates_removed', 'staging', 'info', 'pass', n, 'documen
 FROM (SELECT COUNT(*) n FROM land_nfem_daily WHERE dup_rank_in_payload > 1
       AND raw_file_id = (SELECT MAX(raw_file_id) FROM raw_file_manifest WHERE source_id='cbn_nfem_daily')) x;
 
+-- Several QSB vintages can be landed (fetch also takes Q4 2025 and Q4 2024 for revision checks);
+-- staging reads only the newest one. This row makes the choice visible in every build.
+INSERT INTO dq_result
+SELECT 'qsb_vintage_used', 'staging', 'info', 'pass', n,
+       'latest document date',
+       'QSB workbooks landed: ' || CAST(n AS TEXT) || '; warehouse built from '
+       || COALESCE((SELECT vintage FROM stg_qsb_latest_file), 'none') || ' only'
+FROM (SELECT COUNT(*) AS n FROM raw_file_manifest WHERE source_id = 'cbn_qsb_tables') x;
+
 -- ---- validity
 INSERT INTO dq_result
 SELECT 'payments_non_negative', 'core', 'error',

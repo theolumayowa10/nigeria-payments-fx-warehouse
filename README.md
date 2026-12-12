@@ -107,7 +107,7 @@ python -m ngpay analyze         # export the an_* views to CSV and print the hea
 python -m ngpay decompose       # print the decomposition and draw the chart
 python -m ngpay export-powerbi  # refresh exports/powerbi/
 python -m ngpay status          # what was landed, row counts, parser warnings
-pytest                          # 68 tests on fixtures captured from the real files (+4 PostgreSQL tests)
+pytest                          # 69 tests on fixtures captured from the real files (+4 PostgreSQL tests)
 ```
 
 ### Optional: PostgreSQL warehouse
@@ -147,6 +147,11 @@ How it works, and why:
 CI cannot reach the CBN or NBS sites either, so it never downloads anything. It tests against the committed
 fixtures, which are byte-identical captures (JSON, HTML) or cell-by-cell dumps (Excel) of the real files.
 
+`fetch` lands three QSB workbooks: the latest bulletin plus the Q4 2025 and Q4 2024 editions, kept for checking
+revisions. So `land_qsb_cell` holds about 26,600 cells, and the Q4 2024 edition logs one `table_not_found` warning,
+because it predates table C.1.1b (CPI 2024 = 100). The warehouse reads only the newest edition, and the build's
+`qsb_vintage_used` row says which one.
+
 The machine running `fetch` must reach `www.cbn.gov.ng` and `microdata.nigerianstat.gov.ng`. If it can't, download
 the files in a browser and register them with
 `python -m ngpay import-raw PATH --source cbn_qsb_tables --url <original URL> --vintage <refNo>`.
@@ -157,7 +162,7 @@ the files in a browser and register them with
 |---|---|
 | `src/ngpay/` | ETL (fetch, raw store, parsers, landing), warehouse runner, PostgreSQL backend, analysis export, decomposition, Power BI export |
 | `sql/00…60_*.sql` | reference mappings, staging, core, marts, data quality, reconciliation, analysis views |
-| `tests/` | 72 pytest tests (4 need PostgreSQL); fixtures are byte-identical captures or cell dumps of the real files |
+| `tests/` | 73 pytest tests (4 need PostgreSQL); fixtures are byte-identical captures or cell dumps of the real files |
 | `.github/workflows/`, `ci/` | CI: tests on every push, PostgreSQL parity and CLI end-to-end check |
 | `exports/powerbi/` | [Power BI-ready star schema](exports/powerbi/README.md), DAX measures, data dictionary, manifest |
 | `docs/` | one write-up per step, plus the [findings](docs/findings.md) |
