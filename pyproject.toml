@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ngpay"
+version = "0.2.0"
+description = "ETL for a Nigeria payments and FX warehouse built only from public CBN and NBS publications"
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.31",
+  "openpyxl>=3.1",
+  "beautifulsoup4>=4.12",
+  "lxml>=4.9",
+]
+
+[project.optional-dependencies]
+legacy = ["xlrd>=2.0"]   # only for pre-2015 .xls bulletin vintages
+dev = ["pytest>=7"]
+
+[project.scripts]
+ngpay = "ngpay.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

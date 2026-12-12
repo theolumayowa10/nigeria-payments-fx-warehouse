@@ -1,0 +1,120 @@
+"""Command line entry point.
+
+    python -m ngpay run                 # fetch everything, then parse into landing
+    python -m ngpay fetch [--only cbn]  # download and land raw files only
+    python -m ngpay parse               # re-parse landed raw files (offline)
+    python -m ngpay import-raw PATH --source cbn_qsb_tables --url URL [--vintage REF]
+    python -m ngpay status              # what is landed, row counts, warnings
+"""
+from __future__ import annotations
+
+import argparse
+import logging
+import sys
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .config import SOURCES, Settings
+from .fetch import run_fetch
+from .landing import connect
+from .logging_setup import log, setup_logging
+from .pipeline import run_parse
+from .raw_store import import_file
+
+logger = logging.getLogger("ngpay.cli")
+
+
+def _now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def make_step_logger(con, run_id):
+    def step_logger(*, step, status, rows_out=0, started_at, source_id=None, raw_file_id=None, message=None):
+        con.execute(
+            """INSERT INTO etl_step_log (run_id, step, source_id, raw_file_id, status, rows_out, started_at,
+                   finished_at, message) VALUES (?,?,?,?,?,?,?,?,?)""",
+            (run_id, step, source_id, raw_file_id, status, rows_out, started_at, _now(), message))
+        con.commit()
+    return step_logger
+
+
+def status(con) -> None:
+    print("\nRaw files landed:")
+    for r in con.execute("""SELECT raw_file_id, source_id, vintage, size_bytes, substr(sha256,1,12) sha, acquisition,
+                                   fetched_at_utc FROM raw_file_manifest ORDER BY raw_file_id"""):
+        print(f"  #{r['raw_file_id']:<3} {r['source_id']:<18} {str(r['vintage'] or ''):<42.42} "
+              f"{r['size_bytes']:>10,} B  {r['sha']}  {r['acquisition']}  {r['fetched_at_utc']}")
+    print("\nLanding row counts:")
+    for t in ["land_qsb_index", "land_qsb_cell", "land_qsb_note", "land_nfem_daily", "land_epayment_annual",
+              "land_epayment_note", "land_nbs_cpi_release", "land_nbs_cpi_cell", "land_parse_warning"]:
+        n = con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+        print(f"  {t:<24} {n:>8,}")
+    print("\nParse warnings by code:")
+    for r in con.execute("""SELECT parser, code, COUNT(*) n FROM land_parse_warning GROUP BY 1,2 ORDER BY 1,3 DESC"""):
+        print(f"  {r['parser']:<18} {r['code']:<28} {r['n']:>5}")
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(prog="ngpay", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--data-dir", type=Path)
+    p.add_argument("--log-dir", type=Path)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    for name in ("run", "fetch"):
+        sp = sub.add_parser(name)
+        sp.add_argument("--only", choices=["cbn", "nbs"], action="append")
+    sub.add_parser("parse")
+    sub.add_parser("status")
+    ip = sub.add_parser("import-raw")
+    ip.add_argument("path", type=Path)
+    ip.add_argument("--source", required=True, choices=sorted(SOURCES))
+    ip.add_argument("--url", required=True, help="the URL the file was downloaded from (lineage)")
+    ip.add_argument("--vintage")
+    ip.add_argument("--notes")
+    a = p.parse_args(argv)
+
+    settings = Settings()
+    if a.data_dir:
+        settings.data_dir = a.data_dir
+    if a.log_dir:
+        settings.log_dir = a.log_dir
+    con = connect(settings.db_path)
+    if a.cmd == "status":
+        status(con)
+        return 0
+
+    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex[:6]
+    log_path = setup_logging(settings.log_dir, run_id)
+    con.execute("INSERT INTO etl_run (run_id, command, started_at, log_path) VALUES (?,?,?,?)",
+                (run_id, " ".join(sys.argv[1:]) or a.cmd, _now(), str(log_path)))
+    con.commit()
+    step = make_step_logger(con, run_id)
+    log(logger, logging.INFO, "run started", run_id=run_id, cmd=a.cmd, db=str(settings.db_path))
+    try:
+        if a.cmd == "import-raw":
+            rf = import_file(con, settings.raw_dir, path=a.path, source_id=a.source, source_url=a.url,
+                             vintage=a.vintage, notes=a.notes)
+            step(step="import-raw", source_id=a.source, raw_file_id=rf.raw_file_id, status="ok", rows_out=1,
+                 started_at=_now(), message=str(rf.path))
+        if a.cmd in ("run", "fetch"):
+            run_fetch(con, settings, tuple(a.only or ("cbn", "nbs")), step_logger=step)
+        if a.cmd in ("run", "parse"):
+            run_parse(con, run_id, step_logger=step)
+        failed = con.execute("SELECT COUNT(*) FROM etl_step_log WHERE run_id=? AND status='failed'",
+                             (run_id,)).fetchone()[0]
+        final = "failed" if failed else "ok"
+    except Exception as e:
+        log(logger, logging.ERROR, "run crashed", error=repr(e))
+        final = "crashed"
+        raise
+    finally:
+        con.execute("UPDATE etl_run SET finished_at=?, status=? WHERE run_id=?",
+                    (_now(), locals().get("final", "crashed"), run_id))
+        con.commit()
+        log(logger, logging.INFO, "run finished", run_id=run_id, status=locals().get("final", "crashed"))
+    status(con)
+    return 0 if final == "ok" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
