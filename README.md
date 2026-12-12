@@ -23,8 +23,8 @@ repository's cleaned layers is derived from their publications and is not an off
 |---|---|
 | 1. Source audit | Done ([audit notes](docs/step1_source_audit.md)) |
 | 2. Python ETL to raw landing tables | Done |
-| 3. SQL warehouse (staging, cleaned, marts, DQ, reconciliation) | Built; awaiting review ([design and results](docs/step3_warehouse.md)) |
-| 4. SQL analysis | Not started |
+| 3. SQL warehouse (staging, cleaned, marts, DQ, reconciliation) | Approved ([design and results](docs/step3_warehouse.md)) |
+| 4. SQL analysis (YoY, rolling, channel share, real and USD views) | Built; awaiting review ([views, choices and results](docs/step4_analysis.md)) |
 | 5. Python decomposition of nominal growth | Not started |
 | 6. Findings, ERD, Power BI export | Not started |
 
@@ -36,7 +36,8 @@ python -m venv .venv
 pip install -e ".[dev]"
 python -m ngpay all          # fetch, parse into landing, build the SQL warehouse, run DQ + reconciliation
 python -m ngpay status       # what was landed, row counts, parser warnings
-pytest                       # 61 tests against fixtures captured from the real files
+python -m ngpay analyze      # export the an_* analysis views to CSV and print the headline tables
+pytest                       # 66 tests against fixtures captured from the real files
 ```
 
 The machine running `fetch` must be able to reach `www.cbn.gov.ng` and `microdata.nigerianstat.gov.ng`.
