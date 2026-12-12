@@ -107,7 +107,7 @@ python -m ngpay analyze         # export the an_* views to CSV and print the hea
 python -m ngpay decompose       # print the decomposition and draw the chart
 python -m ngpay export-powerbi  # refresh exports/powerbi/
 python -m ngpay status          # what was landed, row counts, parser warnings
-pytest                          # 69 tests on fixtures captured from the real files (+4 PostgreSQL tests)
+pytest                          # 70 tests on fixtures captured from the real files (+4 PostgreSQL tests)
 ```
 
 ### Optional: PostgreSQL warehouse
@@ -162,7 +162,7 @@ the files in a browser and register them with
 |---|---|
 | `src/ngpay/` | ETL (fetch, raw store, parsers, landing), warehouse runner, PostgreSQL backend, analysis export, decomposition, Power BI export |
 | `sql/00…60_*.sql` | reference mappings, staging, core, marts, data quality, reconciliation, analysis views |
-| `tests/` | 73 pytest tests (4 need PostgreSQL); fixtures are byte-identical captures or cell dumps of the real files |
+| `tests/` | 74 pytest tests (4 need PostgreSQL); fixtures are byte-identical captures or cell dumps of the real files |
 | `.github/workflows/`, `ci/` | CI: tests on every push, PostgreSQL parity and CLI end-to-end check |
 | `exports/powerbi/` | [Power BI-ready star schema](exports/powerbi/README.md), DAX measures, data dictionary, manifest |
 | `docs/` | one write-up per step, plus the [findings](docs/findings.md) |
