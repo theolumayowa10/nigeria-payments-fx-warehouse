@@ -1,0 +1,22 @@
+table 'Report Year'
+	lineageTag: f53eec89-ad31-5980-a7ff-203537dc5f61
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3dea7433-f2a9-592d-8fb4-26d5efd2ca19
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Report Year' = calculated
+		mode: import
+		source =
+				UNION (
+				    ROW ( "Year", 2022 ),
+				    ROW ( "Year", 2023 ),
+				    ROW ( "Year", 2024 ),
+				    ROW ( "Year", 2025 )
+				)

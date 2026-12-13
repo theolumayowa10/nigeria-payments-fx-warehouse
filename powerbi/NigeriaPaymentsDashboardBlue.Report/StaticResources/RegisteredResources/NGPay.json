@@ -1,0 +1,22 @@
+{
+  "name": "NGPay",
+  "dataColors": [
+    "#007FFF",
+    "#264E99",
+    "#47B5F0",
+    "#8A7CF0",
+    "#E0982B",
+    "#264E99",
+    "#E04F5F",
+    "#17945F"
+  ],
+  "foreground": "#0B1B33",
+  "background": "#FFFFFF",
+  "tableAccent": "#007FFF",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#0B1B33"
+    }
+  }
+}

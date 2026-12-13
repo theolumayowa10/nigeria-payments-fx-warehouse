@@ -25,6 +25,7 @@ ref table decomposition_channel
 ref table decomposition_channel_contribution
 ref table decomposition_ticket_mix
 ref table data_quality
+ref table 'Report Year'
 ref table signals_growth
 ref table signals_channels
 ref table multiplier_chain

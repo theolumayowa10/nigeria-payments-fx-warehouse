@@ -4,6 +4,7 @@ table signals_channels
 
 	column k
 		dataType: int64
+		formatString: 0
 		lineageTag: 3f6c78d7-b44e-541e-9117-bf3706be60a4
 		summarizeBy: none
 		isNameInferred
@@ -29,49 +30,13 @@ table signals_channels
 
 		annotation SummarizationSetBy = Automatic
 
-	column title
-		dataType: string
-		lineageTag: e79ddce3-3105-5e8f-96e2-1e5af1a7b05d
-		summarizeBy: none
-		isNameInferred
-		sourceColumn: [title]
-
-		annotation SummarizationSetBy = Automatic
-
-	column sub
-		dataType: string
-		lineageTag: 6f5bb9d6-de31-586b-aedc-c7470f04d537
-		summarizeBy: none
-		isNameInferred
-		sourceColumn: [sub]
-
-		annotation SummarizationSetBy = Automatic
-
-	column val
-		dataType: string
-		lineageTag: 1550f966-30f1-5040-8344-5a390777d807
-		summarizeBy: none
-		isNameInferred
-		sourceColumn: [val]
-
-		annotation SummarizationSetBy = Automatic
-
-	column tone
-		dataType: string
-		lineageTag: 49e30f36-e014-59fb-929a-5422b0a266e0
-		summarizeBy: none
-		isNameInferred
-		sourceColumn: [tone]
-
-		annotation SummarizationSetBy = Automatic
-
 	partition signals_channels = calculated
 		mode: import
 		source =
 				UNION (
-				    ROW ( "k", 1, "icon", "card", "tint", "teal", "title", "POS share", "sub", "Payments: " & FORMAT ( CALCULATE ( [r Share Tx 2021], dim_channel[channel_code] = "POS" ), "0.0%" ) & " → " & FORMAT ( CALCULATE ( [r Share Tx 2025], dim_channel[channel_code] = "POS" ), "0.0%" ), "val", SUBSTITUTE ( FORMAT ( ( CALCULATE ( [r Share Tx 2025], dim_channel[channel_code] = "POS" ) - CALCULATE ( [r Share Tx 2021], dim_channel[channel_code] = "POS" ) ) * 100, "+0.0;-0.0" ), "-", "−" ) & " pp", "tone", "good" ),
-				    ROW ( "k", 2, "icon", "phone", "tint", "blue", "title", "Mobile share", "sub", "Payments: " & FORMAT ( CALCULATE ( [r Share Tx 2021], dim_channel[channel_code] = "MOBILE" ), "0.0%" ) & " → " & FORMAT ( CALCULATE ( [r Share Tx 2025], dim_channel[channel_code] = "MOBILE" ), "0.0%" ), "val", SUBSTITUTE ( FORMAT ( ( CALCULATE ( [r Share Tx 2025], dim_channel[channel_code] = "MOBILE" ) - CALCULATE ( [r Share Tx 2021], dim_channel[channel_code] = "MOBILE" ) ) * 100, "+0.0;-0.0" ), "-", "−" ) & " pp", "tone", "good" ),
-				    ROW ( "k", 3, "icon", "globe", "tint", "teal", "title", "Web share", "sub", "Payments: " & FORMAT ( CALCULATE ( [r Share Tx 2021], dim_channel[channel_code] = "WEB" ), "0.0%" ) & " → " & FORMAT ( CALCULATE ( [r Share Tx 2025], dim_channel[channel_code] = "WEB" ), "0.0%" ), "val", SUBSTITUTE ( FORMAT ( ( CALCULATE ( [r Share Tx 2025], dim_channel[channel_code] = "WEB" ) - CALCULATE ( [r Share Tx 2021], dim_channel[channel_code] = "WEB" ) ) * 100, "+0.0;-0.0" ), "-", "−" ) & " pp", "tone", "neutral" ),
-				    ROW ( "k", 4, "icon", "pie", "tint", "purple", "title", "Web share", "sub", "Value: " & FORMAT ( CALCULATE ( [r Share Value 2021], dim_channel[channel_code] = "WEB" ), "0.0%" ) & " → " & FORMAT ( CALCULATE ( [r Share Value 2025], dim_channel[channel_code] = "WEB" ), "0.0%" ), "val", SUBSTITUTE ( FORMAT ( ( CALCULATE ( [r Share Value 2025], dim_channel[channel_code] = "WEB" ) - CALCULATE ( [r Share Value 2021], dim_channel[channel_code] = "WEB" ) ) * 100, "+0.0;-0.0" ), "-", "−" ) & " pp", "tone", "neutral" ),
-				    ROW ( "k", 5, "icon", "cash", "tint", "amber", "title", "ATM real ticket, 2025", "sub", "₦" & FORMAT ( CALCULATE ( [r Ticket Real 2024], dim_channel[channel_code] = "ATM" ) / 1E3, "0.0" ) & "k → ₦" & FORMAT ( CALCULATE ( [r Ticket Real 2025], dim_channel[channel_code] = "ATM" ) / 1E3, "0.0" ) & "k, flagged", "val", SUBSTITUTE ( FORMAT ( DIVIDE ( CALCULATE ( [r Ticket Real 2025], dim_channel[channel_code] = "ATM" ), CALCULATE ( [r Ticket Real 2024], dim_channel[channel_code] = "ATM" ) ) - 1, "+0%;-0%" ), "-", "−" ), "tone", "neutral" )
+				    ROW ( "k", 1, "icon", "card", "tint", "teal" ),
+				    ROW ( "k", 2, "icon", "phone", "tint", "blue" ),
+				    ROW ( "k", 3, "icon", "globe", "tint", "teal" ),
+				    ROW ( "k", 4, "icon", "pie", "tint", "purple" ),
+				    ROW ( "k", 5, "icon", "cash", "tint", "amber" )
 				)
