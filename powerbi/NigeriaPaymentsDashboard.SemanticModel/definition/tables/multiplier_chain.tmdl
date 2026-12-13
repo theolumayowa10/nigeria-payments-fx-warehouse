@@ -4,6 +4,7 @@ table multiplier_chain
 
 	column k
 		dataType: int64
+		formatString: 0
 		lineageTag: 58d70818-7a13-5bf7-bb08-18945928988f
 		summarizeBy: none
 		isNameInferred
@@ -20,15 +21,6 @@ table multiplier_chain
 
 		annotation SummarizationSetBy = Automatic
 
-	column mult
-		dataType: double
-		lineageTag: cda2158e-cd63-5031-9dd7-277487a3303a
-		summarizeBy: none
-		isNameInferred
-		sourceColumn: [mult]
-
-		annotation SummarizationSetBy = Automatic
-
 	column kind
 		dataType: string
 		lineageTag: f02f9f8d-eacc-5ccb-8b4e-2b4ad6e93d38
@@ -38,39 +30,12 @@ table multiplier_chain
 
 		annotation SummarizationSetBy = Automatic
 
-	column n
-		dataType: double
-		lineageTag: 18de7ec7-a219-5588-bcf1-bd748a1bb9be
-		summarizeBy: none
-		isNameInferred
-		sourceColumn: [n]
-
-		annotation SummarizationSetBy = Automatic
-
-	column r
-		dataType: double
-		lineageTag: 93a7d16e-3c66-50ec-8c6e-9698024ce6f8
-		summarizeBy: none
-		isNameInferred
-		sourceColumn: [r]
-
-		annotation SummarizationSetBy = Automatic
-
-	column u
-		dataType: double
-		lineageTag: 37172986-4716-5449-b58e-b45ed1dac458
-		summarizeBy: none
-		isNameInferred
-		sourceColumn: [u]
-
-		annotation SummarizationSetBy = Automatic
-
 	partition multiplier_chain = calculated
 		mode: import
 		source =
 				UNION (
-				    ROW ( "k", 1, "step", "Number of payments", "mult", LOOKUPVALUE ( decomposition_total[volume_mult], decomposition_total[period], "2025 vs 2021" ), "kind", "up", "n", LOOKUPVALUE ( decomposition_total[nominal_mult], decomposition_total[period], "2025 vs 2021" ), "r", LOOKUPVALUE ( decomposition_total[real_mult], decomposition_total[period], "2025 vs 2021" ), "u", LOOKUPVALUE ( decomposition_total[usd_mult], decomposition_total[period], "2025 vs 2021" ) ),
-				    ROW ( "k", 2, "step", "Real size of a payment", "mult", LOOKUPVALUE ( decomposition_total[real_ticket_mult], decomposition_total[period], "2025 vs 2021" ), "kind", "down", "n", LOOKUPVALUE ( decomposition_total[nominal_mult], decomposition_total[period], "2025 vs 2021" ), "r", LOOKUPVALUE ( decomposition_total[real_mult], decomposition_total[period], "2025 vs 2021" ), "u", LOOKUPVALUE ( decomposition_total[usd_mult], decomposition_total[period], "2025 vs 2021" ) ),
-				    ROW ( "k", 3, "step", "Prices (CPI)", "mult", LOOKUPVALUE ( decomposition_total[inflation_mult], decomposition_total[period], "2025 vs 2021" ), "kind", "up", "n", LOOKUPVALUE ( decomposition_total[nominal_mult], decomposition_total[period], "2025 vs 2021" ), "r", LOOKUPVALUE ( decomposition_total[real_mult], decomposition_total[period], "2025 vs 2021" ), "u", LOOKUPVALUE ( decomposition_total[usd_mult], decomposition_total[period], "2025 vs 2021" ) ),
-				    ROW ( "k", 4, "step", "Naira per US dollar", "mult", LOOKUPVALUE ( decomposition_total[fx_mult], decomposition_total[period], "2025 vs 2021" ), "kind", "fx", "n", LOOKUPVALUE ( decomposition_total[nominal_mult], decomposition_total[period], "2025 vs 2021" ), "r", LOOKUPVALUE ( decomposition_total[real_mult], decomposition_total[period], "2025 vs 2021" ), "u", LOOKUPVALUE ( decomposition_total[usd_mult], decomposition_total[period], "2025 vs 2021" ) )
+				    ROW ( "k", 1, "step", "Number of payments", "kind", "up" ),
+				    ROW ( "k", 2, "step", "Real size of a payment", "kind", "up" ),
+				    ROW ( "k", 3, "step", "Prices (CPI)", "kind", "up" ),
+				    ROW ( "k", 4, "step", "Naira per US dollar", "kind", "fx" )
 				)

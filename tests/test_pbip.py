@@ -12,7 +12,8 @@ def _build(tmp_path):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.write_model(tmp_path, r"C:\data")
-    mod.write_report(tmp_path)
+    for theme in mod.REPORTS:
+        mod.write_report(tmp_path, theme)
     return mod
 
 
@@ -48,6 +49,8 @@ def _spec_fields(node, used, made):
         for k, v in node.items():
             if k == "as":
                 made.update(v if isinstance(v, list) else [v])
+            elif k == "pivot":  # pivot makes one field per value of the pivoted column (channel codes)
+                made.update(["WEB", "MOBILE", "POS", "ATM", "CHEQUE"])
             elif k == "field" and isinstance(v, str):
                 used.add(v)
             _spec_fields(v, used, made)
@@ -70,3 +73,30 @@ def test_deneb_specs_only_use_fields_the_visual_receives(tmp_path):
         given = {p["displayName"] for p in mod.FIELDS[slot]}
         missing = used - given - made - {"value", "label"}
         assert not missing, (slot, missing)
+
+
+def test_slicers_are_real_and_both_themes_share_one_model(tmp_path):
+    mod = _build(tmp_path)
+    for theme, name in mod.REPORTS.items():
+        pbir = json.loads((tmp_path / f"{name}.Report" / "definition.pbir").read_text(encoding="utf-8"))
+        assert pbir["datasetReference"]["byPath"]["path"] == f"../{mod.NAME}.SemanticModel"
+        visuals = [json.loads(f.read_text(encoding="utf-8")) for f in (tmp_path / f"{name}.Report").rglob("visual.json")]
+        slicers = [v for v in visuals if v["visual"]["visualType"] == "slicer"]
+        assert len(slicers) == 6  # Year in focus, Channels, Trend window on each page
+        assert all(v["visual"].get("syncGroup") for v in slicers)
+    model = (tmp_path / f"{mod.NAME}.SemanticModel" / "definition" / "tables" / "_Measures.tmdl").read_text(encoding="utf-8")
+    assert "SELECTEDVALUE ( 'Report Year'[Year], 2025 )" in model
+    # no field a visual receives is pinned to a calendar year (2021 is the fixed base, so allowed)
+    names = [p["queryRef"] for ps in mod.FIELDS.values() for p in ps]
+    assert not [n for n in names if re.search(r"20(22|23|24|25)", n)]
+
+
+def test_specs_have_hover_tooltips_and_no_hard_coded_year(tmp_path):
+    mod = _build(tmp_path)
+    for theme in ("green", "blue"):
+        mod.DV.set_theme(theme)
+        specs = json.dumps(mod.DV.page_specs())
+        assert "'2025" not in specs and "2025'" not in specs and "vs 2024" not in specs
+        for slot in ("a1", "b1", "e1", "f1", "a2", "b2", "d2", "e2", "f2", "d1"):
+            assert '"tooltip"' in json.dumps(mod.DV.page_specs()[slot]), slot
+    mod.DV.set_theme("green")
