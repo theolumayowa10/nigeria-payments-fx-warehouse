@@ -1,0 +1,113 @@
+table dim_date
+	lineageTag: 2c34ac50-f304-5140-a3f0-0e16d64dd12b
+
+	column date_key
+		dataType: int64
+		lineageTag: c775cd05-f858-52d9-8fa4-8af7a3a2d41f
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 1e3fe031-0df8-5302-b774-fa3f678bc42d
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_end
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 58cb8fb7-0ffc-5713-983a-34a77be39858
+		summarizeBy: none
+		sourceColumn: month_end
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_month
+		dataType: string
+		lineageTag: 63ca7bf7-45a4-5fc7-8aa4-d46a443c318c
+		summarizeBy: none
+		sourceColumn: period_month
+		sortByColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		lineageTag: f7d8cb45-99a2-523f-91f9-eac49fdf04a8
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		lineageTag: 2f5d5861-0eb5-5b23-ada3-e1fdda14ea5a
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		lineageTag: 01a2409e-20e1-5fe1-8b0d-7e8203f7a1af
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_quarter
+		dataType: string
+		lineageTag: e10d2b6e-3d7a-5ec2-8f6e-851712c48df0
+		summarizeBy: none
+		sourceColumn: year_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_index
+		dataType: int64
+		lineageTag: f72c7e77-b4ac-55ec-a20d-a0a66f81484c
+		summarizeBy: none
+		sourceColumn: month_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_core_window
+		dataType: int64
+		lineageTag: 5c98f08c-2e90-53df-ab8e-9eee6eda0a68
+		summarizeBy: none
+		sourceColumn: is_core_window
+
+		annotation SummarizationSetBy = Automatic
+
+	column fx_regime
+		dataType: string
+		lineageTag: 2df21649-3f04-5ac7-82e1-5c8f4d253935
+		summarizeBy: none
+		sourceColumn: fx_regime
+
+		annotation SummarizationSetBy = Automatic
+
+	column payments_scope_regime
+		dataType: string
+		lineageTag: e9d1d349-64db-5f0c-a707-6e74e206c207
+		summarizeBy: none
+		sourceColumn: payments_scope_regime
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CsvFolder & "\dim_date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date_key", Int64.Type}, {"month_start", type date}, {"month_end", type date}, {"period_month", type text}, {"year", Int64.Type}, {"quarter", Int64.Type}, {"month", Int64.Type}, {"year_quarter", type text}, {"month_index", Int64.Type}, {"is_core_window", Int64.Type}, {"fx_regime", type text}, {"payments_scope_regime", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

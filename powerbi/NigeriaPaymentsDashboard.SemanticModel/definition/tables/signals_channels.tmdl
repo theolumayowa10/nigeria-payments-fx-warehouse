@@ -1,0 +1,42 @@
+table signals_channels
+	isHidden
+	lineageTag: bee70b5f-42cd-515b-9297-317c1d99602a
+
+	column k
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f6c78d7-b44e-541e-9117-bf3706be60a4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [k]
+
+		annotation SummarizationSetBy = Automatic
+
+	column icon
+		dataType: string
+		lineageTag: 36963d9a-ea6b-5a27-9f7c-71afa1158baa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [icon]
+
+		annotation SummarizationSetBy = Automatic
+
+	column tint
+		dataType: string
+		lineageTag: 385901b5-ba28-5a63-824b-66eaa88ab450
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [tint]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition signals_channels = calculated
+		mode: import
+		source =
+				UNION (
+				    ROW ( "k", 1, "icon", "card", "tint", "teal" ),
+				    ROW ( "k", 2, "icon", "phone", "tint", "blue" ),
+				    ROW ( "k", 3, "icon", "globe", "tint", "teal" ),
+				    ROW ( "k", 4, "icon", "pie", "tint", "purple" ),
+				    ROW ( "k", 5, "icon", "cash", "tint", "amber" )
+				)

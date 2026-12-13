@@ -1,0 +1,74 @@
+table fact_fx_monthly
+	lineageTag: 34e42429-5739-53bd-bc50-a6babdadbc40
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: 80d16f0a-65aa-52a2-bd92-ff97852a031a
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column fx_window
+		dataType: string
+		lineageTag: de584afa-32c8-5bd2-9783-73130613b9e5
+		summarizeBy: none
+		sourceColumn: fx_window
+
+		annotation SummarizationSetBy = Automatic
+
+	column usd_ngn_avg
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9c99540d-3cfa-5c03-8498-0e42a66f332f
+		summarizeBy: none
+		sourceColumn: usd_ngn_avg
+
+		annotation SummarizationSetBy = Automatic
+
+	column usd_ngn_eop
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 589cf366-586a-502d-b2a4-2e234222b813
+		summarizeBy: none
+		sourceColumn: usd_ngn_eop
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_primary
+		dataType: int64
+		lineageTag: a737232f-f9ce-5de3-ac77-83870d7cd9ae
+		summarizeBy: none
+		sourceColumn: is_primary
+
+		annotation SummarizationSetBy = Automatic
+
+	column vintage
+		dataType: string
+		lineageTag: 2ed33b70-59f1-553d-9bf2-059875ad7a4a
+		summarizeBy: none
+		sourceColumn: vintage
+
+		annotation SummarizationSetBy = Automatic
+
+	column raw_file_id
+		dataType: int64
+		isHidden
+		lineageTag: 857745ab-3b27-5314-9d2e-cf8a5fa283db
+		summarizeBy: none
+		sourceColumn: raw_file_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_fx_monthly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CsvFolder & "\fact_fx_monthly.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date_key", Int64.Type}, {"fx_window", type text}, {"usd_ngn_avg", type number}, {"usd_ngn_eop", type number}, {"is_primary", Int64.Type}, {"vintage", type text}, {"raw_file_id", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

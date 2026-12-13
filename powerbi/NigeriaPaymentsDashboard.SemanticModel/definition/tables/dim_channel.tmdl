@@ -1,0 +1,114 @@
+table dim_channel
+	lineageTag: abedd8b9-60d1-5a99-b829-0cb65c815d2f
+
+	column channel_key
+		dataType: int64
+		isHidden
+		lineageTag: 1a233fbd-bfcd-55b1-8f8a-1a7af862ab46
+		summarizeBy: none
+		sourceColumn: channel_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_code
+		dataType: string
+		lineageTag: fad10a39-b1c9-5d7a-a340-c14e641fa274
+		summarizeBy: none
+		sourceColumn: channel_code
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_name
+		dataType: string
+		lineageTag: d58b92fd-3fdd-555f-bef6-7ff48bef3a6a
+		summarizeBy: none
+		sourceColumn: channel_name
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_group
+		dataType: string
+		lineageTag: 1c0c2c90-33fd-586e-87b2-800c585525b6
+		summarizeBy: none
+		sourceColumn: channel_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column regime_code
+		dataType: string
+		lineageTag: 61f8ca9b-85cc-5afb-a4ae-2765240ebca2
+		summarizeBy: none
+		sourceColumn: regime_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column valid_from
+		dataType: string
+		lineageTag: 2764ed41-1d40-5677-baf7-1460bd318757
+		summarizeBy: none
+		sourceColumn: valid_from
+
+		annotation SummarizationSetBy = Automatic
+
+	column valid_to
+		dataType: string
+		lineageTag: 54b3c29e-362e-5353-9e41-972a1fe867c2
+		summarizeBy: none
+		sourceColumn: valid_to
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_core_total
+		dataType: int64
+		lineageTag: d82fc2cb-35fc-50f1-a900-5684493c5465
+		summarizeBy: none
+		sourceColumn: in_core_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column evidence
+		dataType: string
+		lineageTag: 864c4b39-7e02-56e0-a68d-6c423a79141f
+		summarizeBy: none
+		sourceColumn: evidence
+
+		annotation SummarizationSetBy = Automatic
+
+	column definition_note
+		dataType: string
+		lineageTag: c8984532-0772-5629-b40e-f3e880953302
+		summarizeBy: none
+		sourceColumn: definition_note
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		isHidden
+		lineageTag: a7c6e4d0-b6fe-5256-80f3-55dbd4f1039f
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column a9_label
+		dataType: string
+		lineageTag: 28929442-5a1a-5220-a5d0-fce33c7b37ca
+		summarizeBy: none
+		sourceColumn: a9_label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_channel = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CsvFolder & "\dim_channel.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"channel_key", Int64.Type}, {"channel_code", type text}, {"channel_name", type text}, {"channel_group", type text}, {"regime_code", type text}, {"valid_from", type text}, {"valid_to", type text}, {"in_core_total", Int64.Type}, {"evidence", type text}, {"definition_note", type text}, {"sort_order", Int64.Type}, {"a9_label", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

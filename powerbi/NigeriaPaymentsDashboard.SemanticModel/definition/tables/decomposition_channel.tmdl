@@ -1,0 +1,256 @@
+table decomposition_channel
+	lineageTag: 777f4bbb-9128-586e-88ff-e070e28aa078
+
+	column period
+		dataType: string
+		lineageTag: 7a55617f-9b1a-5ab0-b609-eec4a9e8cacf
+		summarizeBy: none
+		sourceColumn: period
+		sortByColumn: period_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column kind
+		dataType: string
+		lineageTag: a6d31cfb-0e19-5db2-bf4a-45f0f6bc819c
+		summarizeBy: none
+		sourceColumn: kind
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_code
+		dataType: string
+		lineageTag: 3912b5c5-9175-5da4-b66c-0112da5b3150
+		summarizeBy: none
+		sourceColumn: channel_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column nominal_log
+		dataType: double
+		formatString: 0.000
+		lineageTag: 93d6f546-6c6f-5b64-a154-c45a91afdf0f
+		summarizeBy: sum
+		sourceColumn: nominal_log
+
+		annotation SummarizationSetBy = Automatic
+
+	column nominal_mult
+		dataType: double
+		formatString: 0.000\x
+		lineageTag: 817ccfbd-255d-520c-8181-295caaf0d859
+		summarizeBy: sum
+		sourceColumn: nominal_mult
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume_log
+		dataType: double
+		formatString: 0.000
+		lineageTag: 6786e64f-0d1d-5297-81b1-9a1e532f96fb
+		summarizeBy: sum
+		sourceColumn: volume_log
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume_mult
+		dataType: double
+		formatString: 0.000\x
+		lineageTag: cc024844-69d6-5289-8755-aa86c643ae64
+		summarizeBy: sum
+		sourceColumn: volume_mult
+
+		annotation SummarizationSetBy = Automatic
+
+	column real_ticket_log
+		dataType: double
+		formatString: 0.000
+		lineageTag: d8b3f54c-2faf-54f7-8318-e9710906a2f1
+		summarizeBy: sum
+		sourceColumn: real_ticket_log
+
+		annotation SummarizationSetBy = Automatic
+
+	column real_ticket_mult
+		dataType: double
+		formatString: 0.000\x
+		lineageTag: 8e4fe1ad-9927-56fd-a4db-c9c90de7d63a
+		summarizeBy: sum
+		sourceColumn: real_ticket_mult
+
+		annotation SummarizationSetBy = Automatic
+
+	column inflation_log
+		dataType: double
+		formatString: 0.000
+		lineageTag: 582f268c-f318-51d3-8fd0-2b16a3d58e6a
+		summarizeBy: sum
+		sourceColumn: inflation_log
+
+		annotation SummarizationSetBy = Automatic
+
+	column inflation_mult
+		dataType: double
+		formatString: 0.000\x
+		lineageTag: e4ab39d2-7de4-58eb-a5c0-2035f5931eef
+		summarizeBy: sum
+		sourceColumn: inflation_mult
+
+		annotation SummarizationSetBy = Automatic
+
+	column usd_ticket_log
+		dataType: double
+		formatString: 0.000
+		lineageTag: 41d5cec9-1755-590b-8f04-ac4d2516b4e3
+		summarizeBy: sum
+		sourceColumn: usd_ticket_log
+
+		annotation SummarizationSetBy = Automatic
+
+	column usd_ticket_mult
+		dataType: double
+		formatString: 0.000\x
+		lineageTag: a27b3d3d-cf9d-5efe-8dc4-1234761c48ba
+		summarizeBy: sum
+		sourceColumn: usd_ticket_mult
+
+		annotation SummarizationSetBy = Automatic
+
+	column fx_log
+		dataType: double
+		formatString: 0.000
+		lineageTag: 3ef671a5-a93b-5e73-b27a-7bbf07a8b201
+		summarizeBy: sum
+		sourceColumn: fx_log
+
+		annotation SummarizationSetBy = Automatic
+
+	column fx_mult
+		dataType: double
+		formatString: 0.000\x
+		lineageTag: ae838917-ac78-56b9-88d0-7a0f044caed7
+		summarizeBy: sum
+		sourceColumn: fx_mult
+
+		annotation SummarizationSetBy = Automatic
+
+	column real_log
+		dataType: double
+		formatString: 0.000
+		lineageTag: c852bc3a-2c55-5bdf-ad86-aecac9dd3ff1
+		summarizeBy: sum
+		sourceColumn: real_log
+
+		annotation SummarizationSetBy = Automatic
+
+	column real_mult
+		dataType: double
+		formatString: 0.000\x
+		lineageTag: a4f4a345-20a9-51cc-b0aa-d1ccd9adab44
+		summarizeBy: sum
+		sourceColumn: real_mult
+
+		annotation SummarizationSetBy = Automatic
+
+	column usd_log
+		dataType: double
+		formatString: 0.000
+		lineageTag: 5183e82b-1f45-50fd-966f-47eea40393a0
+		summarizeBy: sum
+		sourceColumn: usd_log
+
+		annotation SummarizationSetBy = Automatic
+
+	column usd_mult
+		dataType: double
+		formatString: 0.000\x
+		lineageTag: dd0fe408-28ad-59ae-90ca-68e3e0d55323
+		summarizeBy: sum
+		sourceColumn: usd_mult
+
+		annotation SummarizationSetBy = Automatic
+
+	column fx_beyond_inflation_log
+		dataType: double
+		formatString: 0.000
+		lineageTag: 74e97310-f698-53c0-8c2f-18422ad6c085
+		summarizeBy: sum
+		sourceColumn: fx_beyond_inflation_log
+
+		annotation SummarizationSetBy = Automatic
+
+	column fx_beyond_inflation_mult
+		dataType: double
+		formatString: 0.000\x
+		lineageTag: ad9b9946-e72f-5299-b58d-e9fcd138183f
+		summarizeBy: sum
+		sourceColumn: fx_beyond_inflation_mult
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume_share_of_nominal
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 41d84176-c87b-54f3-a68d-6fea9e840dd1
+		summarizeBy: sum
+		sourceColumn: volume_share_of_nominal
+
+		annotation SummarizationSetBy = Automatic
+
+	column real_ticket_share_of_nominal
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c99118f5-4890-5b1b-8768-c30086872091
+		summarizeBy: sum
+		sourceColumn: real_ticket_share_of_nominal
+
+		annotation SummarizationSetBy = Automatic
+
+	column inflation_share_of_nominal
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 27f017ed-4aeb-54cf-86bf-040a5d8194d9
+		summarizeBy: sum
+		sourceColumn: inflation_share_of_nominal
+
+		annotation SummarizationSetBy = Automatic
+
+	column usd_ticket_share_of_nominal
+		dataType: double
+		formatString: 0.0%
+		lineageTag: d47e2cc9-5300-536f-9322-6d374f2e5adc
+		summarizeBy: sum
+		sourceColumn: usd_ticket_share_of_nominal
+
+		annotation SummarizationSetBy = Automatic
+
+	column fx_share_of_nominal
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 489ad648-7019-5ac7-a178-ff0748b2f621
+		summarizeBy: sum
+		sourceColumn: fx_share_of_nominal
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_order
+		dataType: int64
+		isHidden
+		lineageTag: c16d8426-657b-5240-9a9c-4dfc97c0b65e
+		summarizeBy: none
+		sourceColumn: period_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition decomposition_channel = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CsvFolder & "\decomposition_channel.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"period", type text}, {"kind", type text}, {"channel_code", type text}, {"nominal_log", type number}, {"nominal_mult", type number}, {"volume_log", type number}, {"volume_mult", type number}, {"real_ticket_log", type number}, {"real_ticket_mult", type number}, {"inflation_log", type number}, {"inflation_mult", type number}, {"usd_ticket_log", type number}, {"usd_ticket_mult", type number}, {"fx_log", type number}, {"fx_mult", type number}, {"real_log", type number}, {"real_mult", type number}, {"usd_log", type number}, {"usd_mult", type number}, {"fx_beyond_inflation_log", type number}, {"fx_beyond_inflation_mult", type number}, {"volume_share_of_nominal", type number}, {"real_ticket_share_of_nominal", type number}, {"inflation_share_of_nominal", type number}, {"usd_ticket_share_of_nominal", type number}, {"fx_share_of_nominal", type number}}, "en-US"),
+				    Ordered = Table.AddColumn(Typed, "period_order", each if [kind] = "annual" then Number.FromText(Text.Start([period], 4)) else if [kind] = "latest_ytd" then 3000 else 4000, Int64.Type)
+				in
+				    Ordered
+
+	annotation PBI_ResultType = Table

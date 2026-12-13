@@ -1,0 +1,113 @@
+table fact_payments
+	lineageTag: 5d7f5e37-1fc7-5080-94f7-7651607c7053
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: 20384399-828e-5c30-9f1a-60326d9aea73
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_key
+		dataType: int64
+		isHidden
+		lineageTag: 4321f14b-c9f5-5505-b2bc-b5d4aa3760bd
+		summarizeBy: none
+		sourceColumn: channel_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 11224928-8602-58ee-9f01-0e3dada10645
+		summarizeBy: sum
+		sourceColumn: volume
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_ngn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f42aaad4-3012-5349-b9a7-000f4950966c
+		summarizeBy: sum
+		sourceColumn: value_ngn
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_ngn_real_2024
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 95668279-3478-5355-975c-e82d507c1434
+		summarizeBy: sum
+		sourceColumn: value_ngn_real_2024
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_usd
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f2eddc24-79d4-5576-bdac-af2c14fe6816
+		summarizeBy: sum
+		sourceColumn: value_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpi_index_2024
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: 87895ed4-84e3-5bee-bb18-7dd5cd3eeaa9
+		summarizeBy: none
+		sourceColumn: cpi_index_2024
+
+		annotation SummarizationSetBy = Automatic
+
+	column usd_ngn_avg
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: 2da13d2f-bff5-5058-ad61-24dc302beec8
+		summarizeBy: none
+		sourceColumn: usd_ngn_avg
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_cell
+		dataType: string
+		lineageTag: a21452cb-349c-51eb-9aee-94d4cb57b62f
+		summarizeBy: none
+		sourceColumn: source_cell
+
+		annotation SummarizationSetBy = Automatic
+
+	column vintage
+		dataType: string
+		lineageTag: a03d86e7-ce31-5b1e-bbaa-e88d9db19c43
+		summarizeBy: none
+		sourceColumn: vintage
+
+		annotation SummarizationSetBy = Automatic
+
+	column raw_file_id
+		dataType: int64
+		isHidden
+		lineageTag: 3220f361-8d8d-548d-84e0-a30f4d1dc757
+		summarizeBy: none
+		sourceColumn: raw_file_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_payments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CsvFolder & "\fact_payments.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date_key", Int64.Type}, {"channel_key", Int64.Type}, {"volume", type number}, {"value_ngn", type number}, {"value_ngn_real_2024", type number}, {"value_usd", type number}, {"cpi_index_2024", type number}, {"usd_ngn_avg", type number}, {"source_cell", type text}, {"vintage", type text}, {"raw_file_id", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
