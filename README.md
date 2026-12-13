@@ -18,20 +18,16 @@ back to a cell in a hashed, untouched raw file.
 ## Dashboard
 
 A two-page Power BI report built on the warehouse, with year, channel and month-range slicers and live hover
-tooltips, in a green and a blue theme. [How it is built and how to open it](powerbi/README.md).
+tooltips. Screenshots are taken in Power BI Desktop with the year slicer on 2025.
+[How it is built and how to open it](powerbi/README.md).
 
 **Growth overview:** is the payments boom real, or is it inflation?
 
-![Growth overview page](docs/img/dashboard/growth_green.png)
+![Growth overview page](docs/img/dashboard/growth_blue.png)
 
 **Channel mix:** where Nigerians pay, and how much each payment is really worth.
 
-![Channel mix page](docs/img/dashboard/channels_green.png)
-
-<table><tr>
-<td width="50%"><img src="docs/img/dashboard/growth_blue_hover.png" alt="Blue theme with hover tooltip"><br><sub>Blue theme, hovering a month on the value trend</sub></td>
-<td width="50%"><img src="docs/img/dashboard/channels_green_slicers_2023.png" alt="Channel page filtered to 2023"><br><sub>Year slicer set to 2023: every tile and highlight follows</sub></td>
-</tr></table>
+![Channel mix page](docs/img/dashboard/channels_blue.png)
 
 ## Architecture
 
