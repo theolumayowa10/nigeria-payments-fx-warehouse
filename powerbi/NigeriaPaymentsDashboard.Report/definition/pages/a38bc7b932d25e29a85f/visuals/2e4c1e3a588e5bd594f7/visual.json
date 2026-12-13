@@ -1,0 +1,294 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "2e4c1e3a588e5bd594f7",
+  "position": {
+    "x": 277,
+    "y": 661,
+    "z": 8000,
+    "width": 342,
+    "height": 250,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "multiplier_chain"
+                    }
+                  },
+                  "Property": "k"
+                }
+              },
+              "queryRef": "multiplier_chain.k",
+              "nativeQueryRef": "k",
+              "displayName": "k"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "multiplier_chain"
+                    }
+                  },
+                  "Property": "step"
+                }
+              },
+              "queryRef": "multiplier_chain.step",
+              "nativeQueryRef": "step",
+              "displayName": "step"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "multiplier_chain"
+                    }
+                  },
+                  "Property": "mult"
+                }
+              },
+              "queryRef": "multiplier_chain.mult",
+              "nativeQueryRef": "mult",
+              "displayName": "mult"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "multiplier_chain"
+                    }
+                  },
+                  "Property": "kind"
+                }
+              },
+              "queryRef": "multiplier_chain.kind",
+              "nativeQueryRef": "kind",
+              "displayName": "kind"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "multiplier_chain"
+                    }
+                  },
+                  "Property": "n"
+                }
+              },
+              "queryRef": "multiplier_chain.n",
+              "nativeQueryRef": "n",
+              "displayName": "n"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "multiplier_chain"
+                    }
+                  },
+                  "Property": "r"
+                }
+              },
+              "queryRef": "multiplier_chain.r",
+              "nativeQueryRef": "r",
+              "displayName": "r"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "multiplier_chain"
+                    }
+                  },
+                  "Property": "u"
+                }
+              },
+              "queryRef": "multiplier_chain.u",
+              "nativeQueryRef": "u",
+              "displayName": "u"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n \"data\": {\n  \"name\": \"dataset\"\n },\n \"autosize\": {\n  \"type\": \"fit\",\n  \"contains\": \"padding\"\n },\n \"padding\": {\n  \"left\": 0,\n  \"right\": 0,\n  \"top\": 0,\n  \"bottom\": 0\n },\n \"layer\": [\n  {\n   \"mark\": {\n    \"type\": \"rect\",\n    \"x\": 0,\n    \"x2\": {\n     \"expr\": \"width\"\n    },\n    \"y\": 0,\n    \"y2\": 102,\n    \"cornerRadius\": 14,\n    \"fill\": {\n     \"x1\": 0,\n     \"y1\": 0,\n     \"x2\": 1,\n     \"y2\": 1,\n     \"gradient\": \"linear\",\n     \"stops\": [\n      {\n       \"offset\": 0,\n       \"color\": \"#0B7D73\"\n      },\n      {\n       \"offset\": 1,\n       \"color\": \"#3FBFB0\"\n      }\n     ]\n    }\n   },\n   \"transform\": [\n    {\n     \"window\": [\n      {\n       \"op\": \"row_number\",\n       \"as\": \"_r\"\n      }\n     ]\n    },\n    {\n     \"filter\": \"datum._r == 1\"\n    }\n   ]\n  },\n  {\n   \"mark\": {\n    \"type\": \"text\",\n    \"x\": 18,\n    \"y\": 22,\n    \"align\": \"left\",\n    \"baseline\": \"middle\",\n    \"fontSize\": 11,\n    \"color\": \"white\",\n    \"opacity\": 0.85\n   },\n   \"encoding\": {\n    \"text\": {\n     \"value\": \"Core value, 2025 vs 2021\"\n    }\n   },\n   \"transform\": [\n    {\n     \"window\": [\n      {\n       \"op\": \"row_number\",\n       \"as\": \"_r\"\n      }\n     ]\n    },\n    {\n     \"filter\": \"datum._r == 1\"\n    }\n   ]\n  },\n  {\n   \"mark\": {\n    \"type\": \"text\",\n    \"x\": 18,\n    \"y\": 56,\n    \"align\": \"left\",\n    \"baseline\": \"middle\",\n    \"fontSize\": 32,\n    \"fontWeight\": 700,\n    \"color\": \"white\"\n   },\n   \"encoding\": {\n    \"text\": {\n     \"field\": \"_n\"\n    }\n   },\n   \"transform\": [\n    {\n     \"window\": [\n      {\n       \"op\": \"row_number\",\n       \"as\": \"_r\"\n      }\n     ]\n    },\n    {\n     \"filter\": \"datum._r == 1\"\n    },\n    {\n     \"calculate\": \"format(datum.n, ''.2f'') + ''x''\",\n     \"as\": \"_n\"\n    }\n   ]\n  },\n  {\n   \"mark\": {\n    \"type\": \"text\",\n    \"x\": 18,\n    \"y\": 86,\n    \"align\": \"left\",\n    \"baseline\": \"middle\",\n    \"fontSize\": 11,\n    \"color\": \"white\",\n    \"opacity\": 0.85\n   },\n   \"encoding\": {\n    \"text\": {\n     \"value\": \"in nominal naira\"\n    }\n   },\n   \"transform\": [\n    {\n     \"window\": [\n      {\n       \"op\": \"row_number\",\n       \"as\": \"_r\"\n      }\n     ]\n    },\n    {\n     \"filter\": \"datum._r == 1\"\n    }\n   ]\n  },\n  {\n   \"mark\": {\n    \"type\": \"text\",\n    \"x\": {\n     \"expr\": \"width - 14\"\n    },\n    \"y\": 36,\n    \"align\": \"right\",\n    \"baseline\": \"middle\",\n    \"fontSize\": 18,\n    \"fontWeight\": 700,\n    \"color\": \"white\"\n   },\n   \"encoding\": {\n    \"text\": {\n     \"field\": \"_r\"\n    }\n   },\n   \"transform\": [\n    {\n     \"window\": [\n      {\n       \"op\": \"row_number\",\n       \"as\": \"_r\"\n      }\n     ]\n    },\n    {\n     \"filter\": \"datum._r == 1\"\n    },\n    {\n     \"calculate\": \"format(datum.r, ''.2f'') + ''x''\",\n     \"as\": \"_r\"\n    }\n   ]\n  },\n  {\n   \"mark\": {\n    \"type\": \"text\",\n    \"x\": {\n     \"expr\": \"width - 14\"\n    },\n    \"y\": 54,\n    \"align\": \"right\",\n    \"baseline\": \"middle\",\n    \"fontSize\": 10.5,\n    \"color\": \"white\",\n    \"opacity\": 0.85\n   },\n   \"encoding\": {\n    \"text\": {\n     \"value\": \"after inflation\"\n    }\n   },\n   \"transform\": [\n    {\n     \"window\": [\n      {\n       \"op\": \"row_number\",\n       \"as\": \"_r\"\n      }\n     ]\n    },\n    {\n     \"filter\": \"datum._r == 1\"\n    }\n   ]\n  },\n  {\n   \"mark\": {\n    \"type\": \"text\",\n    \"x\": {\n     \"expr\": \"width - 14\"\n    },\n    \"y\": 76,\n    \"align\": \"right\",\n    \"baseline\": \"middle\",\n    \"fontSize\": 18,\n    \"fontWeight\": 700,\n    \"color\": \"white\"\n   },\n   \"encoding\": {\n    \"text\": {\n     \"field\": \"_u\"\n    }\n   },\n   \"transform\": [\n    {\n     \"window\": [\n      {\n       \"op\": \"row_number\",\n       \"as\": \"_r\"\n      }\n     ]\n    },\n    {\n     \"filter\": \"datum._r == 1\"\n    },\n    {\n     \"calculate\": \"format(datum.u, ''.2f'') + ''x''\",\n     \"as\": \"_u\"\n    }\n   ]\n  },\n  {\n   \"mark\": {\n    \"type\": \"text\",\n    \"x\": {\n     \"expr\": \"width - 14\"\n    },\n    \"y\": 94,\n    \"align\": \"right\",\n    \"baseline\": \"middle\",\n    \"fontSize\": 10.5,\n    \"color\": \"white\",\n    \"opacity\": 0.85\n   },\n   \"encoding\": {\n    \"text\": {\n     \"value\": \"in US dollars\"\n    }\n   },\n   \"transform\": [\n    {\n     \"window\": [\n      {\n       \"op\": \"row_number\",\n       \"as\": \"_r\"\n      }\n     ]\n    },\n    {\n     \"filter\": \"datum._r == 1\"\n    }\n   ]\n  },\n  {\n   \"mark\": {\n    \"type\": \"text\",\n    \"x\": 0,\n    \"align\": \"left\",\n    \"baseline\": \"middle\",\n    \"fontSize\": 11.5,\n    \"color\": \"#14302C\"\n   },\n   \"encoding\": {\n    \"y\": {\n     \"field\": \"step\",\n     \"type\": \"nominal\",\n     \"sort\": {\n      \"field\": \"k\"\n     },\n     \"scale\": {\n      \"range\": [\n       122,\n       {\n        \"expr\": \"height\"\n       }\n      ],\n      \"paddingInner\": 0.3\n     },\n     \"axis\": null\n    },\n    \"text\": {\n     \"field\": \"step\"\n    }\n   }\n  },\n  {\n   \"mark\": {\n    \"type\": \"rule\",\n    \"color\": \"#C9D6D5\",\n    \"y\": 116,\n    \"y2\": {\n     \"expr\": \"height\"\n    }\n   },\n   \"encoding\": {\n    \"x\": {\n     \"datum\": 1,\n     \"type\": \"quantitative\",\n     \"scale\": {\n      \"type\": \"log\",\n      \"domain\": [\n       0.55,\n       4.7\n      ],\n      \"range\": [\n       {\n        \"expr\": \"width * 0.44\"\n       },\n       {\n        \"expr\": \"width - 56\"\n       }\n      ]\n     }\n    }\n   }\n  },\n  {\n   \"mark\": {\n    \"type\": \"bar\",\n    \"cornerRadius\": 4,\n    \"height\": {\n     \"band\": 0.56\n    }\n   },\n   \"encoding\": {\n    \"y\": {\n     \"field\": \"step\",\n     \"type\": \"nominal\",\n     \"sort\": {\n      \"field\": \"k\"\n     },\n     \"scale\": {\n      \"range\": [\n       122,\n       {\n        \"expr\": \"height\"\n       }\n      ],\n      \"paddingInner\": 0.3\n     },\n     \"axis\": null\n    },\n    \"x\": {\n     \"field\": \"mult\",\n     \"type\": \"quantitative\",\n     \"scale\": {\n      \"type\": \"log\",\n      \"domain\": [\n       0.55,\n       4.7\n      ],\n      \"range\": [\n       {\n        \"expr\": \"width * 0.44\"\n       },\n       {\n        \"expr\": \"width - 56\"\n       }\n      ]\n     },\n     \"axis\": null\n    },\n    \"x2\": {\n     \"datum\": 1\n    },\n    \"color\": {\n     \"value\": {\n      \"expr\": \"datum.kind == ''down'' ? ''#F3A6AE'' : datum.kind == ''fx'' ? ''#AFC0F4'' : ''#8FD6CD''\"\n     }\n    }\n   }\n  },\n  {\n   \"transform\": [\n    {\n     \"calculate\": \"(datum.kind == ''fx'' ? ''÷ '' : ''× '') + format(datum.mult, ''.2f'') + ''x''\",\n     \"as\": \"_t\"\n    },\n    {\n     \"filter\": \"datum.mult >= 1\"\n    }\n   ],\n   \"mark\": {\n    \"type\": \"text\",\n    \"align\": \"left\",\n    \"dx\": 6,\n    \"fontSize\": 11.5,\n    \"fontWeight\": 600\n   },\n   \"encoding\": {\n    \"y\": {\n     \"field\": \"step\",\n     \"type\": \"nominal\",\n     \"sort\": {\n      \"field\": \"k\"\n     },\n     \"scale\": {\n      \"range\": [\n       122,\n       {\n        \"expr\": \"height\"\n       }\n      ],\n      \"paddingInner\": 0.3\n     },\n     \"axis\": null\n    },\n    \"x\": {\n     \"field\": \"mult\",\n     \"type\": \"quantitative\",\n     \"scale\": {\n      \"type\": \"log\",\n      \"domain\": [\n       0.55,\n       4.7\n      ],\n      \"range\": [\n       {\n        \"expr\": \"width * 0.44\"\n       },\n       {\n        \"expr\": \"width - 56\"\n       }\n      ]\n     },\n     \"axis\": null\n    },\n    \"text\": {\n     \"field\": \"_t\"\n    }\n   }\n  },\n  {\n   \"transform\": [\n    {\n     \"calculate\": \"''× '' + format(datum.mult, ''.2f'') + ''x''\",\n     \"as\": \"_t\"\n    },\n    {\n     \"filter\": \"datum.mult < 1\"\n    }\n   ],\n   \"mark\": {\n    \"type\": \"text\",\n    \"align\": \"left\",\n    \"dx\": 6,\n    \"fontSize\": 11.5,\n    \"fontWeight\": 600\n   },\n   \"encoding\": {\n    \"y\": {\n     \"field\": \"step\",\n     \"type\": \"nominal\",\n     \"sort\": {\n      \"field\": \"k\"\n     },\n     \"scale\": {\n      \"range\": [\n       122,\n       {\n        \"expr\": \"height\"\n       }\n      ],\n      \"paddingInner\": 0.3\n     },\n     \"axis\": null\n    },\n    \"x\": {\n     \"datum\": 1,\n     \"type\": \"quantitative\",\n     \"scale\": {\n      \"type\": \"log\",\n      \"domain\": [\n       0.55,\n       4.7\n      ],\n      \"range\": [\n       {\n        \"expr\": \"width * 0.44\"\n       },\n       {\n        \"expr\": \"width - 56\"\n       }\n      ]\n     }\n    },\n    \"text\": {\n     \"field\": \"_t\"\n    }\n   }\n  }\n ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n \"font\": \"Segoe UI, Inter, Helvetica Neue, Arial, sans-serif\",\n \"background\": null,\n \"view\": {\n  \"stroke\": null\n },\n \"axis\": {\n  \"labelColor\": \"#76888A\",\n  \"labelFontSize\": 10.5,\n  \"domain\": false,\n  \"ticks\": false,\n  \"gridColor\": \"#EAF0F0\",\n  \"title\": null,\n  \"labelPadding\": 6\n },\n \"axisX\": {\n  \"grid\": false,\n  \"domain\": true,\n  \"domainColor\": \"#EAF0F0\"\n },\n \"axisY\": {\n  \"labelAlign\": \"left\",\n  \"labelBaseline\": \"bottom\",\n  \"labelPadding\": 0,\n  \"tickSize\": 0,\n  \"labelOffset\": -2,\n  \"labelFontSize\": 10\n },\n \"legend\": {\n  \"disable\": true\n },\n \"text\": {\n  \"font\": \"Segoe UI, Inter, Helvetica Neue, Arial, sans-serif\",\n  \"color\": \"#14302C\"\n }\n}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
