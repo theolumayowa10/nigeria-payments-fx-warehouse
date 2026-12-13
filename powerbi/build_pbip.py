@@ -1,7 +1,7 @@
 """Generate the Power BI Project (PBIP) for the Nigeria Payments & FX warehouse.
 
-Writes NigeriaPaymentsFX.pbip, a TMDL semantic model that imports the CSVs in exports/powerbi, and a PBIR report
-with five pages. Standard library only, deterministic output (ids are uuid5 of the object name), so a re-run after
+Writes NigeriaPaymentsDashboard.pbip, a TMDL semantic model that imports the CSVs in exports/powerbi, and a PBIR report
+with two Deneb pages (specs in deneb_v3.py, page design in design/). Standard library only, deterministic output (ids are uuid5 of the object name), so a re-run after
 `python -m ngpay export-powerbi` gives a clean git diff.
 
     python powerbi/build_pbip.py [--csv-folder "C:\\path\\to\\exports\\powerbi"]
@@ -22,7 +22,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 EXPORT = REPO / "exports" / "powerbi"
-NAME = "NigeriaPaymentsFX"
+NAME = "NigeriaPaymentsDashboard"
 NS = uuid.UUID("6f1c2a52-7d0e-4c8e-9a51-3b0a0c1e2d11")
 SOURCE_NOTE = ("Source: Central Bank of Nigeria; National Bureau of Statistics. "
                "Derived data, not an official series. Core = like-for-like Cheque, ATM, POS, Web, Mobile, Jan 2021 to Mar 2026.")
@@ -229,6 +229,148 @@ RETURN
 ]
 
 
+
+# ------------------------------------------------------------------ measures behind the two-page Deneb report
+def _at(y, m):
+    return f"CALCULATE ( [{m}], REMOVEFILTERS ( dim_date ), dim_date[year] = {y} )"
+
+
+R = "Report"
+
+
+def _yoy(a, b):
+    return f"VAR a = {a}\nVAR b = {b}\nRETURN\n    IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a, b ) - 1 )"
+MEASURES += [("r Nominal tn", R, "#,0.0", "DIVIDE ( [Core Value NGN], 1E12 )"),
+             ("r Real tn", R, "#,0.0", "DIVIDE ( [Core Value Real NGN], 1E12 )")]
+for y in (2021, 2024, 2025):
+    MEASURES += [
+        (f"r Value {y}", R, "#,0", _at(y, "Core Value NGN")),
+        (f"r Real {y}", R, "#,0", _at(y, "Core Value Real NGN")),
+        (f"r USD {y}", R, "#,0", _at(y, "Core Value USD")),
+        (f"r Tx {y}", R, "#,0", _at(y, "Core Transactions")),
+        (f"r Share Value {y}", R, "0.0%", f"DIVIDE ( [r Value {y}], CALCULATE ( [r Value {y}], REMOVEFILTERS ( dim_channel ) ) )"),
+        (f"r Share Tx {y}", R, "0.0%", f"DIVIDE ( [r Tx {y}], CALCULATE ( [r Tx {y}], REMOVEFILTERS ( dim_channel ) ) )"),
+        (f"r Ticket Real {y}", R, "#,0", f"DIVIDE ( [r Real {y}], [r Tx {y}] )"),
+    ]
+WINDOW = "MAX ( dim_date[is_core_window] ) = 1"
+CH = lambda *c: "dim_channel[channel_code] = \"" + c[0] + "\"" if len(c) == 1 else "dim_channel[channel_code] IN { " + ", ".join(f'"{x}"' for x in c) + " }"
+MEASURES += [
+    ("t Nominal 2025 tn", R, "#,0.0", "DIVIDE ( [r Value 2025], 1E12 )"),
+    ("t Nominal YoY", R, "0.0%", _yoy("[r Value 2025]", "[r Value 2024]")),
+    ("t Real 2025 tn", R, "#,0.0", "DIVIDE ( [r Real 2025], 1E12 )"),
+    ("t Real YoY", R, "0.0%", _yoy("[r Real 2025]", "[r Real 2024]")),
+    ("t USD 2025 bn", R, "#,0.0", "DIVIDE ( [r USD 2025], 1E9 )"),
+    ("t USD YoY", R, "0.0%", _yoy("[r USD 2025]", "[r USD 2024]")),
+    ("t Tx 2025 bn", R, "#,0.0", "DIVIDE ( [r Tx 2025], 1E9 )"),
+    ("t Tx YoY", R, "0.0%", _yoy("[r Tx 2025]", "[r Tx 2024]")),
+    ("t Ticket 2025 k", R, "#,0.0", "DIVIDE ( [r Ticket Real 2025], 1E3 )"),
+    ("t Ticket YoY", R, "0.0%", _yoy("[r Ticket Real 2025]", "[r Ticket Real 2024]")),
+    ("t Web Share Value", R, "0.0%", f"CALCULATE ( [r Share Value 2025], {CH('WEB')} )"),
+    ("t Web Share Value Chg", R, "0.0%", f"[t Web Share Value] - CALCULATE ( [r Share Value 2024], {CH('WEB')} )"),
+    ("t POS Mobile Share Tx", R, "0.0%", f"CALCULATE ( [r Share Tx 2025], {CH('POS', 'MOBILE')} )"),
+    ("t POS Mobile Share Tx Chg", R, "0.0%", f"[t POS Mobile Share Tx] - CALCULATE ( [r Share Tx 2024], {CH('POS', 'MOBILE')} )"),
+    ("t POS Tx bn", R, "#,0.0", f"CALCULATE ( [t Tx 2025 bn], {CH('POS')} )"),
+    ("t POS Tx YoY", R, "0.0%", f"CALCULATE ( [t Tx YoY], {CH('POS')} )"),
+    ("t Mobile Tx bn", R, "#,0.0", f"CALCULATE ( [t Tx 2025 bn], {CH('MOBILE')} )"),
+    ("t Mobile Tx YoY", R, "0.0%", f"CALCULATE ( [t Tx YoY], {CH('MOBILE')} )"),
+    ("t FX 2025", R, "#,0", _at(2025, "NGN per USD (avg)")),
+    ("t FX YoY", R, "0.0%", _yoy("[t FX 2025]", _at(2024, "NGN per USD (avg)"))),
+    ("t CPI Dec 2025", R, "#,0.0", "CALCULATE ( [CPI Headline (2024=100)], REMOVEFILTERS ( dim_date ), dim_date[date_key] = 202512 )"),
+    ("t CPI YoY", R, "0.0%", _yoy("[t CPI Dec 2025]", "CALCULATE ( [CPI Headline (2024=100)], REMOVEFILTERS ( dim_date ), dim_date[date_key] = 202412 )")),
+    ("r Real Growth LY", R, "0.0%", """VAR mi = MAX ( dim_date[month_index] )
+VAR cur = [Core Value Real NGN]
+VAR ly = CALCULATE ( [Value Real NGN 2024], REMOVEFILTERS ( dim_date ), dim_date[month_index] = mi - 12, dim_channel[in_core_total] = 1 )
+RETURN
+    IF ( MAX ( dim_date[year] ) >= 2023 && NOT ISBLANK ( cur ) && NOT ISBLANK ( ly ), DIVIDE ( cur, ly ) - 1 )"""),
+    ("r Ticket k", R, "#,0.0", "DIVIDE ( [Core Avg Ticket Real NGN], 1E3 )"),
+    ("r CPI", R, "#,0.0", f"IF ( {WINDOW}, [CPI Headline (2024=100)] )"),
+    ("r FX", R, "#,0", f"IF ( {WINDOW}, [NGN per USD (avg)] )"),
+]
+
+
+# ------------------------------------------------------------------ small calculated tables for the list cards
+def _fmt_signed(e, pattern):
+    return f'SUBSTITUTE ( FORMAT ( {e}, "{pattern}" ), "-", "−" )'
+
+
+def _x(e):
+    return f'FORMAT ( {e}, "0.00" ) & "x"'
+
+
+def _lk(c):
+    return f'LOOKUPVALUE ( decomposition_total[{c}], decomposition_total[period], "2025 vs 2021" )'
+
+
+def _row(**kv):
+    parts = []
+    for k, v in kv.items():
+        parts.append(f'"{k}", {v}')
+    return "ROW ( " + ", ".join(parts) + " )"
+
+
+def _s(t):
+    return '"' + t.replace('"', '""') + '"'
+
+
+def _share(kind, y, ch):
+    return f"CALCULATE ( [r Share {kind} {y}], {CH(ch)} )"
+
+
+def _shift(kind, ch, label, title, icon, tint, tone, k):
+    a, b = _share(kind, 2021, ch), _share(kind, 2025, ch)
+    return _row(k=k, icon=_s(icon), tint=_s(tint), title=_s(title),
+                sub=f'{_s(label + ": ")} & FORMAT ( {a}, "0.0%" ) & " → " & FORMAT ( {b}, "0.0%" )',
+                val=_fmt_signed(f"( {b} - {a} ) * 100", "+0.0;-0.0") + ' & " pp"', tone=_s(tone))
+
+
+def _tick(y, ch=None):
+    m = f"[r Ticket Real {y}]"
+    return f"CALCULATE ( {m}, {CH(ch)} )" if ch else m
+
+
+CALC_TABLES = {
+    "signals_growth": ([("k", "int64"), ("icon", "string"), ("tint", "string"), ("title", "string"), ("sub", "string"), ("val", "string"), ("tone", "string")], [
+        _row(k=1, icon=_s("down"), tint=_s("red"), title=_s("Real value, 2025"), sub=_s("vs 2024, in 2024 prices"),
+             val=_fmt_signed("[t Real YoY]", "+0.0%;-0.0%"), tone=_s("bad")),
+        _row(k=2, icon=_s("swap"), tint=_s("teal"), title=_s("Number of payments"), sub=_s("2025 vs 2021"),
+             val=_x("DIVIDE ( [r Tx 2025], [r Tx 2021] )"), tone=_s("good")),
+        _row(k=3, icon=_s("receipt"), tint=_s("purple"), title=_s("Real size of a payment"),
+             sub=f'"₦" & FORMAT ( {_tick(2021)} / 1E3, "0.0" ) & "k → ₦" & FORMAT ( {_tick(2025)} / 1E3, "0.0" ) & "k"',
+             val=_fmt_signed(f"DIVIDE ( {_tick(2025)}, {_tick(2021)} ) - 1", "+0%;-0%"), tone=_s("bad")),
+        _row(k=4, icon=_s("percent"), tint=_s("amber"), title=_s("Consumer prices"), sub=_s("2025 vs 2021"),
+             val=_x(_lk("inflation_mult")), tone=_s("neutral")),
+        _row(k=5, icon=_s("dollar"), tint=_s("blue"), title=_s("Naira per US dollar"), sub=_s("2025 vs 2021 average"),
+             val=_x(_lk("fx_mult")), tone=_s("bad")),
+    ]),
+    "signals_channels": ([("k", "int64"), ("icon", "string"), ("tint", "string"), ("title", "string"), ("sub", "string"), ("val", "string"), ("tone", "string")], [
+        _shift("Tx", "POS", "Payments", "POS share", "card", "teal", "good", 1),
+        _shift("Tx", "MOBILE", "Payments", "Mobile share", "phone", "blue", "good", 2),
+        _shift("Tx", "WEB", "Payments", "Web share", "globe", "teal", "neutral", 3),
+        _shift("Value", "WEB", "Value", "Web share", "pie", "purple", "neutral", 4),
+        _row(k=5, icon=_s("cash"), tint=_s("amber"), title=_s("ATM real ticket, 2025"),
+             sub=f'"₦" & FORMAT ( {_tick(2024, "ATM")} / 1E3, "0.0" ) & "k → ₦" & FORMAT ( {_tick(2025, "ATM")} / 1E3, "0.0" ) & "k, flagged"',
+             val=_fmt_signed(f'DIVIDE ( {_tick(2025, "ATM")}, {_tick(2024, "ATM")} ) - 1', "+0%;-0%"), tone=_s("neutral")),
+    ]),
+    "multiplier_chain": ([("k", "int64"), ("step", "string"), ("mult", "double"), ("kind", "string"), ("n", "double"), ("r", "double"), ("u", "double")], [
+        _row(k=k, step=_s(step), mult=_lk(c), kind=_s(kind), n=_lk("nominal_mult"), r=_lk("real_mult"), u=_lk("usd_mult"))
+        for k, step, c, kind in [(1, "Number of payments", "volume_mult", "up"), (2, "Real size of a payment", "real_ticket_mult", "down"),
+                                 (3, "Prices (CPI)", "inflation_mult", "up"), (4, "Naira per US dollar", "fx_mult", "fx")]
+    ]),
+}
+
+
+def calc_table_tmdl(name: str) -> str:
+    cols, rows = CALC_TABLES[name]
+    lines = [f"table {name}", "\tisHidden", f"\tlineageTag: {uid('table', name)}", ""]
+    for c, kind in cols:
+        lines += [f"\tcolumn {c}", f"\t\tdataType: {kind}", f"\t\tlineageTag: {uid('column', name, c)}", "\t\tsummarizeBy: none",
+                  "\t\tisNameInferred", f"\t\tsourceColumn: [{c}]", "", "\t\tannotation SummarizationSetBy = Automatic", ""]
+    expr = ["UNION ("] + [f"    {r}" + ("," if i < len(rows) - 1 else "") for i, r in enumerate(rows)] + [")"]
+    lines += [f"\tpartition {name} = calculated", "\t\tmode: import", "\t\tsource ="] + ["\t\t\t\t" + x for x in expr]
+    lines += [""]
+    return "\n".join(lines)
+
+
 def measures_tmdl() -> str:
     lines = ["table _Measures", f"\tlineageTag: {uid('table', 'Measures')}", ""]
     for name, folder, fmt, expr in MEASURES:
@@ -259,8 +401,8 @@ def write_model(root: Path, csv_folder: str) -> None:
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/definitionProperties/1.0.0/schema.json",
         "version": "4.2", "settings": {}}, indent=2) + "\n", encoding="utf-8")
     (d / "database.tmdl").write_text("database\n\tcompatibilityLevel: 1600\n\n", encoding="utf-8")
-    all_tables = TABLES + ["_Measures"]
-    order = json.dumps(["CsvFolder"] + all_tables)
+    all_tables = TABLES + list(CALC_TABLES) + ["_Measures"]
+    order = json.dumps(["CsvFolder"] + TABLES + ["_Measures"])
     model = ["model Model", "\tculture: en-US", "\tdefaultPowerBIDataSourceVersion: powerBI_V3",
              "\tdiscourageImplicitMeasures", "\tsourceQueryCulture: en-US", "\tdataAccessOptions",
              "\t\tlegacyRedirects", "\t\treturnErrorValuesAsNull", "",
@@ -279,15 +421,25 @@ def write_model(root: Path, csv_folder: str) -> None:
     (d / "relationships.tmdl").write_text("\n".join(rel), encoding="utf-8")
     for t in TABLES:
         (d / "tables" / f"{t}.tmdl").write_text(table_tmdl(t), encoding="utf-8")
-    (d / "tables" / "Measures.tmdl").write_text(measures_tmdl(), encoding="utf-8")
+    for t in CALC_TABLES:
+        (d / "tables" / f"{t}.tmdl").write_text(calc_table_tmdl(t), encoding="utf-8")
+    (d / "tables" / "_Measures.tmdl").write_text(measures_tmdl(), encoding="utf-8")
 
 
 # --------------------------------------------------------------------------------------------- report
+# Two pages, drawn as a designed background (powerbi/design/bg_*.png, rendered from the same HTML as the mockup)
+# with transparent Deneb visuals placed in its card slots. Specs live in deneb_v3.py.
+import sys  # noqa: E402
+
+sys.path.insert(0, str(HERE))
+import deneb_v3 as DV  # noqa: E402
+
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition"
 VC_SCHEMA = f"{SCHEMA}/visualContainer/2.4.0/schema.json"
-PAGE_W, PAGE_H = 1280, 720
-INK, MUTED = "#1F2937", "#6B7280"
-COLORS = ["#1B6CA8", "#E07A2E", "#2A9D8F", "#8E5EA2", "#C0392B", "#7F8C8D", "#D4A017", "#34495E"]
+PAGE_W, PAGE_H = 1440, 960
+DESIGN = HERE / "design"
+DENEB = "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+GITHUB = "https://github.com/theolumayowa10/nigeria-payments-fx-warehouse"
 
 
 def lit(v):
@@ -308,235 +460,95 @@ def meas(table, name):
     return {"Measure": {"Expression": {"SourceRef": {"Entity": table}}, "Property": name}}
 
 
-def proj_col(table, column, display=None):
-    p = {"field": col(table, column), "queryRef": f"{table}.{column}", "nativeQueryRef": column}
-    if display:
-        p["displayName"] = display
-    return p
+def C(table, column, display):
+    return {"field": col(table, column), "queryRef": f"{table}.{column}", "nativeQueryRef": display, "displayName": display}
 
 
-def proj_sum(table, column, display=None):
-    p = {"field": {"Aggregation": {"Expression": col(table, column), "Function": 0}},
-         "queryRef": f"Sum({table}.{column})", "nativeQueryRef": f"Sum of {column}"}
-    if display:
-        p["displayName"] = display
-    return p
+def M(name, display):
+    return {"field": meas("_Measures", name), "queryRef": f"_Measures.{name}", "nativeQueryRef": display, "displayName": display}
 
 
-def proj_m(name, display=None):
-    p = {"field": meas("_Measures", name), "queryRef": f"_Measures.{name}", "nativeQueryRef": name}
-    if display:
-        p["displayName"] = display
-    return p
+MONTH, CHAN = C("dim_date", "month_start", "month"), C("dim_channel", "channel_code", "channel")
+LIST = ["k", "icon", "tint", "title", "sub", "val", "tone"]
+FIELDS = {
+    "k10": [M("t Nominal 2025 tn", "v"), M("t Nominal YoY", "d")],
+    "k11": [M("t Real 2025 tn", "v"), M("t Real YoY", "d")],
+    "k12": [M("t USD 2025 bn", "v"), M("t USD YoY", "d")],
+    "k13": [M("t Tx 2025 bn", "v"), M("t Tx YoY", "d")],
+    "k14": [M("t Ticket 2025 k", "v"), M("t Ticket YoY", "d")],
+    "a1": [MONTH, M("r Nominal tn", "nominal"), M("r Real tn", "real"), M("t Nominal 2025 tn", "hv"), M("t Nominal YoY", "hd")],
+    "b1": [CHAN, M("t Nominal 2025 tn", "v")],
+    "c1": [C("signals_growth", c, c) for c in LIST],
+    "d1": [C("multiplier_chain", c, c) for c in ["k", "step", "mult", "kind", "n", "r", "u"]],
+    "e1": [CHAN, M("t Nominal 2025 tn", "v"), M("r Share Value 2025", "share"), M("t Tx 2025 bn", "n"), M("t Nominal YoY", "yoy")],
+    "f1": [C("dim_date", "period_month", "m"), M("r Real Growth LY", "g"), M("t Real YoY", "hv")],
+    "k20": [M("t Web Share Value", "v"), M("t Web Share Value Chg", "d")],
+    "k21": [M("t POS Mobile Share Tx", "v"), M("t POS Mobile Share Tx Chg", "d")],
+    "k22": [M("t POS Tx bn", "v"), M("t POS Tx YoY", "d")],
+    "k23": [M("t Mobile Tx bn", "v"), M("t Mobile Tx YoY", "d")],
+    "k24": [M("t FX 2025", "v"), M("t FX YoY", "d")],
+    "a2": [MONTH, CHAN, M("Core Transactions", "n"), M("t POS Mobile Share Tx", "hv"), M("t POS Mobile Share Tx Chg", "hd")],
+    "b2": [CHAN, M("t Tx 2025 bn", "v")],
+    "c2": [C("signals_channels", c, c) for c in LIST],
+    "d2": [C("dim_date", "year", "year"), CHAN, M("r Ticket k", "t")],
+    "e2": [MONTH, M("r CPI", "cpi"), M("t CPI Dec 2025", "hv"), M("t CPI YoY", "hd")],
+    "f2": [MONTH, M("r FX", "fx"), M("t FX 2025", "hv"), M("t FX YoY", "hd")],
+}
+PAGES = [("growth", "Growth", "pg1", "bg_growth.png"), ("channels", "Channels", "pg2", "bg_channels.png")]
+OFF = [{"properties": {"show": lit(False)}}]
 
 
-def container_objects(title=None, subtitle=None):
-    o = {}
-    if title:
-        o["title"] = [{"properties": {"show": lit(True), "text": lit(title), "fontColor": {"solid": {"color": lit(INK)}},
-                                      "fontSize": lit(12), "bold": lit(True)}}]
-    else:
-        o["title"] = [{"properties": {"show": lit(False)}}]
-    if subtitle:
-        o["subTitle"] = [{"properties": {"show": lit(True), "text": lit(subtitle), "fontColor": {"solid": {"color": lit(MUTED)}}}}]
-    o["border"] = [{"properties": {"show": lit(True), "color": {"solid": {"color": lit("#E5E7EB")}}, "radius": lit(6)}}]
-    o["padding"] = [{"properties": {"top": lit(8), "bottom": lit(8), "left": lit(10), "right": lit(10)}}]
-    return o
+def deneb_visual(slot):
+    spec = json.loads(json.dumps(DV.page_specs()[slot]))
+    spec = {"$schema": "https://vega.github.io/schema/vega-lite/v5.json", "data": {"name": "dataset"},
+            "autosize": {"type": "fit", "contains": "padding"}, **spec}
+    return {
+        "visualType": DENEB,
+        "query": {"queryState": {"dataset": {"projections": FIELDS[slot]}}},
+        "objects": {"vega": [{"properties": {
+            "provider": lit("vegaLite"), "jsonSpec": lit(json.dumps(spec, ensure_ascii=False, indent=1)),
+            "jsonConfig": lit(json.dumps(DV.CONFIG, ensure_ascii=False, indent=1)), "renderMode": lit("svg"),
+            "enableTooltips": lit(True), "enableContextMenu": lit(True), "enableSelection": lit(False), "enableHighlight": lit(False)}}]},
+        "visualContainerObjects": {"background": OFF, "border": OFF, "title": OFF, "dropShadow": OFF, "visualHeader": OFF,
+                                   "padding": [{"properties": {k: lit(0) for k in ("top", "bottom", "left", "right")}}]},
+        "drillFilterOtherVisuals": True,
+    }
 
 
-class Page:
-    def __init__(self, key, display):
-        self.key, self.display, self.visuals = key, display, []
-
-    def add(self, name, x, y, w, h, visual):
-        self.visuals.append({"$schema": VC_SCHEMA, "name": vid(self.key, name),
-                             "position": {"x": x, "y": y, "z": len(self.visuals) * 1000, "width": w, "height": h,
-                                          "tabOrder": len(self.visuals) * 1000},
-                             "visual": visual})
-
-    def text(self, name, x, y, w, h, runs):
-        paragraphs = []
-        for text, size, bold, color in runs:
-            style = {"fontSize": f"{size}pt", "color": color}
-            if bold:
-                style["fontWeight"] = "bold"
-            paragraphs.append({"textRuns": [{"value": text, "textStyle": style}]})
-        self.add(name, x, y, w, h, {"visualType": "textbox",
-                                    "objects": {"general": [{"properties": {"paragraphs": paragraphs}}]},
-                                    "visualContainerObjects": {"title": [{"properties": {"show": lit(False)}}]},
-                                    "drillFilterOtherVisuals": True})
-
-    def header(self, title, question):
-        self.text("header", 20, 10, 1240, 70, [(title, 20, True, INK), (question, 11, False, MUTED)])
-        self.text("source", 20, 690, 1240, 26, [(SOURCE_NOTE, 8, False, MUTED)])
-
-    def card(self, name, x, y, w, h, measure, label):
-        self.add(name, x, y, w, h, {
-            "visualType": "card",
-            "query": {"queryState": {"Values": {"projections": [proj_m(measure, label)]}}},
-            "objects": {"labels": [{"properties": {"labelDisplayUnits": lit(1), "fontSize": lit(20),
-                                                   "color": {"solid": {"color": lit(INK)}}}}],
-                        "categoryLabels": [{"properties": {"show": lit(True), "fontSize": lit(10)}}]},
-            "visualContainerObjects": container_objects(),
-            "drillFilterOtherVisuals": True})
-
-    def chart(self, name, x, y, w, h, vtype, roles, title, subtitle=None, sort=None, objects=None):
-        query = {"queryState": {r: {"projections": p} for r, p in roles.items()}}
-        if sort:
-            field, direction = sort
-            query["sortDefinition"] = {"sort": [{"field": field, "direction": direction}], "isDefaultSort": True}
-        v = {"visualType": vtype, "query": query, "visualContainerObjects": container_objects(title, subtitle),
-             "drillFilterOtherVisuals": True}
-        if objects:
-            v["objects"] = objects
-        self.add(name, x, y, w, h, v)
+def button(link):
+    return {
+        "visualType": "actionButton",
+        "objects": {"icon": [{"properties": {"shapeType": lit("blank")}}], "outline": OFF, "text": OFF,
+                    "fill": [{"properties": {"show": lit(True), "fillColor": {"solid": {"color": lit("#FFFFFF")}}, "transparency": lit(100)}}]},
+        "visualContainerObjects": {"visualLink": [{"properties": {"show": lit(True), **link}}], "title": OFF, "background": OFF,
+                                   "border": OFF, "dropShadow": OFF, "visualHeader": OFF},
+        "drillFilterOtherVisuals": True,
+    }
 
 
-def series_colors(names):
-    return [{"properties": {"fill": {"solid": {"color": lit(COLORS[i % len(COLORS)])}}},
-             "selector": {"metadata": n}} for i, n in enumerate(names)]
+def page_visuals(key, slot_page, layout):
+    out = []
 
+    def add(name, box, visual):
+        x, y, w, h = box
+        out.append({"$schema": VC_SCHEMA, "name": vid(key, name),
+                    "position": {"x": x, "y": y, "z": len(out) * 1000, "width": w, "height": h, "tabOrder": len(out) * 1000},
+                    "visual": visual})
 
-def build_pages() -> list[Page]:
-    pages = []
-
-    # 1. Overview
-    p = Page("overview", "1 Overview")
-    p.header("Did digital payments really grow? Nominal vs real vs USD",
-             "Core payments value grew 4.6x in naira from 2021 to 2025, but only 1.9x after inflation and 1.25x in dollars.")
-    cards = [("Nominal naira", "Nominal"), ("Real naira (2024 prices)", "Real"), ("US dollars", "USD")]
-    for i, (label, b) in enumerate(cards):
-        x = 20 + i * 420
-        p.text(f"lbl_{b}", x, 86, 400, 30, [(label, 12, True, COLORS[i])])
-        p.card(f"c2025_{b}", x, 116, 150, 96, f"Core Value 2025 {b}", "Core Value 2025")
-        p.card(f"c2021_{b}", x + 155, 116, 140, 96, f"Core Value 2021 {b}", "Core Value 2021")
-        p.card(f"g_{b}", x + 300, 116, 100, 96, f"Growth 2025 vs 2021 {b}", "2025 vs 2021")
-    p.chart("index", 20, 224, 600, 456, "clusteredColumnChart",
-            {"Category": [proj_col("dim_date", "year")],
-             "Y": [proj_m("Index Nominal (2021=100)", "Nominal naira"),
-                   proj_m("Index Real (2021=100)", "Real naira (2024 prices)"),
-                   proj_m("Index USD (2021=100)", "US dollars")]},
-            "Core payments value, index 2021 = 100", "Full years only. The gap between bars is inflation and naira depreciation.",
-            sort=(col("dim_date", "year"), "Ascending"),
-            objects={"dataPoint": series_colors(["_Measures.Index Nominal (2021=100)", "_Measures.Index Real (2021=100)",
-                                                 "_Measures.Index USD (2021=100)"]),
-                     "labels": [{"properties": {"show": lit(True)}}],
-                     "legend": [{"properties": {"show": lit(True), "position": lit("Top")}}]})
-    p.add("basis", 640, 224, 620, 70, {
-        "visualType": "slicer",
-        "query": {"queryState": {"Values": {"projections": [proj_col("value_basis", "value_basis_label", "Value basis")]}},
-                  "sortDefinition": {"sort": [{"field": col("value_basis", "value_basis_label"), "direction": "Ascending"}],
-                                     "isDefaultSort": True}},
-        "objects": {"data": [{"properties": {"mode": lit("Dropdown")}}],
-                    "selection": [{"properties": {"singleSelect": lit(True)}}]},
-        "visualContainerObjects": container_objects(),
-        "drillFilterOtherVisuals": True})
-    p.chart("trend", 640, 300, 620, 380, "lineChart",
-            {"Category": [proj_col("dim_date", "month_start", "Month")], "Y": [proj_m("Core Value")]},
-            "Core payments value by month (pick a basis above)", "No selection = nominal naira.",
-            sort=(col("dim_date", "month_start"), "Ascending"),
-            objects={"dataPoint": [{"properties": {"fill": {"solid": {"color": lit(COLORS[0])}}}}]})
-    pages.append(p)
-
-    # 2. Channel mix
-    p = Page("channels", "2 Channel mix")
-    p.header("Where the money moves: channel mix",
-             "Web transfers carry about three quarters of core value and half the transactions; POS and mobile have gained transaction share since 2021.")
-    p.chart("valmix", 20, 86, 620, 300, "hundredPercentStackedAreaChart",
-            {"Category": [proj_col("dim_date", "month_start", "Month")], "Series": [proj_col("dim_channel", "channel_code", "Channel")],
-             "Y": [proj_m("Core Value NGN", "Value")]},
-            "Share of core value (nominal naira)", sort=(col("dim_date", "month_start"), "Ascending"))
-    p.chart("volmix", 650, 86, 610, 300, "hundredPercentStackedAreaChart",
-            {"Category": [proj_col("dim_date", "month_start", "Month")], "Series": [proj_col("dim_channel", "channel_code", "Channel")],
-             "Y": [proj_m("Core Transactions", "Transactions")]},
-            "Share of core transactions", sort=(col("dim_date", "month_start"), "Ascending"))
-    p.chart("ticket", 20, 396, 620, 284, "lineChart",
-            {"Category": [proj_col("dim_date", "year")], "Series": [proj_col("dim_channel", "channel_code", "Channel")],
-             "Y": [proj_m("Core Avg Ticket Real NGN", "Avg ticket (2024 naira)")]},
-            "Average ticket by channel, real 2024 naira",
-            "Cheque excluded (about N1.2m to N1.7m per cheque would flatten the rest). 2026 is January to March only.",
-            sort=(col("dim_date", "year"), "Ascending"))
-    p.visuals[-1]["filterConfig"] = {"filters": [{
-        "name": vid("channels", "ticket", "nocheque"), "field": col("dim_channel", "channel_code"), "type": "Categorical",
-        "filter": {"Version": 2, "From": [{"Name": "d", "Entity": "dim_channel", "Type": 0}],
-                   "Where": [{"Condition": {"Not": {"Expression": {"In": {
-                       "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "d"}}, "Property": "channel_code"}}],
-                       "Values": [[{"Literal": {"Value": "'CHEQUE'"}}]]}}}}}]}}]}
-    p.chart("chantable", 650, 396, 610, 284, "pivotTable",
-            {"Rows": [proj_col("dim_channel", "channel_code", "Channel")], "Columns": [proj_col("dim_date", "year")],
-             "Values": [proj_m("Value Share", "Value share")]},
-            "Value share by channel and year")
-    pages.append(p)
-
-    # 3. Decomposition
-    p = Page("decomposition", "3 Decomposition")
-    p.header("What drove nominal growth: volume, ticket size, inflation",
-             "Exact log split: nominal growth = volume x real ticket x prices. Bars add up to nominal log growth.")
-    T = "decomposition_total"
-    p.chart("decomp", 20, 86, 620, 330, "barChart",
-            {"Category": [proj_col(T, "period", "Period")],
-             "Y": [proj_sum(T, "volume_log", "Volume"), proj_sum(T, "real_ticket_log", "Real ticket"),
-                   proj_sum(T, "inflation_log", "Inflation")]},
-            "Contribution to nominal growth (log points)", "Negative real ticket = average payment got smaller in real terms.",
-            sort=(col(T, "period"), "Ascending"),
-            objects={"dataPoint": series_colors([f"Sum({T}.volume_log)", f"Sum({T}.real_ticket_log)", f"Sum({T}.inflation_log)"]),
-                     "legend": [{"properties": {"show": lit(True), "position": lit("Top")}}]})
-    p.chart("usdlens", 650, 86, 610, 330, "barChart",
-            {"Category": [proj_col(T, "period", "Period")],
-             "Y": [proj_sum(T, "volume_log", "Volume"), proj_sum(T, "usd_ticket_log", "USD ticket")]},
-            "USD lens: dollar growth = volume x USD ticket (log points)",
-            sort=(col(T, "period"), "Ascending"),
-            objects={"dataPoint": series_colors([f"Sum({T}.volume_log)", f"Sum({T}.usd_ticket_log)"]),
-                     "legend": [{"properties": {"show": lit(True), "position": lit("Top")}}]})
-    p.chart("mults", 20, 426, 820, 254, "tableEx",
-            {"Values": [proj_col(T, "period", "Period"), proj_sum(T, "nominal_mult", "Nominal"),
-                        proj_sum(T, "volume_mult", "Volume"), proj_sum(T, "real_ticket_mult", "Real ticket"),
-                        proj_sum(T, "inflation_mult", "Inflation"), proj_sum(T, "real_mult", "Real value"),
-                        proj_sum(T, "fx_mult", "FX (NGN per USD)"), proj_sum(T, "usd_mult", "USD value")]},
-            "Growth multipliers (Nominal = Volume x Real ticket x Inflation)", sort=(col(T, "period"), "Ascending"),
-            objects={"total": [{"properties": {"totals": lit(False)}}]})
-    C = "decomposition_channel_contribution"
-    p.chart("chancontrib", 850, 426, 410, 254, "barChart",
-            {"Category": [proj_col(C, "period", "Period")], "Series": [proj_col(C, "channel_code", "Channel")],
-             "Y": [proj_sum(C, "contribution_to_real_growth", "Contribution to real growth")]},
-            "Which channels drove real growth", sort=(col(C, "period"), "Ascending"))
-    pages.append(p)
-
-    # 4. Context
-    p = Page("context", "4 Inflation and FX")
-    p.header("The two deflators: inflation and the naira",
-             "Headline CPI rebased to 2024 = 100 (NBS) and the official NGN per USD monthly average (CBN). Shown separately on purpose.")
-    p.chart("cpi", 20, 86, 1240, 290, "lineChart",
-            {"Category": [proj_col("dim_date", "month_start", "Month")], "Y": [proj_m("CPI Headline (2024=100)")]},
-            "Headline CPI (2024 = 100)", sort=(col("dim_date", "month_start"), "Ascending"),
-            objects={"dataPoint": [{"properties": {"fill": {"solid": {"color": lit(COLORS[1])}}}}]})
-    p.chart("fx", 20, 386, 1240, 294, "lineChart",
-            {"Category": [proj_col("dim_date", "month_start", "Month")], "Y": [proj_m("NGN per USD (avg)")]},
-            "Naira per US dollar, monthly average (official window)", "June 2023 unification and the 2024 slide drive the USD gap.",
-            sort=(col("dim_date", "month_start"), "Ascending"),
-            objects={"dataPoint": [{"properties": {"fill": {"solid": {"color": lit(COLORS[2])}}}}]})
-    pages.append(p)
-
-    # 5. Data quality
-    p = Page("quality", "5 Data quality")
-    p.header("Data quality checks behind the numbers",
-             "Every check the SQL warehouse runs. Errors block the build; warnings stay visible here instead of being hidden.")
-    p.card("fails", 20, 86, 220, 100, "Data Quality Fails", "Checks not passing (warnings)")
-    p.chart("dq", 20, 196, 1240, 484, "tableEx",
-            {"Values": [proj_col("data_quality", "status", "Status"), proj_col("data_quality", "severity", "Severity"),
-                        proj_col("data_quality", "layer", "Layer"), proj_col("data_quality", "check_id", "Check"),
-                        proj_col("data_quality", "observed", "Observed"), proj_col("data_quality", "expected", "Expected"),
-                        proj_col("data_quality", "detail", "Detail")]},
-            "Checks (fails first)", sort=(col("data_quality", "status"), "Ascending"))
-    pages.append(p)
-    return pages
+    for slot, box in layout[slot_page].items():
+        if slot in FIELDS:
+            add(slot, box, deneb_visual(slot))
+    for i, (pkey, _, _, _) in enumerate(PAGES):
+        add(f"nav{i}", layout[slot_page][f"nav{i}"], button({"type": lit("PageNavigation"), "navigationSection": lit(vid("page", pkey + "-v3"))}))
+    add("github", layout[slot_page]["btn"], button({"type": lit("WebUrl"), "webUrl": lit(GITHUB)}))
+    return out
 
 
 THEME = {
     "name": "NGPay",
-    "dataColors": COLORS,
-    "foreground": INK, "background": "#FFFFFF", "tableAccent": COLORS[0],
-    "textClasses": {"label": {"fontFace": "Segoe UI", "color": INK}},
+    "dataColors": DV.CH_COLOR + ["#5B7FE8", "#E04F5F", "#17945F"],
+    "foreground": DV.INK, "background": "#FFFFFF", "tableAccent": DV.TEAL,
+    "textClasses": {"label": {"fontFace": "Segoe UI", "color": DV.INK}},
 }
 
 
@@ -549,34 +561,43 @@ def write_report(root: Path) -> None:
         "version": "4.0", "datasetReference": {"byPath": {"path": f"../{NAME}.SemanticModel"}}}, indent=2) + "\n", encoding="utf-8")
     (d / "version.json").write_text(json.dumps({"$schema": f"{SCHEMA}/versionMetadata/1.0.0/schema.json", "version": "2.0.0"},
                                                indent=2) + "\n", encoding="utf-8")
-    theme_dir = rp / "StaticResources" / "RegisteredResources"
-    theme_dir.mkdir(parents=True)
-    (theme_dir / "NGPay.json").write_text(json.dumps(THEME, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    res = rp / "StaticResources" / "RegisteredResources"
+    res.mkdir(parents=True)
+    (res / "NGPay.json").write_text(json.dumps(THEME, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    items = [{"name": "NGPay.json", "path": "NGPay.json", "type": "CustomTheme"}]
+    for *_, img in PAGES:
+        shutil.copyfile(DESIGN / img, res / img)
+        items.append({"name": img, "path": img, "type": "Image"})
     report = {
         "$schema": f"{SCHEMA}/report/3.0.0/schema.json",
         "themeCollection": {"customTheme": {"name": "NGPay.json",
                                             "reportVersionAtImport": {"visual": "2.4.0", "report": "3.0.0", "page": "2.0.0"},
                                             "type": "RegisteredResources"}},
-        "resourcePackages": [{"name": "RegisteredResources", "type": "RegisteredResources",
-                              "items": [{"name": "NGPay.json", "path": "NGPay.json", "type": "CustomTheme"}]}],
+        "publicCustomVisuals": [DENEB],
+        "resourcePackages": [{"name": "RegisteredResources", "type": "RegisteredResources", "items": items}],
         "settings": {"useStylableVisualContainerHeader": True, "defaultDrillFilterOtherVisuals": True,
                      "allowChangeFilterTypes": True, "useEnhancedTooltips": True},
     }
     (d / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    pages = build_pages()
+    layout = json.loads((DESIGN / "layout.json").read_text(encoding="utf-8"))
     pd_ = d / "pages"
     pd_.mkdir()
+    names = [vid("page", k + "-v3") for k, *_ in PAGES]
     (pd_ / "pages.json").write_text(json.dumps({"$schema": f"{SCHEMA}/pagesMetadata/1.0.0/schema.json",
-                                                "pageOrder": [vid("page", p.key) for p in pages],
-                                                "activePageName": vid("page", pages[0].key)}, indent=2) + "\n", encoding="utf-8")
-    for p in pages:
-        pname = vid("page", p.key)
+                                                "pageOrder": names, "activePageName": names[0]}, indent=2) + "\n", encoding="utf-8")
+    for (key, display, slot_page, img), pname in zip(PAGES, names):
         pdir = pd_ / pname
         (pdir / "visuals").mkdir(parents=True)
+        image = {"image": {"name": lit(img),
+                           "url": {"expr": {"ResourcePackageItem": {"PackageName": "RegisteredResources", "PackageType": 1, "ItemName": img}}},
+                           "scaling": lit("Fit")}}
         (pdir / "page.json").write_text(json.dumps({
-            "$schema": f"{SCHEMA}/page/2.0.0/schema.json", "name": pname, "displayName": p.display,
-            "displayOption": "FitToPage", "height": PAGE_H, "width": PAGE_W}, indent=2) + "\n", encoding="utf-8")
-        for v in p.visuals:
+            "$schema": f"{SCHEMA}/page/2.0.0/schema.json", "name": pname, "displayName": display,
+            "displayOption": "FitToPage", "height": PAGE_H, "width": PAGE_W,
+            "objects": {"background": [{"properties": {"image": image, "transparency": lit(0)}}],
+                        "outspace": [{"properties": {"color": {"solid": {"color": lit("#D6EBE8")}}, "transparency": lit(0)}}]},
+        }, indent=2) + "\n", encoding="utf-8")
+        for v in page_visuals(key, slot_page, layout):
             vdir = pdir / "visuals" / v["name"]
             vdir.mkdir()
             (vdir / "visual.json").write_text(json.dumps(v, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

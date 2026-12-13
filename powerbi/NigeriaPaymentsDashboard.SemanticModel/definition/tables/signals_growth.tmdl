@@ -1,0 +1,77 @@
+table signals_growth
+	isHidden
+	lineageTag: 816e2bb5-744b-5ea3-bbf4-0e03bf6bf70f
+
+	column k
+		dataType: int64
+		lineageTag: 31085df7-a3bd-562b-a643-e7d674bcc639
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [k]
+
+		annotation SummarizationSetBy = Automatic
+
+	column icon
+		dataType: string
+		lineageTag: ecf85c91-ed40-5866-bfaf-e6bacbd8e591
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [icon]
+
+		annotation SummarizationSetBy = Automatic
+
+	column tint
+		dataType: string
+		lineageTag: e7fa0c4c-36a6-5886-9ff1-3c230a9d1ccf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [tint]
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: 701d871d-4362-52a7-927a-afa8b053d286
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [title]
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub
+		dataType: string
+		lineageTag: 9f5a87e2-8c4e-5e02-b00c-074517bba2c2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [sub]
+
+		annotation SummarizationSetBy = Automatic
+
+	column val
+		dataType: string
+		lineageTag: b243e7d2-d00a-57c0-8902-441fa45803b0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [val]
+
+		annotation SummarizationSetBy = Automatic
+
+	column tone
+		dataType: string
+		lineageTag: ec2231dd-38ac-5c07-8b4c-c532ab98e929
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [tone]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition signals_growth = calculated
+		mode: import
+		source =
+				UNION (
+				    ROW ( "k", 1, "icon", "down", "tint", "red", "title", "Real value, 2025", "sub", "vs 2024, in 2024 prices", "val", SUBSTITUTE ( FORMAT ( [t Real YoY], "+0.0%;-0.0%" ), "-", "−" ), "tone", "bad" ),
+				    ROW ( "k", 2, "icon", "swap", "tint", "teal", "title", "Number of payments", "sub", "2025 vs 2021", "val", FORMAT ( DIVIDE ( [r Tx 2025], [r Tx 2021] ), "0.00" ) & "x", "tone", "good" ),
+				    ROW ( "k", 3, "icon", "receipt", "tint", "purple", "title", "Real size of a payment", "sub", "₦" & FORMAT ( [r Ticket Real 2021] / 1E3, "0.0" ) & "k → ₦" & FORMAT ( [r Ticket Real 2025] / 1E3, "0.0" ) & "k", "val", SUBSTITUTE ( FORMAT ( DIVIDE ( [r Ticket Real 2025], [r Ticket Real 2021] ) - 1, "+0%;-0%" ), "-", "−" ), "tone", "bad" ),
+				    ROW ( "k", 4, "icon", "percent", "tint", "amber", "title", "Consumer prices", "sub", "2025 vs 2021", "val", FORMAT ( LOOKUPVALUE ( decomposition_total[inflation_mult], decomposition_total[period], "2025 vs 2021" ), "0.00" ) & "x", "tone", "neutral" ),
+				    ROW ( "k", 5, "icon", "dollar", "tint", "blue", "title", "Naira per US dollar", "sub", "2025 vs 2021 average", "val", FORMAT ( LOOKUPVALUE ( decomposition_total[fx_mult], decomposition_total[period], "2025 vs 2021" ), "0.00" ) & "x", "tone", "bad" )
+				)

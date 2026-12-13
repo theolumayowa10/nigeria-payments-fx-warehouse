@@ -1,8 +1,0 @@
-{
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
-  "name": "5a5bb5aebeec5c62a340",
-  "displayName": "3 Decomposition",
-  "displayOption": "FitToPage",
-  "height": 720,
-  "width": 1280
-}
