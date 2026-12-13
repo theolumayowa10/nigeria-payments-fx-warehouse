@@ -1,0 +1,86 @@
+table fact_fx_daily
+	lineageTag: 72ae4367-6c6b-567d-8e6c-00b5057f3315
+
+	column rate_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6112817d-fce9-50df-bd0e-ca2ae16151ea
+		summarizeBy: none
+		sourceColumn: rate_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: de100fb8-439e-5d34-a60e-7b1202fa40a6
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column usd_ngn_wavg
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7ac7ec89-738d-54c8-8866-1d3a2442241b
+		summarizeBy: none
+		sourceColumn: usd_ngn_wavg
+
+		annotation SummarizationSetBy = Automatic
+
+	column usd_ngn_close
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 10c12a40-1b3c-539e-bf1c-6b57ef8c5a24
+		summarizeBy: none
+		sourceColumn: usd_ngn_close
+
+		annotation SummarizationSetBy = Automatic
+
+	column usd_ngn_high
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 362f8969-3cf5-5e9d-90e2-5a8f1cbfff2e
+		summarizeBy: none
+		sourceColumn: usd_ngn_high
+
+		annotation SummarizationSetBy = Automatic
+
+	column usd_ngn_low
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 540cd087-a781-535f-8fb8-32de44a5a67e
+		summarizeBy: none
+		sourceColumn: usd_ngn_low
+
+		annotation SummarizationSetBy = Automatic
+
+	column nfem_turnover_usd
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 40396466-2dfc-5e1a-9a8b-b82d78a131a3
+		summarizeBy: sum
+		sourceColumn: nfem_turnover_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column raw_file_id
+		dataType: int64
+		isHidden
+		lineageTag: 30ce338d-2dfa-5292-a356-54b0d9a3147c
+		summarizeBy: none
+		sourceColumn: raw_file_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_fx_daily = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CsvFolder & "\fact_fx_daily.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"rate_date", type date}, {"date_key", Int64.Type}, {"usd_ngn_wavg", type number}, {"usd_ngn_close", type number}, {"usd_ngn_high", type number}, {"usd_ngn_low", type number}, {"nfem_turnover_usd", type number}, {"raw_file_id", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

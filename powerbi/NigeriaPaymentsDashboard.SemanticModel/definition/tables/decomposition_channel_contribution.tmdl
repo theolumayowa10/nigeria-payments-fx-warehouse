@@ -1,0 +1,94 @@
+table decomposition_channel_contribution
+	lineageTag: 52b37916-fffd-53e9-91b3-610af1daca53
+
+	column period
+		dataType: string
+		lineageTag: 260e7924-6924-55e4-bfe1-74a9e70bd7b7
+		summarizeBy: none
+		sourceColumn: period
+		sortByColumn: period_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column kind
+		dataType: string
+		lineageTag: c2959129-f8b7-5b15-a66b-ba8000cb82a7
+		summarizeBy: none
+		sourceColumn: kind
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_code
+		dataType: string
+		lineageTag: b50438d2-5582-53cb-bc98-b5a7fa888090
+		summarizeBy: none
+		sourceColumn: channel_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column real_base
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2f423db4-a3ae-5a66-8bba-c7a918da2290
+		summarizeBy: sum
+		sourceColumn: real_base
+
+		annotation SummarizationSetBy = Automatic
+
+	column real_comp
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1159a795-13ec-5b33-9cd8-7d4db230c687
+		summarizeBy: sum
+		sourceColumn: real_comp
+
+		annotation SummarizationSetBy = Automatic
+
+	column contribution_to_real_growth
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 46fb8a28-8a23-5524-b8b2-6dbde047e9d4
+		summarizeBy: sum
+		sourceColumn: contribution_to_real_growth
+
+		annotation SummarizationSetBy = Automatic
+
+	column usd_contribution
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 4c11792d-1585-5702-a150-e0b15fa6db41
+		summarizeBy: sum
+		sourceColumn: usd_contribution
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume_contribution
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 811c15a8-8da0-5d4f-9152-9661b1598ed4
+		summarizeBy: sum
+		sourceColumn: volume_contribution
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_order
+		dataType: int64
+		isHidden
+		lineageTag: 4f6b5ab6-52fe-5995-8acb-2ad79a86898e
+		summarizeBy: none
+		sourceColumn: period_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition decomposition_channel_contribution = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CsvFolder & "\decomposition_channel_contribution.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"period", type text}, {"kind", type text}, {"channel_code", type text}, {"real_base", type number}, {"real_comp", type number}, {"contribution_to_real_growth", type number}, {"usd_contribution", type number}, {"volume_contribution", type number}}, "en-US"),
+				    Ordered = Table.AddColumn(Typed, "period_order", each if [kind] = "annual" then Number.FromText(Text.Start([period], 4)) else if [kind] = "latest_ytd" then 3000 else 4000, Int64.Type)
+				in
+				    Ordered
+
+	annotation PBI_ResultType = Table

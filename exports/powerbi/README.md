@@ -1,5 +1,8 @@
 # Power BI-ready export
 
+**Ready-made report:** open [`../../powerbi/NigeriaPaymentsDashboard.pbip`](../../powerbi/NigeriaPaymentsDashboard.pbip), which loads these CSVs with the
+relationships, measures and two report pages already built. The manual steps further down are only needed to rebuild it by hand.
+
 Plain CSV star schema, regenerated with `python -m ngpay export-powerbi` after `python -m ngpay all`.
 UTF-8, ISO dates, `.` as decimal separator, no thousands separators, no scientific notation.
 `manifest.json` records row counts, the data quality status and the SHA-256 of every raw file used.

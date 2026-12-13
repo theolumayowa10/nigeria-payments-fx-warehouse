@@ -1,0 +1,741 @@
+table _Measures
+	lineageTag: 540ac058-4512-5147-94cc-ee292983d26c
+
+	measure Transactions = SUM ( fact_payments[volume] )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 0fa1ec68-7fd8-5c60-a95d-35c6fb2ceb22
+
+	measure 'Value NGN' = SUM ( fact_payments[value_ngn] )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: abd473e9-18a0-59aa-bee2-94d7bf022e46
+
+	measure 'Value Real NGN 2024' = SUM ( fact_payments[value_ngn_real_2024] )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: c432be82-4506-5347-88cb-fccbc245e247
+
+	measure 'Value USD' = SUM ( fact_payments[value_usd] )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 43c78805-f79d-5bab-a06c-acd65035c607
+
+	measure Value =
+			VAR b = SELECTEDVALUE ( value_basis[value_basis], "nominal_ngn" )
+			RETURN
+			    SWITCH ( b, "real_ngn_2024", [Value Real NGN 2024], "usd", [Value USD], [Value NGN] )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 26dd7527-3356-5edd-bffd-70c9bf926eb8
+
+	measure 'Core Transactions' = CALCULATE ( [Transactions], dim_channel[in_core_total] = 1, dim_date[is_core_window] = 1 )
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: 79d31b2b-351b-5d7c-bfbb-690a341a3f8d
+
+	measure 'Core Value' = CALCULATE ( [Value], dim_channel[in_core_total] = 1, dim_date[is_core_window] = 1 )
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: 73d8c230-fc83-5e68-a2b4-6f1458c0f426
+
+	measure 'Core Value NGN' = CALCULATE ( [Value NGN], dim_channel[in_core_total] = 1, dim_date[is_core_window] = 1 )
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: cda355ca-37e2-565e-8cf6-1e4004ba0d10
+
+	measure 'Core Value Real NGN' = CALCULATE ( [Value Real NGN 2024], dim_channel[in_core_total] = 1, dim_date[is_core_window] = 1 )
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: ff704cb8-b9ce-5cca-8d87-32ae699905ab
+
+	measure 'Core Value USD' = CALCULATE ( [Value USD], dim_channel[in_core_total] = 1, dim_date[is_core_window] = 1 )
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: b3ba8d79-cb75-5a0d-a331-4ab09758da0f
+
+	measure 'Core Avg Ticket' = DIVIDE ( [Core Value], [Core Transactions] )
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: 35753a13-06d3-5ebe-9c50-5dcfa8efa9dd
+
+	measure 'Core Avg Ticket Real NGN' = DIVIDE ( [Core Value Real NGN], [Core Transactions] )
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: 0e3a0683-b588-56e5-87da-9727d1517033
+
+	measure 'Value Share' = DIVIDE ( [Core Value], CALCULATE ( [Core Value], REMOVEFILTERS ( dim_channel ) ) )
+		formatString: 0.0%
+		displayFolder: Core
+		lineageTag: 99a9f335-a96e-5efa-b4d4-26570f23acaf
+
+	measure 'Volume Share' = DIVIDE ( [Core Transactions], CALCULATE ( [Core Transactions], REMOVEFILTERS ( dim_channel ) ) )
+		formatString: 0.0%
+		displayFolder: Core
+		lineageTag: 25713dd8-7115-5617-be33-b7a586db1757
+
+	measure 'Core Months' = CALCULATE ( DISTINCTCOUNT ( fact_payments[date_key] ), dim_channel[in_core_total] = 1, dim_date[is_core_window] = 1 )
+		formatString: 0
+		displayFolder: Core
+		lineageTag: aba6194b-8525-5f27-abce-ee4015626833
+
+	measure 'Core Value 2021 Nominal' = DIVIDE ( CALCULATE ( [Core Value NGN], REMOVEFILTERS ( dim_date ), dim_date[year] = 2021 ), 1e12 )
+		formatString: \₦#,0.0\t\n
+		displayFolder: Headline
+		lineageTag: 16e5e98b-4701-5b80-8e8c-c6a38d873615
+
+	measure 'Core Value 2025 Nominal' = DIVIDE ( CALCULATE ( [Core Value NGN], REMOVEFILTERS ( dim_date ), dim_date[year] = 2025 ), 1e12 )
+		formatString: \₦#,0.0\t\n
+		displayFolder: Headline
+		lineageTag: 463545c3-7998-5a42-8a24-d5837e052417
+
+	measure 'Growth 2025 vs 2021 Nominal' = DIVIDE ( [Core Value 2025 Nominal], [Core Value 2021 Nominal] )
+		formatString: 0.00\x
+		displayFolder: Headline
+		lineageTag: 68e4b7fa-f672-596a-9b81-7e279fca451d
+
+	measure 'Index Nominal (2021=100)' =
+			VAR base = CALCULATE ( [Core Value NGN], REMOVEFILTERS ( dim_date ), dim_date[year] = 2021 )
+			RETURN
+			    IF ( [Core Months] = 12, DIVIDE ( [Core Value NGN], base ) * 100 )
+		formatString: 0
+		displayFolder: Headline
+		lineageTag: de9a3f09-a725-533b-950e-fe0a4fca2ff3
+
+	measure 'Core Value 2021 Real' = DIVIDE ( CALCULATE ( [Core Value Real NGN], REMOVEFILTERS ( dim_date ), dim_date[year] = 2021 ), 1e12 )
+		formatString: \₦#,0.0\t\n
+		displayFolder: Headline
+		lineageTag: 7cb55555-c084-5b29-9912-80e0a33eea8f
+
+	measure 'Core Value 2025 Real' = DIVIDE ( CALCULATE ( [Core Value Real NGN], REMOVEFILTERS ( dim_date ), dim_date[year] = 2025 ), 1e12 )
+		formatString: \₦#,0.0\t\n
+		displayFolder: Headline
+		lineageTag: 86c57163-4252-5e2f-8ade-649ee46ee967
+
+	measure 'Growth 2025 vs 2021 Real' = DIVIDE ( [Core Value 2025 Real], [Core Value 2021 Real] )
+		formatString: 0.00\x
+		displayFolder: Headline
+		lineageTag: e1bec7c7-4cf8-5ace-b6eb-2a137233ee86
+
+	measure 'Index Real (2021=100)' =
+			VAR base = CALCULATE ( [Core Value Real NGN], REMOVEFILTERS ( dim_date ), dim_date[year] = 2021 )
+			RETURN
+			    IF ( [Core Months] = 12, DIVIDE ( [Core Value Real NGN], base ) * 100 )
+		formatString: 0
+		displayFolder: Headline
+		lineageTag: 3d759bcc-2586-5899-8d40-183d893ea899
+
+	measure 'Core Value 2021 USD' = DIVIDE ( CALCULATE ( [Core Value USD], REMOVEFILTERS ( dim_date ), dim_date[year] = 2021 ), 1e9 )
+		formatString: \$#,0.0\b\n
+		displayFolder: Headline
+		lineageTag: 9e51b07e-4ca5-5e56-a6d3-24d38954c575
+
+	measure 'Core Value 2025 USD' = DIVIDE ( CALCULATE ( [Core Value USD], REMOVEFILTERS ( dim_date ), dim_date[year] = 2025 ), 1e9 )
+		formatString: \$#,0.0\b\n
+		displayFolder: Headline
+		lineageTag: 8ac73e94-1efe-588b-8f86-228750f61e01
+
+	measure 'Growth 2025 vs 2021 USD' = DIVIDE ( [Core Value 2025 USD], [Core Value 2021 USD] )
+		formatString: 0.00\x
+		displayFolder: Headline
+		lineageTag: ba0d3fbd-87bd-57a2-96b6-682b91b4d550
+
+	measure 'Index USD (2021=100)' =
+			VAR base = CALCULATE ( [Core Value USD], REMOVEFILTERS ( dim_date ), dim_date[year] = 2021 )
+			RETURN
+			    IF ( [Core Months] = 12, DIVIDE ( [Core Value USD], base ) * 100 )
+		formatString: 0
+		displayFolder: Headline
+		lineageTag: a2af8689-46d8-5f7e-b8a9-db51fc7dc606
+
+	measure 'Core Value LY' =
+			VAR months = FILTER ( VALUES ( dim_date[month_index] ), NOT ISBLANK ( [Core Transactions] ) )
+			VAR lo = MINX ( months, dim_date[month_index] )
+			VAR hi = MAXX ( months, dim_date[month_index] )
+			VAR n = COUNTROWS ( months )
+			VAR ly =
+			    CALCULATE ( [Core Value], REMOVEFILTERS ( dim_date ), dim_date[month_index] >= lo - 12, dim_date[month_index] <= hi - 12 )
+			VAR nly =
+			    CALCULATE (
+			        COUNTROWS ( FILTER ( VALUES ( dim_date[month_index] ), NOT ISBLANK ( [Core Transactions] ) ) ),
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[month_index] >= lo - 12,
+			        dim_date[month_index] <= hi - 12
+			    )
+			RETURN
+			    IF ( n > 0 && nly = n, ly )
+		formatString: #,0
+		displayFolder: Year on year
+		lineageTag: 29feacf9-28a1-5893-8927-9c4b730679d7
+
+	measure 'Core Value YoY %' = DIVIDE ( [Core Value] - [Core Value LY], [Core Value LY] )
+		formatString: 0.0%
+		displayFolder: Year on year
+		lineageTag: 7c50f8db-5e02-5b1e-82e0-5b262aaa4cc9
+
+	measure 'Core Value R12M' =
+			VAR hi = MAXX ( FILTER ( VALUES ( dim_date[month_index] ), NOT ISBLANK ( [Core Transactions] ) ), dim_date[month_index] )
+			VAR win =
+			    CALCULATETABLE (
+			        FILTER ( VALUES ( dim_date[month_index] ), NOT ISBLANK ( [Core Transactions] ) ),
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[month_index] > hi - 12,
+			        dim_date[month_index] <= hi
+			    )
+			RETURN
+			    IF (
+			        COUNTROWS ( win ) = 12,
+			        CALCULATE ( [Core Value], REMOVEFILTERS ( dim_date ), dim_date[month_index] > hi - 12, dim_date[month_index] <= hi )
+			    )
+		formatString: #,0
+		displayFolder: Year on year
+		lineageTag: 6034443a-399f-5cf4-9adf-0fc454e8f2b3
+
+	measure 'CPI Headline (2024=100)' = CALCULATE ( AVERAGE ( fact_cpi[cpi_index_2024] ), fact_cpi[cpi_series] = "HEADLINE" )
+		formatString: #,0.0
+		displayFolder: Context
+		lineageTag: 5ead9d5b-1224-5cdc-98b5-e12d2d1f338a
+
+	measure 'NGN per USD (avg)' = CALCULATE ( AVERAGE ( fact_fx_monthly[usd_ngn_avg] ), fact_fx_monthly[is_primary] = 1 )
+		formatString: #,0.00
+		displayFolder: Context
+		lineageTag: 660b348b-7732-558b-a5ee-19960ead17d8
+
+	measure 'Data Quality Fails' = COUNTROWS ( FILTER ( data_quality, data_quality[status] = "fail" ) )
+		formatString: 0
+		displayFolder: Context
+		lineageTag: 6a5211c5-5777-51a8-95a6-7af09c729889
+
+	measure 'r Nominal tn' = DIVIDE ( [Core Value NGN], 1E12 )
+		formatString: #,0.0
+		displayFolder: Report
+		lineageTag: e006ce34-7f7f-54bb-983d-bbabc318a057
+
+	measure 'r Real tn' = DIVIDE ( [Core Value Real NGN], 1E12 )
+		formatString: #,0.0
+		displayFolder: Report
+		lineageTag: 860fe9fb-5dff-5ae7-92c1-c6658a814bbb
+
+	measure 'Sel Year' = SELECTEDVALUE ( 'Report Year'[Year], 2025 )
+		formatString: 0
+		displayFolder: Report
+		lineageTag: 30c3426a-2179-55ca-8e61-4c633c4637ac
+
+	measure 'r Value CY' =
+			VAR y = [Sel Year] - 0
+			RETURN
+			    CALCULATE ( [Core Value NGN], REMOVEFILTERS ( dim_date ), dim_date[year] = y )
+		formatString: #,0
+		displayFolder: Report
+		lineageTag: 4d94dce3-906a-5846-8c2c-7c47104017c1
+
+	measure 'r Real CY' =
+			VAR y = [Sel Year] - 0
+			RETURN
+			    CALCULATE ( [Core Value Real NGN], REMOVEFILTERS ( dim_date ), dim_date[year] = y )
+		formatString: #,0
+		displayFolder: Report
+		lineageTag: 1ea8c0e2-7f2b-58a8-a7ed-ab11dcb8b9cc
+
+	measure 'r USD CY' =
+			VAR y = [Sel Year] - 0
+			RETURN
+			    CALCULATE ( [Core Value USD], REMOVEFILTERS ( dim_date ), dim_date[year] = y )
+		formatString: #,0
+		displayFolder: Report
+		lineageTag: 0014dbf1-af0d-519a-9fa4-38e1812831e3
+
+	measure 'r Tx CY' =
+			VAR y = [Sel Year] - 0
+			RETURN
+			    CALCULATE ( [Core Transactions], REMOVEFILTERS ( dim_date ), dim_date[year] = y )
+		formatString: #,0
+		displayFolder: Report
+		lineageTag: e259f36c-f620-5e96-a9f8-af04df8b511c
+
+	measure 'r Share Value CY' = DIVIDE ( [r Value CY], CALCULATE ( [r Value CY], REMOVEFILTERS ( dim_channel ) ) )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: 395c73f8-fda3-57fd-a1f8-30e40a735c55
+
+	measure 'r Share Tx CY' = DIVIDE ( [r Tx CY], CALCULATE ( [r Tx CY], REMOVEFILTERS ( dim_channel ) ) )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: b8c07383-4ff9-599b-98a5-1355108595f2
+
+	measure 'r Ticket Real CY' = DIVIDE ( [r Real CY], [r Tx CY] )
+		formatString: #,0
+		displayFolder: Report
+		lineageTag: c1a0c541-52a4-5786-8faf-3cb796e2a738
+
+	measure 'r Value PY' =
+			VAR y = [Sel Year] - 1
+			RETURN
+			    CALCULATE ( [Core Value NGN], REMOVEFILTERS ( dim_date ), dim_date[year] = y )
+		formatString: #,0
+		displayFolder: Report
+		lineageTag: 59e3a7c8-d23e-565a-9632-5d37d619ee0d
+
+	measure 'r Real PY' =
+			VAR y = [Sel Year] - 1
+			RETURN
+			    CALCULATE ( [Core Value Real NGN], REMOVEFILTERS ( dim_date ), dim_date[year] = y )
+		formatString: #,0
+		displayFolder: Report
+		lineageTag: 1614b9f1-6452-5811-af44-79dcde968e86
+
+	measure 'r USD PY' =
+			VAR y = [Sel Year] - 1
+			RETURN
+			    CALCULATE ( [Core Value USD], REMOVEFILTERS ( dim_date ), dim_date[year] = y )
+		formatString: #,0
+		displayFolder: Report
+		lineageTag: 2ffa4934-a365-50b9-8670-664c765a96a0
+
+	measure 'r Tx PY' =
+			VAR y = [Sel Year] - 1
+			RETURN
+			    CALCULATE ( [Core Transactions], REMOVEFILTERS ( dim_date ), dim_date[year] = y )
+		formatString: #,0
+		displayFolder: Report
+		lineageTag: e0c27170-cf53-52ab-954b-6dd015a730e5
+
+	measure 'r Share Value PY' = DIVIDE ( [r Value PY], CALCULATE ( [r Value PY], REMOVEFILTERS ( dim_channel ) ) )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: 16c4df4d-88e2-5241-8f89-df23d74b4ce5
+
+	measure 'r Share Tx PY' = DIVIDE ( [r Tx PY], CALCULATE ( [r Tx PY], REMOVEFILTERS ( dim_channel ) ) )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: 54a1ec1d-a9ca-54bf-bcd2-0e2ba46a817e
+
+	measure 'r Ticket Real PY' = DIVIDE ( [r Real PY], [r Tx PY] )
+		formatString: #,0
+		displayFolder: Report
+		lineageTag: 384a0a12-6e1a-5291-80f7-155d88419d5f
+
+	measure 'r Value 2021' = CALCULATE ( [Core Value NGN], REMOVEFILTERS ( dim_date ), dim_date[year] = 2021 )
+		formatString: #,0
+		displayFolder: Report
+		lineageTag: 40d53306-bab0-5900-8c7c-4071c3d6d14f
+
+	measure 'r Real 2021' = CALCULATE ( [Core Value Real NGN], REMOVEFILTERS ( dim_date ), dim_date[year] = 2021 )
+		formatString: #,0
+		displayFolder: Report
+		lineageTag: b33b55ea-e062-5482-b166-c1a11a0276e4
+
+	measure 'r USD 2021' = CALCULATE ( [Core Value USD], REMOVEFILTERS ( dim_date ), dim_date[year] = 2021 )
+		formatString: #,0
+		displayFolder: Report
+		lineageTag: 241f7aad-5aea-53ad-9264-6b177b859bf6
+
+	measure 'r Tx 2021' = CALCULATE ( [Core Transactions], REMOVEFILTERS ( dim_date ), dim_date[year] = 2021 )
+		formatString: #,0
+		displayFolder: Report
+		lineageTag: b43833eb-fa36-5556-be60-113318fba14d
+
+	measure 'r Share Value 2021' = DIVIDE ( [r Value 2021], CALCULATE ( [r Value 2021], REMOVEFILTERS ( dim_channel ) ) )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: 01aa0664-da75-5cda-83e4-240cfd9a0e80
+
+	measure 'r Share Tx 2021' = DIVIDE ( [r Tx 2021], CALCULATE ( [r Tx 2021], REMOVEFILTERS ( dim_channel ) ) )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: 772c8509-ef9d-5e13-9e71-1177a7630186
+
+	measure 'r Ticket Real 2021' = DIVIDE ( [r Real 2021], [r Tx 2021] )
+		formatString: #,0
+		displayFolder: Report
+		lineageTag: a8f8e398-83ae-5658-b287-78a0b8275f52
+
+	measure 't Nominal CY tn' = DIVIDE ( [r Value CY], 1E12 )
+		formatString: #,0.0
+		displayFolder: Report
+		lineageTag: 4925b3bb-75a1-5f58-bc89-da7562efabd3
+
+	measure 't Nominal PY tn' = DIVIDE ( [r Value PY], 1E12 )
+		formatString: #,0.0
+		displayFolder: Report
+		lineageTag: 9493f35f-6b76-58c4-b05e-fbd80ab3b722
+
+	measure 't Nominal YoY' =
+			VAR a = [r Value CY]
+			VAR b = [r Value PY]
+			RETURN
+			    IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a, b ) - 1 )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: b31cc476-d2ad-5226-9505-7c622ea8e23d
+
+	measure 't Real CY tn' = DIVIDE ( [r Real CY], 1E12 )
+		formatString: #,0.0
+		displayFolder: Report
+		lineageTag: 812f08ae-022f-5164-925b-bf1db13a3c37
+
+	measure 't Real YoY' =
+			VAR a = [r Real CY]
+			VAR b = [r Real PY]
+			RETURN
+			    IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a, b ) - 1 )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: 544bb666-f5b8-5ec2-be1f-8430fe18ed5f
+
+	measure 't USD CY bn' = DIVIDE ( [r USD CY], 1E9 )
+		formatString: #,0.0
+		displayFolder: Report
+		lineageTag: f7c4d2d3-5890-5f49-bf73-781e360a092e
+
+	measure 't USD YoY' =
+			VAR a = [r USD CY]
+			VAR b = [r USD PY]
+			RETURN
+			    IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a, b ) - 1 )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: 37564900-1655-576f-b07c-d7b4391347db
+
+	measure 't Tx CY bn' = DIVIDE ( [r Tx CY], 1E9 )
+		formatString: #,0.0
+		displayFolder: Report
+		lineageTag: b5ba7ddc-3b91-5e46-86ef-24ff2fd35ea0
+
+	measure 't Tx PY bn' = DIVIDE ( [r Tx PY], 1E9 )
+		formatString: #,0.0
+		displayFolder: Report
+		lineageTag: 9cd1ec9d-487c-5ebc-96a1-a8f7d578b911
+
+	measure 't Tx YoY' =
+			VAR a = [r Tx CY]
+			VAR b = [r Tx PY]
+			RETURN
+			    IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a, b ) - 1 )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: 7b228968-f6a9-5bb6-8190-bcd065d74e93
+
+	measure 't Ticket CY k' = DIVIDE ( [r Ticket Real CY], 1E3 )
+		formatString: #,0.0
+		displayFolder: Report
+		lineageTag: 17a293e2-30cb-538b-81e5-c7121f2d87d3
+
+	measure 't Ticket YoY' =
+			VAR a = [r Ticket Real CY]
+			VAR b = [r Ticket Real PY]
+			RETURN
+			    IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a, b ) - 1 )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: 19454730-6f35-5799-8c2d-79d14fcc2b73
+
+	measure 't Web Share Value' = CALCULATE ( [r Share Value CY], dim_channel[channel_code] = "WEB" )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: 47a00009-ba70-5cff-b153-721ee6cf33d6
+
+	measure 't Web Share Value Chg' = [t Web Share Value] - CALCULATE ( [r Share Value PY], dim_channel[channel_code] = "WEB" )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: 4aaf6fc4-193d-580b-a7d8-c6645986e96d
+
+	measure 't POS Mobile Share Tx' = CALCULATE ( [r Share Tx CY], dim_channel[channel_code] IN { "POS", "MOBILE" } )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: d7db78eb-75e7-50c7-86ed-6297a37dcadf
+
+	measure 't POS Mobile Share Tx Chg' = [t POS Mobile Share Tx] - CALCULATE ( [r Share Tx PY], dim_channel[channel_code] IN { "POS", "MOBILE" } )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: 7df7707f-6f93-564d-8c1d-ae685e60f24c
+
+	measure 't POS Tx bn' = CALCULATE ( [t Tx CY bn], dim_channel[channel_code] = "POS" )
+		formatString: #,0.0
+		displayFolder: Report
+		lineageTag: b6db6edd-2c3a-5782-9176-159745cda434
+
+	measure 't POS Tx YoY' = CALCULATE ( [t Tx YoY], dim_channel[channel_code] = "POS" )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: 38a30734-6825-5dea-a9df-7fbd2cbff9f0
+
+	measure 't Mobile Tx bn' = CALCULATE ( [t Tx CY bn], dim_channel[channel_code] = "MOBILE" )
+		formatString: #,0.0
+		displayFolder: Report
+		lineageTag: f81c6e55-5dc8-556a-a8b4-9388042551b2
+
+	measure 't Mobile Tx YoY' = CALCULATE ( [t Tx YoY], dim_channel[channel_code] = "MOBILE" )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: eca57959-9c63-58ec-8e6e-13154f7c4bf9
+
+	measure 't FX CY' =
+			VAR y = [Sel Year] - 0
+			RETURN
+			    CALCULATE ( [NGN per USD (avg)], REMOVEFILTERS ( dim_date ), dim_date[year] = y )
+		formatString: #,0
+		displayFolder: Report
+		lineageTag: 5d444d7a-de97-522d-9f98-093ee484e00e
+
+	measure 't FX YoY' =
+			VAR a = [t FX CY]
+			VAR b = [t FX PY]
+			RETURN
+			    IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a, b ) - 1 )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: f8ed0903-40eb-5aed-8254-b9bf8f6e1705
+
+	measure 't FX PY' =
+			VAR y = [Sel Year] - 1
+			RETURN
+			    CALCULATE ( [NGN per USD (avg)], REMOVEFILTERS ( dim_date ), dim_date[year] = y )
+		formatString: #,0
+		displayFolder: Report
+		lineageTag: 9a6f276c-3475-5b15-a688-a9eab3884c8f
+
+	measure 't CPI Dec CY' =
+			VAR k = ( [Sel Year] - 0 ) * 100 + 12
+			RETURN
+			    CALCULATE ( [CPI Headline (2024=100)], REMOVEFILTERS ( dim_date ), dim_date[date_key] = k )
+		formatString: #,0.0
+		displayFolder: Report
+		lineageTag: 1de76818-042e-5621-b272-f34198f73129
+
+	measure 't CPI YoY' =
+			VAR a = [t CPI Dec CY]
+			VAR b = [t CPI Dec PY]
+			RETURN
+			    IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ), DIVIDE ( a, b ) - 1 )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: 3fbaf4fb-4308-589f-955a-8103f8b297fb
+
+	measure 't CPI Dec PY' =
+			VAR k = ( [Sel Year] - 1 ) * 100 + 12
+			RETURN
+			    CALCULATE ( [CPI Headline (2024=100)], REMOVEFILTERS ( dim_date ), dim_date[date_key] = k )
+		formatString: #,0.0
+		displayFolder: Report
+		lineageTag: 4bfe7a16-efaa-508f-bb9c-48b0214c1ff9
+
+	measure 'r Real Growth LY' =
+			VAR mi = MAX ( dim_date[month_index] )
+			VAR cur = [Core Value Real NGN]
+			VAR ly = CALCULATE ( [Value Real NGN 2024], REMOVEFILTERS ( dim_date ), dim_date[month_index] = mi - 12, dim_channel[in_core_total] = 1 )
+			RETURN
+			    IF ( MAX ( dim_date[year] ) >= 2023 && NOT ISBLANK ( cur ) && NOT ISBLANK ( ly ), DIVIDE ( cur, ly ) - 1 )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: 15eac6c4-85b3-56e4-8fa3-22bc5f49f4df
+
+	measure 'r Real LY tn' =
+			VAR mi = MAX ( dim_date[month_index] )
+			RETURN
+			    DIVIDE ( CALCULATE ( [Value Real NGN 2024], REMOVEFILTERS ( dim_date ), dim_date[month_index] = mi - 12, dim_channel[in_core_total] = 1 ), 1E12 )
+		formatString: #,0.00
+		displayFolder: Report
+		lineageTag: 11e39440-241c-55aa-b335-1e5fc3fb13a3
+
+	measure 'r Ticket k' = DIVIDE ( [Core Avg Ticket Real NGN], 1E3 )
+		formatString: #,0.0
+		displayFolder: Report
+		lineageTag: be835dc5-a087-58f7-8ef7-49cfc2904f18
+
+	measure 'r CPI' = IF ( MAX ( dim_date[is_core_window] ) = 1, [CPI Headline (2024=100)] )
+		formatString: #,0.0
+		displayFolder: Report
+		lineageTag: 3f2d8902-1230-561b-b42f-40e4e76cbe63
+
+	measure 'r FX' = IF ( MAX ( dim_date[is_core_window] ) = 1, [NGN per USD (avg)] )
+		formatString: #,0
+		displayFolder: Report
+		lineageTag: 530e8913-593b-5381-b248-cb647dda74b7
+
+	measure 'm Nominal' = DIVIDE ( [r Value CY], [r Value 2021] )
+		formatString: 0.00\x
+		displayFolder: Report
+		lineageTag: c4f0e9f0-3075-570c-8bff-67247fdee0fd
+
+	measure 'm Volume' = DIVIDE ( [r Tx CY], [r Tx 2021] )
+		formatString: 0.00\x
+		displayFolder: Report
+		lineageTag: 1b2cda70-cd4a-5666-b893-d97f4ba38821
+
+	measure 'm Real Ticket' = DIVIDE ( [r Ticket Real CY], [r Ticket Real 2021] )
+		formatString: 0.00\x
+		displayFolder: Report
+		lineageTag: 536bbe28-08b6-5a5f-81aa-e1535585b77d
+
+	measure 'm Prices' = DIVIDE ( DIVIDE ( [r Value CY], [r Real CY] ), DIVIDE ( [r Value 2021], [r Real 2021] ) )
+		formatString: 0.00\x
+		displayFolder: Report
+		lineageTag: 040c1249-97c7-556f-9776-6242db4b9702
+
+	measure 'm FX' = DIVIDE ( DIVIDE ( [r Value CY], [r USD CY] ), DIVIDE ( [r Value 2021], [r USD 2021] ) )
+		formatString: 0.00\x
+		displayFolder: Report
+		lineageTag: dc6c3537-8165-513f-88f7-7a7c059b1ef3
+
+	measure 'm Real' = DIVIDE ( [r Real CY], [r Real 2021] )
+		formatString: 0.00\x
+		displayFolder: Report
+		lineageTag: 422d6c20-c77e-58b5-a2e4-5ec1e9f788f0
+
+	measure 'm USD' = DIVIDE ( [r USD CY], [r USD 2021] )
+		formatString: 0.00\x
+		displayFolder: Report
+		lineageTag: 8391ee28-ec10-531b-90c4-26c83cdd7bfc
+
+	measure 'c Mult' = SWITCH ( SELECTEDVALUE ( multiplier_chain[k] ), 1, [m Volume], 2, [m Real Ticket], 3, [m Prices], 4, [m FX] )
+		formatString: 0.00\x
+		displayFolder: Report
+		lineageTag: 98065967-1dd1-592f-86b6-4cac34d68d63
+
+	measure 'sg Title' =
+			VAR k = SELECTEDVALUE ( signals_growth[k] )
+			VAR y = FORMAT ( [Sel Year], "0" )
+			VAR py = FORMAT ( [Sel Year] - 1, "0" )
+			RETURN
+			SWITCH (
+			    k,
+			    1, "Real value, " & y,
+			    2, "Number of payments",
+			    3, "Real size of a payment",
+			    4, "Consumer prices",
+			    5, "Naira per US dollar"
+			)
+		displayFolder: Report
+		lineageTag: 36d97f99-8bb2-58a8-9771-afa38864f223
+
+	measure 'sg Sub' =
+			VAR k = SELECTEDVALUE ( signals_growth[k] )
+			VAR y = FORMAT ( [Sel Year], "0" )
+			VAR py = FORMAT ( [Sel Year] - 1, "0" )
+			RETURN
+			SWITCH (
+			    k,
+			    1, "vs " & py & ", in 2024 prices",
+			    2, y & " vs 2021",
+			    3, "₦" & FORMAT ( [r Ticket Real 2021] / 1E3, "0.0" ) & "k" & " → " & "₦" & FORMAT ( [r Ticket Real CY] / 1E3, "0.0" ) & "k",
+			    4, y & " vs 2021",
+			    5, y & " vs 2021 average"
+			)
+		displayFolder: Report
+		lineageTag: aa58f826-4d0d-545b-bbf5-6dc0c30ab30f
+
+	measure 'sg Val' =
+			VAR k = SELECTEDVALUE ( signals_growth[k] )
+			VAR y = FORMAT ( [Sel Year], "0" )
+			VAR py = FORMAT ( [Sel Year] - 1, "0" )
+			RETURN
+			SWITCH (
+			    k,
+			    1, SUBSTITUTE ( FORMAT ( [t Real YoY], "+0.0%;-0.0%" ), "-", "−" ),
+			    2, FORMAT ( [m Volume], "0.00" ) & "x",
+			    3, SUBSTITUTE ( FORMAT ( [m Real Ticket] - 1, "+0%;-0%" ), "-", "−" ),
+			    4, FORMAT ( [m Prices], "0.00" ) & "x",
+			    5, FORMAT ( [m FX], "0.00" ) & "x"
+			)
+		displayFolder: Report
+		lineageTag: 4262ed9d-53c5-5556-88f2-48015accc7df
+
+	measure 'sg Tone' =
+			VAR k = SELECTEDVALUE ( signals_growth[k] )
+			VAR y = FORMAT ( [Sel Year], "0" )
+			VAR py = FORMAT ( [Sel Year] - 1, "0" )
+			RETURN
+			SWITCH (
+			    k,
+			    1, IF ( [t Real YoY] >= 0, "good", "bad" ),
+			    2, IF ( [m Volume] >= 1, "good", "bad" ),
+			    3, IF ( [m Real Ticket] >= 1, "good", "bad" ),
+			    4, "neutral",
+			    5, IF ( [m FX] > 1, "bad", "good" )
+			)
+		displayFolder: Report
+		lineageTag: 992452a1-066f-5991-aed2-7e17153661a6
+
+	measure 'sc Title' =
+			VAR k = SELECTEDVALUE ( signals_channels[k] )
+			VAR y = FORMAT ( [Sel Year], "0" )
+			VAR py = FORMAT ( [Sel Year] - 1, "0" )
+			RETURN
+			SWITCH (
+			    k,
+			    1, "POS share",
+			    2, "Mobile share",
+			    3, "Web share",
+			    4, "Web share",
+			    5, "ATM real ticket, " & y
+			)
+		displayFolder: Report
+		lineageTag: 7f63bf94-c2b1-5777-bfc9-a00538ba8dea
+
+	measure 'sc Sub' =
+			VAR k = SELECTEDVALUE ( signals_channels[k] )
+			VAR y = FORMAT ( [Sel Year], "0" )
+			VAR py = FORMAT ( [Sel Year] - 1, "0" )
+			RETURN
+			SWITCH (
+			    k,
+			    1, "Payments: " & FORMAT ( CALCULATE ( [r Share Tx 2021], dim_channel[channel_code] = "POS" ), "0.0%" ) & " → " & FORMAT ( CALCULATE ( [r Share Tx CY], dim_channel[channel_code] = "POS" ), "0.0%" ),
+			    2, "Payments: " & FORMAT ( CALCULATE ( [r Share Tx 2021], dim_channel[channel_code] = "MOBILE" ), "0.0%" ) & " → " & FORMAT ( CALCULATE ( [r Share Tx CY], dim_channel[channel_code] = "MOBILE" ), "0.0%" ),
+			    3, "Payments: " & FORMAT ( CALCULATE ( [r Share Tx 2021], dim_channel[channel_code] = "WEB" ), "0.0%" ) & " → " & FORMAT ( CALCULATE ( [r Share Tx CY], dim_channel[channel_code] = "WEB" ), "0.0%" ),
+			    4, "Value: " & FORMAT ( CALCULATE ( [r Share Value 2021], dim_channel[channel_code] = "WEB" ), "0.0%" ) & " → " & FORMAT ( CALCULATE ( [r Share Value CY], dim_channel[channel_code] = "WEB" ), "0.0%" ),
+			    5, "₦" & FORMAT ( CALCULATE ( [r Ticket Real PY], dim_channel[channel_code] = "ATM" ) / 1E3, "0.0" ) & "k" & " → " & "₦" & FORMAT ( CALCULATE ( [r Ticket Real CY], dim_channel[channel_code] = "ATM" ) / 1E3, "0.0" ) & "k" & IF ( [Sel Year] = 2025, ", flagged", ", vs " & py )
+			)
+		displayFolder: Report
+		lineageTag: 0d041c8c-b22a-558f-9a02-b95680622294
+
+	measure 'sc Val' =
+			VAR k = SELECTEDVALUE ( signals_channels[k] )
+			VAR y = FORMAT ( [Sel Year], "0" )
+			VAR py = FORMAT ( [Sel Year] - 1, "0" )
+			RETURN
+			SWITCH (
+			    k,
+			    1, SUBSTITUTE ( FORMAT ( ( CALCULATE ( [r Share Tx CY], dim_channel[channel_code] = "POS" ) - CALCULATE ( [r Share Tx 2021], dim_channel[channel_code] = "POS" ) ) * 100, "+0.0;-0.0" ), "-", "−" ) & " pp",
+			    2, SUBSTITUTE ( FORMAT ( ( CALCULATE ( [r Share Tx CY], dim_channel[channel_code] = "MOBILE" ) - CALCULATE ( [r Share Tx 2021], dim_channel[channel_code] = "MOBILE" ) ) * 100, "+0.0;-0.0" ), "-", "−" ) & " pp",
+			    3, SUBSTITUTE ( FORMAT ( ( CALCULATE ( [r Share Tx CY], dim_channel[channel_code] = "WEB" ) - CALCULATE ( [r Share Tx 2021], dim_channel[channel_code] = "WEB" ) ) * 100, "+0.0;-0.0" ), "-", "−" ) & " pp",
+			    4, SUBSTITUTE ( FORMAT ( ( CALCULATE ( [r Share Value CY], dim_channel[channel_code] = "WEB" ) - CALCULATE ( [r Share Value 2021], dim_channel[channel_code] = "WEB" ) ) * 100, "+0.0;-0.0" ), "-", "−" ) & " pp",
+			    5, SUBSTITUTE ( FORMAT ( DIVIDE ( CALCULATE ( [r Ticket Real CY], dim_channel[channel_code] = "ATM" ), CALCULATE ( [r Ticket Real PY], dim_channel[channel_code] = "ATM" ) ) - 1, "+0%;-0%" ), "-", "−" )
+			)
+		displayFolder: Report
+		lineageTag: 0092299a-76f7-57a5-b3bf-35fdcc36bc9b
+
+	measure 'sc Tone' =
+			VAR k = SELECTEDVALUE ( signals_channels[k] )
+			VAR y = FORMAT ( [Sel Year], "0" )
+			VAR py = FORMAT ( [Sel Year] - 1, "0" )
+			RETURN
+			SWITCH (
+			    k,
+			    1, IF ( CALCULATE ( [r Share Tx CY], dim_channel[channel_code] = "POS" ) >= CALCULATE ( [r Share Tx 2021], dim_channel[channel_code] = "POS" ), "good", "bad" ),
+			    2, IF ( CALCULATE ( [r Share Tx CY], dim_channel[channel_code] = "MOBILE" ) >= CALCULATE ( [r Share Tx 2021], dim_channel[channel_code] = "MOBILE" ), "good", "bad" ),
+			    3, "neutral",
+			    4, "neutral",
+			    5, "neutral"
+			)
+		displayFolder: Report
+		lineageTag: ece2932b-e191-5e62-badf-90c78e8dca4d
+
+	column Dummy
+		dataType: string
+		isHidden
+		lineageTag: 63ed922d-5530-5c5b-bea9-b471e8784c37
+		summarizeBy: none
+		sourceColumn: Dummy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Dummy = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

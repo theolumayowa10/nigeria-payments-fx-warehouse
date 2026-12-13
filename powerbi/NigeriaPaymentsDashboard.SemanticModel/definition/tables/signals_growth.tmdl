@@ -1,0 +1,42 @@
+table signals_growth
+	isHidden
+	lineageTag: 816e2bb5-744b-5ea3-bbf4-0e03bf6bf70f
+
+	column k
+		dataType: int64
+		formatString: 0
+		lineageTag: 31085df7-a3bd-562b-a643-e7d674bcc639
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [k]
+
+		annotation SummarizationSetBy = Automatic
+
+	column icon
+		dataType: string
+		lineageTag: ecf85c91-ed40-5866-bfaf-e6bacbd8e591
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [icon]
+
+		annotation SummarizationSetBy = Automatic
+
+	column tint
+		dataType: string
+		lineageTag: e7fa0c4c-36a6-5886-9ff1-3c230a9d1ccf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [tint]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition signals_growth = calculated
+		mode: import
+		source =
+				UNION (
+				    ROW ( "k", 1, "icon", "down", "tint", "red" ),
+				    ROW ( "k", 2, "icon", "swap", "tint", "teal" ),
+				    ROW ( "k", 3, "icon", "receipt", "tint", "purple" ),
+				    ROW ( "k", 4, "icon", "percent", "tint", "amber" ),
+				    ROW ( "k", 5, "icon", "dollar", "tint", "blue" )
+				)

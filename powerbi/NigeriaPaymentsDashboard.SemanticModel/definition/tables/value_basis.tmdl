@@ -1,0 +1,40 @@
+table value_basis
+	lineageTag: 0a518da8-1f7b-5094-80ef-47303c8e66dd
+
+	column value_basis
+		dataType: string
+		lineageTag: e5b73bdd-a8c6-55da-b3be-8c87def1a6b5
+		summarizeBy: none
+		sourceColumn: value_basis
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_basis_label
+		dataType: string
+		lineageTag: a0d16b0d-effd-5f9f-9bd1-7d833a2b4712
+		summarizeBy: none
+		sourceColumn: value_basis_label
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		isHidden
+		lineageTag: 69ad6526-b366-5e55-8303-9d015d4641e9
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition value_basis = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CsvFolder & "\value_basis.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"value_basis", type text}, {"value_basis_label", type text}, {"sort_order", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
