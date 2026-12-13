@@ -34,25 +34,30 @@ tooltips. Screenshots are taken in Power BI Desktop with the year slicer on 2025
 ```mermaid
 flowchart LR
     subgraph Sources
-        A[CBN QSB workbook<br/>A.9 payments, D.13 FX, C.1.1b CPI]
-        B[CBN NFEM daily API]
-        C[CBN e-payment page]
-        D[NBS CPI releases]
+        A["CBN QSB workbook<br/>A.9 payments, D.13 FX, C.1.1b CPI"]
+        B["CBN NFEM daily API"]
+        C["CBN e-payment page"]
+        D["NBS CPI releases"]
     end
-    subgraph ETL[Python ETL]
-        R[(raw store<br/>write-once, SHA-256)]
-        L[(land_* tables<br/>one row per published cell)]
+    subgraph ETL["Python ETL"]
+        R[("raw store<br/>write-once, SHA-256")]
+        L[("land_* tables<br/>one row per published cell")]
     end
-    subgraph WH[SQL warehouse: SQLite, or PostgreSQL]
-        S[stg_* staging<br/>typed, latest vintage, de-duplicated]
-        F[dim_* / fact_*<br/>channel regimes, CPI splice]
-        M[mart_* and an_* views<br/>real, USD, YoY, rolling, share]
-        Q[dq_result and recon_*<br/>17 checks + 5 reconciliations]
+    subgraph WH["SQL warehouse: SQLite or PostgreSQL"]
+        S["stg_* staging<br/>typed, latest vintage, de-duplicated"]
+        F["dim_* / fact_*<br/>channel regimes, CPI splice"]
+        M["mart_* and an_* views<br/>real, USD, YoY, rolling, share"]
+        Q["dq_result and recon_*<br/>17 checks + 5 reconciliations"]
     end
-    A & B & C & D --> R --> L --> S --> F --> M
+    A --> R
+    B --> R
+    C --> R
+    D --> R
+    R --> L --> S --> F --> M
     F --> Q
-    M --> P[Python decomposition<br/>dc_* tables + chart]
-    M & P --> X[Power BI CSV export]
+    M --> P["Python decomposition<br/>dc_* tables + chart"]
+    M --> X["Power BI CSV export"]
+    P --> X
 ```
 
 ## Entity relationship diagram (core star schema)
