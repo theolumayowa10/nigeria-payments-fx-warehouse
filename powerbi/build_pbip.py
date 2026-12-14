@@ -1,8 +1,8 @@
 """Generate the Power BI Project (PBIP) for the Nigeria Payments & FX warehouse.
 
-Writes NigeriaPaymentsDashboard.pbip, a TMDL semantic model that imports the CSVs in exports/powerbi, and a PBIR report
-with two Deneb pages (specs in deneb_v3.py, page design in design/), in two themes:
-NigeriaPaymentsDashboard.pbip (green) and NigeriaPaymentsDashboardBlue.pbip (blue) share one semantic model. Standard library only, deterministic output (ids are uuid5 of the object name), so a re-run after
+Writes a Power BI Project: a TMDL semantic model that imports the CSVs in exports/powerbi, and a PBIR report
+with two Deneb pages (specs in deneb_v3.py, page design in design/), saved as
+NigeriaPaymentsDashboardBlue.pbip. Standard library only, deterministic output (ids are uuid5 of the object name), so a re-run after
 `python -m ngpay export-powerbi` gives a clean git diff.
 
     python powerbi/build_pbip.py [--csv-folder "C:\\path\\to\\exports\\powerbi"]
@@ -543,8 +543,8 @@ FIELDS = {
 }
 PAGES = [("growth", "Growth", "pg1", "bg_growth"), ("channels", "Channels", "pg2", "bg_channels")]
 OFF = [{"properties": {"show": lit(False)}}]
-REPORTS = {"green": NAME, "blue": NAME + "Blue"}
-OUTSPACE = {"green": "#D6EBE8", "blue": "#E3EFFC"}
+REPORTS = {"blue": NAME + "Blue"}
+OUTSPACE = {"blue": "#E3EFFC"}
 
 
 def deneb_visual(slot, specs):
@@ -656,7 +656,7 @@ def theme_json():
             "textClasses": {"label": {"fontFace": "Segoe UI", "color": DV.INK}}}
 
 
-def write_report(root: Path, theme: str = "green") -> None:
+def write_report(root: Path, theme: str = "blue") -> None:
     DV.set_theme(theme)
     specs = DV.page_specs()
     name = REPORTS[theme]
@@ -716,7 +716,7 @@ def write_report(root: Path, theme: str = "green") -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--csv-folder", default=r"C:\Users\DELL\Desktop\nigeria-payments-fx-warehouse-main\exports\powerbi",
+    ap.add_argument("--csv-folder", default=r"C:\nigeria-payments-fx-warehouse\exports\powerbi",
                     help="Absolute Windows path of exports/powerbi on the machine that opens the project")
     ap.add_argument("--out", default=str(HERE))
     a = ap.parse_args()
@@ -725,7 +725,7 @@ def main() -> None:
         shutil.rmtree(root / sub, ignore_errors=True)
     root.mkdir(parents=True, exist_ok=True)
     write_model(root, a.csv_folder)
-    for theme, name in REPORTS.items():  # two reports, one shared semantic model
+    for theme, name in REPORTS.items():
         write_report(root, theme)
         (root / f"{name}.pbip").write_text(json.dumps({
             "$schema": "https://developer.microsoft.com/json-schemas/fabric/pbip/pbipProperties/1.0.0/schema.json",

@@ -1,4 +1,4 @@
-expression CsvFolder = "C:\Users\DELL\Desktop\nigeria-payments-fx-warehouse-main\exports\powerbi" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+expression CsvFolder = "C:\nigeria-payments-fx-warehouse\exports\powerbi" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
 	lineageTag: 020c366b-ccfb-5bb2-b1cd-1cb51c10652e
 
 	annotation PBI_ResultType = Text
