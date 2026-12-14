@@ -30,7 +30,7 @@ def test_pbip_generates_and_references_resolve(tmp_path):
     measures = {a or b for a, b in re.findall(r"^\tmeasure (?:'([^']+)'|(\S+)) =", tmdl["_Measures"], re.M)}
     assert "Core Value 2025 Nominal" in measures
     # every field a visual uses exists in the model
-    visuals = list((tmp_path / f"{mod.NAME}.Report").rglob("visual.json"))
+    visuals = list((tmp_path / f"{mod.NAME}Blue.Report").rglob("visual.json"))
     assert len(visuals) >= 26
     for v in visuals:
         text = v.read_text(encoding="utf-8")
@@ -75,7 +75,7 @@ def test_deneb_specs_only_use_fields_the_visual_receives(tmp_path):
         assert not missing, (slot, missing)
 
 
-def test_slicers_are_real_and_both_themes_share_one_model(tmp_path):
+def test_slicers_are_real_and_report_uses_shared_model(tmp_path):
     mod = _build(tmp_path)
     for theme, name in mod.REPORTS.items():
         pbir = json.loads((tmp_path / f"{name}.Report" / "definition.pbir").read_text(encoding="utf-8"))

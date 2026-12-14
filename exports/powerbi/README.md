@@ -1,6 +1,6 @@
 # Power BI-ready export
 
-**Ready-made report:** open [`../../powerbi/NigeriaPaymentsDashboard.pbip`](../../powerbi/NigeriaPaymentsDashboard.pbip), which loads these CSVs with the
+**Ready-made report:** open [`../../powerbi/NigeriaPaymentsDashboardBlue.pbip`](../../powerbi/NigeriaPaymentsDashboardBlue.pbip), which loads these CSVs with the
 relationships, measures and two report pages already built. The manual steps further down are only needed to rebuild it by hand.
 
 Plain CSV star schema, regenerated with `python -m ngpay export-powerbi` after `python -m ngpay all`.

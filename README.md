@@ -192,7 +192,7 @@ the files in a browser and register them with
 | 4. SQL analysis: YoY, rolling, channel share, real and USD views | [step4_analysis.md](docs/step4_analysis.md) |
 | 5. Python decomposition into volume, inflation and FX effects | [step5_decomposition.md](docs/step5_decomposition.md) |
 | 6. Findings, ERD, Power BI export | this README, [findings.md](docs/findings.md), [exports/powerbi](exports/powerbi/README.md) |
-| 7. Power BI report | [powerbi/](powerbi/README.md): 2 Deneb pages (growth, channels) with year, channel and month slicers and hover tooltips, in green and blue themes |
+| 7. Power BI report | [powerbi/](powerbi/README.md): 2 Deneb pages (growth, channels) with year, channel and month slicers and hover tooltips |
 
 Each write-up explains the choices made and why each beats the alternative.
 
