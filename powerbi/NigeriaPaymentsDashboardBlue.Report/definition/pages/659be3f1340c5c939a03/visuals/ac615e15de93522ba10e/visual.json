@@ -3,10 +3,10 @@
   "name": "ac615e15de93522ba10e",
   "position": {
     "x": 31,
-    "y": 87.6,
+    "y": 87.2,
     "z": 20000,
-    "width": 657.4,
-    "height": 34.8,
+    "width": 690.8,
+    "height": 37.6,
     "tabOrder": 20000
   },
   "visual": {
@@ -22,8 +22,8 @@
                     "value": "Nigerians are moving from web transfers to POS and mobile",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "16.5pt",
-                      "color": "#1F2A37"
+                      "fontSize": "18pt",
+                      "color": "#FFFFFF"
                     }
                   }
                 ],

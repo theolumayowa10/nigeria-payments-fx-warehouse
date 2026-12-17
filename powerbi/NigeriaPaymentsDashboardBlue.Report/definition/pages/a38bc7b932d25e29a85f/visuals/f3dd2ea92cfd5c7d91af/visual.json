@@ -3,10 +3,10 @@
   "name": "f3dd2ea92cfd5c7d91af",
   "position": {
     "x": 31,
-    "y": 23.0,
+    "y": 21.8,
     "z": 14000,
-    "width": 188.8,
-    "height": 25.0,
+    "width": 194.4,
+    "height": 26.4,
     "tabOrder": 14000
   },
   "visual": {
@@ -22,8 +22,8 @@
                     "value": "Nigeria Payments & FX",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "11pt",
-                      "color": "#1F2A37"
+                      "fontSize": "12pt",
+                      "color": "#FFFFFF"
                     }
                   }
                 ],
