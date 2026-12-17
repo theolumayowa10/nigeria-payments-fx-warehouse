@@ -120,29 +120,29 @@
    {
     "text": "Growth",
     "box": [
-     264,
-     19,
-     108,
-     34
+     295.8,
+     28,
+     44.5,
+     16
     ],
     "size": 13,
     "weight": 600,
     "color": "#0B0B45",
-    "align": "center",
+    "align": "left",
     "lines": 1
    },
    {
     "text": "Channels",
     "box": [
-     382,
-     19,
-     108,
-     34
+     408.9,
+     28,
+     54.1,
+     16
     ],
     "size": 13,
     "weight": 600,
     "color": "#DADAF2",
-    "align": "center",
+    "align": "left",
     "lines": 1
    },
    {
@@ -590,29 +590,29 @@
    {
     "text": "Growth",
     "box": [
-     264,
-     19,
-     108,
-     34
+     295.8,
+     28,
+     44.5,
+     16
     ],
     "size": 13,
     "weight": 600,
     "color": "#DADAF2",
-    "align": "center",
+    "align": "left",
     "lines": 1
    },
    {
     "text": "Channels",
     "box": [
-     382,
-     19,
-     108,
-     34
+     408.9,
+     28,
+     54.1,
+     16
     ],
     "size": 13,
     "weight": 600,
     "color": "#0B0B45",
-    "align": "center",
+    "align": "left",
     "lines": 1
    },
    {

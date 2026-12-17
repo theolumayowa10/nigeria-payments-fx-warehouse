@@ -28,8 +28,9 @@ const here = __dirname, build = process.env.BUILD || path.join(here, 'build');
       const t = n.textContent.replace(/\s+/g, ' ').trim(), el = n.parentElement;
       if (!t || el.closest('.ch, .fs, svg')) continue;
       const cs = getComputedStyle(el), rg = document.createRange(); rg.selectNodeContents(n);
-      const host = el.closest('.nav, .pill, .av'), lines = rg.getClientRects().length, center = !!host;   // button labels sit centred in their button
-      const r = host ? host.getBoundingClientRect() : lines > 1 ? el.getBoundingClientRect() : rg.getBoundingClientRect();
+      const lines = rg.getClientRects().length, center = el.matches('.pill, .av');
+      const r = center || lines > 1 ? el.getBoundingClientRect() : rg.getBoundingClientRect();
+      const pad = center || lines > 1 ? 0 : 0;
       texts.push({text: cs.textTransform === 'uppercase' ? t.toUpperCase() : t, box: box(r), size: parseFloat(cs.fontSize),
                   weight: +cs.fontWeight, color: hex(cs.color), align: center ? 'center' : 'left', lines});
     }
