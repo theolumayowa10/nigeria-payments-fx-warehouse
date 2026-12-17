@@ -153,7 +153,7 @@ def _year_band(x, top):
                  "encoding": {"x": dict(x, field="_b0", axis=None), "text": {"field": "_yl"}, "xOffset": {"value": 14}}}]}
 
 
-def header(value_expr, delta_unit="pct", tone="up_good", note_expr="''", legend=None, y=14, hx=0):
+def header(value_expr, delta_unit="pct", tone="up_good", note_expr="''", legend=None, y=14, hx=0, show_value=True):
     """Big number + delta + note at the top of a chart; dataset fields hv, hd (repeated measures), note uses datum.y."""
     X = lambda f: {"field": f, "type": "quantitative", "scale": None}
     calc = [{"calculate": f"isValid(datum.hv) ? {value_expr} : '–'", "as": "_hv"}, {"calculate": _delta_text("hd", delta_unit), "as": "_hd"},
@@ -168,11 +168,14 @@ def header(value_expr, delta_unit="pct", tone="up_good", note_expr="''", legend=
         {"mark": {"type": "text", "y": y + 1, "align": "left", "baseline": "middle", "fontSize": 11, "color": MUTED},
          "encoding": {"x": X("_x2"), "text": {"field": "_nt"}}},
     ]
+    ly = y + 28
+    if not show_value:
+        sub, ly = [], y
     if legend:
         off = 5
         for lab, col in legend:
-            sub.append({"mark": {"type": "point", "filled": True, "size": 46, "shape": "circle", "color": col, "opacity": 1, "x": off, "y": y + 28}})
-            sub.append({"mark": {"type": "text", "x": off + 9, "y": y + 28, "align": "left", "baseline": "middle", "fontSize": 11, "color": MUTED},
+            sub.append({"mark": {"type": "point", "filled": True, "size": 46, "shape": "circle", "color": col, "opacity": 1, "x": off, "y": ly}})
+            sub.append({"mark": {"type": "text", "x": off + 9, "y": ly, "align": "left", "baseline": "middle", "fontSize": 11, "color": MUTED},
                         "encoding": {"text": {"value": lab}}})
             off += len(lab) * 6.2 + 30
     return [_first({"transform": calc, "layer": sub})]
@@ -214,7 +217,7 @@ def _grad(color, a0=0.02, a1=0.30):
 def value_area():
     """Monthly core value, nominal (area) and real 2024 naira (line). Fields: month, nominal, real (₦tn), hv, hd, y."""
     x = {"field": "month", "type": "temporal", "axis": {"format": "%Y", "tickCount": "year", "labelColor": MUTED}}
-    y = {"type": "quantitative", "scale": {"range": [{"expr": "height"}, 66]}, "axis": {"tickCount": 4, "labelExpr": "'₦' + datum.label + 'tn'"}}
+    y = {"type": "quantitative", "scale": {"range": [{"expr": "height"}, 40]}, "axis": {"tickCount": 3, "labelExpr": "'₦' + datum.label + 'tn'"}}
     tip = [{"field": "_tM", "title": "Month"}, {"field": "_tN", "title": "Nominal value"}, {"field": "_tYN", "title": "Nominal vs a year earlier"},
            {"field": "_tR", "title": "Real value, 2024 prices"}, {"field": "_tYR", "title": "Real vs a year earlier"},
            {"field": "_tP", "title": "Price level (2024 = 100)"}]
@@ -229,12 +232,12 @@ def value_area():
             {"calculate": "format(100 * datum.nominal / datum.real, '.0f')", "as": "_tP"}]
     return {"padding": {"left": 2, "right": 8, "top": 2, "bottom": 2}, "transform": prep, "layer": header(
         "'₦' + format(datum.hv, ',.1f') + 'tn'", note_expr=f"{YR} + ' vs ' + {PY}",
-        legend=[("Nominal naira", PRIMARY), ("Real naira, 2024 prices", SECOND)]) + [
-        _year_band(x, 62),
+        legend=[("Nominal naira", PRIMARY), ("Real naira, 2024 prices", SECOND)], y=8, show_value=False) + [
+        _year_band(x, 32),
         {"mark": {"type": "area", "interpolate": "monotone", "color": _grad(PRIMARY)}, "encoding": {"x": x, "y": dict(y, field="nominal")}},
         {"mark": {"type": "line", "interpolate": "monotone", "color": SECOND, "strokeWidth": 2}, "encoding": {"x": x, "y": dict(y, field="real")}},
         {"mark": {"type": "line", "interpolate": "monotone", "color": PRIMARY, "strokeWidth": 2.6}, "encoding": {"x": x, "y": dict(y, field="nominal")}},
-        _hover_rule("_tm", x, tip, 62),
+        _hover_rule("_tm", x, tip, 32),
         _hover_dot(x, dict(y, field="real"), SECOND),
         _hover_dot(x, dict(y, field="nominal"), PRIMARY),
     ]}
@@ -260,7 +263,7 @@ def donut(center_expr, note_expr, value_fmt, prev_fmt):
            {"field": "_tp", "title": "A year earlier"}, {"field": "_tg", "title": "Change"}]
     op = {"condition": {"param": "hs", "empty": True, "value": 1}, "value": 0.28}
     Y = {"field": "_y", "type": "quantitative", "scale": None}
-    return {"padding": 0, "transform": _rank_rows(48, "height / 2 - (N - 1) * 24") + tot, "layer": [
+    return {"padding": 0, "transform": _rank_rows(38, "height / 2 - (N - 1) * 19") + tot, "layer": [
         {"params": [{"name": "hs", "select": {"type": "point", "fields": ["channel"], "on": "mouseover", "clear": "mouseout"}}],
          "mark": {"type": "arc", "innerRadius": 42, "outerRadius": 60, "padAngle": 0.02, "cornerRadius": 4, "x": cx, "y": cy, "stroke": "white", "strokeWidth": 0},
          "encoding": {"theta": {"field": "v", "type": "quantitative", "stack": True}, "order": {"field": "_o"},
@@ -272,18 +275,17 @@ def donut(center_expr, note_expr, value_fmt, prev_fmt):
         {"mark": {"type": "rect", "x": 128, "x2": {"expr": "width"}, "cornerRadius": 8, "fill": ROW_HOVER},
          "encoding": {"y": {"field": "_y0", "type": "quantitative", "scale": None}, "y2": {"field": "_y1"},
                       "fillOpacity": {"condition": {"param": "hs", "empty": False, "value": 0.07}, "value": 0}, "tooltip": tip},
-         "transform": [{"calculate": "datum._y - 22", "as": "_y0"}, {"calculate": "datum._y + 23", "as": "_y1"}]},
+         "transform": [{"calculate": "datum._y - 17", "as": "_y0"}, {"calculate": "datum._y + 17", "as": "_y1"}]},
         {"mark": {"type": "point", "filled": True, "shape": "circle", "size": 60, "x": 136},
          "encoding": {"y": Y, "color": {"field": "channel", "scale": _ch_scale()}, "opacity": op}},
-        {"mark": {"type": "text", "x": 146, "align": "left", "baseline": "middle", "fontSize": 12, "fontWeight": 600, "yOffset": -1},
+        {"mark": {"type": "text", "x": 146, "align": "left", "baseline": "middle", "fontSize": 12, "fontWeight": 600},
          "encoding": {"y": Y, "text": {"field": "_n"}}},
-        {"transform": [{"calculate": "datum._tv + '  ·  ' + datum._ts", "as": "_t"}],
-         "mark": {"type": "text", "x": 146, "align": "left", "baseline": "middle", "fontSize": 10.5, "color": MUTED, "yOffset": 16},
-         "encoding": {"y": Y, "text": {"field": "_t"}}},
+        {"mark": {"type": "text", "x": {"expr": "width - 2"}, "align": "right", "baseline": "middle", "fontSize": 12, "color": MUTED},
+         "encoding": {"y": Y, "text": {"field": "_ts"}}},
     ]}
 
 
-def icon_list(row_h=52, start=8):
+def icon_list(row_h=53, start=0):
     """List rows like a transactions feed. Fields: k (sort), icon, tint, title, sub, val, tone (good|bad|neutral)."""
     base = [{"filter": "isValid(datum.title)"},
             {"window": [{"op": "row_number", "as": "_r"}], "sort": [{"field": "k"}]},
@@ -299,9 +301,9 @@ def icon_list(row_h=52, start=8):
         {"mark": {"type": "point", "filled": True, "shape": "circle", "size": 1300, "x": 20}, "encoding": {"y": Y, "fill": {"field": "_bg", "scale": None}}},
         {"mark": {"type": "point", "filled": False, "size": 210, "strokeWidth": 1.7, "x": 20, "strokeCap": "round", "strokeJoin": "round"},
          "encoding": {"y": Y, "shape": {"field": "_p", "scale": None}, "stroke": {"field": "_fg", "scale": None}}},
-        {"mark": {"type": "text", "x": 50, "align": "left", "baseline": "middle", "fontSize": 12, "fontWeight": 600, "yOffset": -8},
+        {"mark": {"type": "text", "x": 48, "align": "left", "baseline": "middle", "fontSize": 11.5, "fontWeight": 600, "yOffset": -8},
          "encoding": {"y": Y, "text": {"field": "title"}}},
-        {"mark": {"type": "text", "x": 50, "align": "left", "baseline": "middle", "fontSize": 11, "color": MUTED, "yOffset": 9},
+        {"mark": {"type": "text", "x": 48, "align": "left", "baseline": "middle", "fontSize": 11, "color": MUTED, "yOffset": 9},
          "encoding": {"y": Y, "text": {"field": "sub"}}},
         {"mark": {"type": "text", "x": {"expr": "width - 2"}, "align": "right", "baseline": "middle", "fontSize": 13, "fontWeight": 600, "yOffset": -8},
          "encoding": {"y": Y, "text": {"field": "val"}, "color": {"field": "_tc", "scale": None}}},
@@ -312,7 +314,7 @@ def multipliers():
     """Hero gradient panel + chain of multipliers. Fields: k, step, kind (up|fx), mult, plus n, r, u, y on every row."""
     XS = {"type": "log", "domain": {"unionWith": [0.55, 4.7]}, "range": [{"expr": "width * 0.44"}, {"expr": "width - 56"}]}
     grad = {"x1": 0, "y1": 0, "x2": 1, "y2": 1, "gradient": "linear", "stops": [{"offset": 0, "color": HERO[0]}, {"offset": 1, "color": HERO[1]}]}
-    yy = {"field": "step", "type": "nominal", "sort": {"field": "k"}, "scale": {"range": [122, {"expr": "height"}], "paddingInner": 0.3}, "axis": None}
+    yy = {"field": "step", "type": "nominal", "sort": {"field": "k"}, "scale": {"range": [106, {"expr": "height"}], "paddingInner": 0.35}, "axis": None}
     xx = {"field": "mult", "type": "quantitative", "scale": XS, "axis": None}
     up, down, fx = MULT
     col = {"expr": f"datum.kind == 'fx' ? '{fx}' : datum.mult < 1 ? '{down}' : '{up}'"}
@@ -323,23 +325,23 @@ def multipliers():
     return {"padding": 0, "transform": [{"filter": "isValid(datum.mult)"},
                                         {"calculate": "(datum.kind == 'fx' ? '÷ ' : '× ') + format(datum.mult, '.2f') + 'x'", "as": "_tm"},
                                         {"calculate": "'' + datum.k", "as": "_ks"}, {"calculate": _lookup("_ks", explain), "as": "_tx"}], "layer": [
-        _first({"mark": {"type": "rect", "x": 0, "x2": {"expr": "width"}, "y": 0, "y2": 102, "cornerRadius": 14, "fill": grad}}),
-        _first({"mark": {"type": "text", "x": 18, "y": 22, "align": "left", "baseline": "middle", "fontSize": 11, "color": "white", "opacity": 0.85},
+        _first({"mark": {"type": "rect", "x": 0, "x2": {"expr": "width"}, "y": 0, "y2": 88, "cornerRadius": 14, "fill": grad}}),
+        _first({"mark": {"type": "text", "x": 18, "y": 18, "align": "left", "baseline": "middle", "fontSize": 11, "color": "white", "opacity": 0.85},
                 "encoding": {"text": {"field": "_h"}}, "transform": [{"calculate": "'Core value, ' + datum.y + ' vs 2021'", "as": "_h"}]}),
-        _first({"mark": {"type": "text", "x": 18, "y": 56, "align": "left", "baseline": "middle", "fontSize": 32, "fontWeight": 600, "color": "white"},
+        _first({"mark": {"type": "text", "x": 18, "y": 48, "align": "left", "baseline": "middle", "fontSize": 32, "fontWeight": 600, "color": "white"},
                 "encoding": {"text": {"field": "_n"}}, "transform": [{"calculate": "format(datum.n, '.2f') + 'x'", "as": "_n"}]}),
-        _first({"mark": {"type": "text", "x": 18, "y": 86, "align": "left", "baseline": "middle", "fontSize": 11, "color": "white", "opacity": 0.85},
+        _first({"mark": {"type": "text", "x": 18, "y": 74, "align": "left", "baseline": "middle", "fontSize": 11, "color": "white", "opacity": 0.85},
                 "encoding": W("in nominal naira")}),
-        _first({"mark": {"type": "text", "x": {"expr": "width - 14"}, "y": 36, "align": "right", "baseline": "middle", "fontSize": 18, "fontWeight": 600, "color": "white"},
+        _first({"mark": {"type": "text", "x": {"expr": "width - 14"}, "y": 26, "align": "right", "baseline": "middle", "fontSize": 18, "fontWeight": 600, "color": "white"},
                 "encoding": {"text": {"field": "_r"}}, "transform": [{"calculate": "format(datum.r, '.2f') + 'x'", "as": "_r"}]}),
-        _first({"mark": {"type": "text", "x": {"expr": "width - 14"}, "y": 54, "align": "right", "baseline": "middle", "fontSize": 10.5, "color": "white", "opacity": 0.85},
+        _first({"mark": {"type": "text", "x": {"expr": "width - 14"}, "y": 42, "align": "right", "baseline": "middle", "fontSize": 10.5, "color": "white", "opacity": 0.85},
                 "encoding": W("after inflation")}),
-        _first({"mark": {"type": "text", "x": {"expr": "width - 14"}, "y": 76, "align": "right", "baseline": "middle", "fontSize": 18, "fontWeight": 600, "color": "white"},
+        _first({"mark": {"type": "text", "x": {"expr": "width - 14"}, "y": 60, "align": "right", "baseline": "middle", "fontSize": 18, "fontWeight": 600, "color": "white"},
                 "encoding": {"text": {"field": "_u"}}, "transform": [{"calculate": "format(datum.u, '.2f') + 'x'", "as": "_u"}]}),
-        _first({"mark": {"type": "text", "x": {"expr": "width - 14"}, "y": 94, "align": "right", "baseline": "middle", "fontSize": 10.5, "color": "white", "opacity": 0.85},
+        _first({"mark": {"type": "text", "x": {"expr": "width - 14"}, "y": 76, "align": "right", "baseline": "middle", "fontSize": 10.5, "color": "white", "opacity": 0.85},
                 "encoding": W("in US dollars")}),
         {"mark": {"type": "text", "x": 0, "align": "left", "baseline": "middle", "fontSize": 11.5, "color": INK}, "encoding": {"y": yy, "text": {"field": "step"}, "tooltip": tip}},
-        {"mark": {"type": "rule", "color": MULT_AXIS, "y": 116, "y2": {"expr": "height"}}, "encoding": {"x": {"datum": 1, "type": "quantitative", "scale": XS}}},
+        {"mark": {"type": "rule", "color": MULT_AXIS, "y": 100, "y2": {"expr": "height"}}, "encoding": {"x": {"datum": 1, "type": "quantitative", "scale": XS}}},
         {"params": [{"name": "hm", "select": {"type": "point", "fields": ["k"], "on": "mouseover", "clear": "mouseout"}}],
          "mark": {"type": "bar", "cornerRadius": 4, "height": {"band": 0.56}},
          "encoding": {"y": yy, "x": xx, "x2": {"datum": 1}, "color": {"value": col}, "tooltip": tip,
@@ -353,7 +355,7 @@ def multipliers():
 
 def scorecard():
     """Per-channel table. Fields: channel, v (₦tn, year in focus), share, n (bn payments), yoy, tk (₦k real ticket), y."""
-    base = _rank_rows(38, "48") + [
+    base = _rank_rows(34, "46") + [
         {"calculate": _lookup("channel", CH_LABEL), "as": "_n"},
         {"calculate": _lookup("channel", {k: ICON[v] for k, v in CH_ICON.items()}), "as": "_p"},
         {"calculate": _lookup("channel", dict(zip(CHANNELS, CH_COLOR))), "as": "_c"},
@@ -374,17 +376,13 @@ def scorecard():
          "mark": {"type": "rect", "x": -6, "x2": {"expr": "width + 4"}, "cornerRadius": 8, "fill": ROW_HOVER},
          "encoding": {"y": {"field": "_y0", "type": "quantitative", "scale": None}, "y2": {"field": "_y1"}, "tooltip": tip,
                       "fillOpacity": {"condition": {"param": "hr", "empty": False, "value": 0.07}, "value": 0}},
-         "transform": [{"calculate": "datum._y - 19", "as": "_y0"}, {"calculate": "datum._y + 19", "as": "_y1"}]},
-        {"mark": {"type": "point", "filled": True, "shape": "circle", "size": 1000, "x": 16, "opacity": 0.14}, "encoding": {"y": Y, "fill": {"field": "_c", "scale": None}}},
-        {"mark": {"type": "point", "filled": False, "size": 150, "strokeWidth": 1.6, "x": 16, "strokeCap": "round", "strokeJoin": "round"},
+         "transform": [{"calculate": "datum._y - 17", "as": "_y0"}, {"calculate": "datum._y + 17", "as": "_y1"}]},
+        {"mark": {"type": "point", "filled": True, "shape": "circle", "size": 780, "x": 16, "opacity": 0.14}, "encoding": {"y": Y, "fill": {"field": "_c", "scale": None}}},
+        {"mark": {"type": "point", "filled": False, "size": 120, "strokeWidth": 1.5, "x": 16, "strokeCap": "round", "strokeJoin": "round"},
          "encoding": {"y": Y, "shape": {"field": "_p", "scale": None}, "stroke": {"field": "_c", "scale": None}}},
-        {"mark": {"type": "text", "x": 42, "align": "left", "baseline": "middle", "fontSize": 12.5, "fontWeight": 600, "yOffset": -7}, "encoding": {"y": Y, "text": {"field": "_n"}}},
-        {"transform": [{"calculate": "(datum.n < 0.1 ? format(datum.n * 1000, ',.0f') + 'm' : format(datum.n, ',.1f') + 'bn') + ' payments'", "as": "_t"}],
-         "mark": {"type": "text", "x": 42, "align": "left", "baseline": "middle", "fontSize": 10.5, "color": MUTED, "yOffset": 9}, "encoding": {"y": Y, "text": {"field": "_t"}}},
+        {"mark": {"type": "text", "x": 42, "align": "left", "baseline": "middle", "fontSize": 12.5, "fontWeight": 600}, "encoding": {"y": Y, "text": {"field": "_n"}}},
         {"transform": [{"calculate": "'₦' + format(datum.v, ',.1f') + 'tn'", "as": "_t"}],
-         "mark": {"type": "text", "x": {"expr": "width - 78"}, "align": "right", "baseline": "middle", "fontSize": 12.5, "fontWeight": 600, "yOffset": -7}, "encoding": {"y": Y, "text": {"field": "_t"}}},
-        {"transform": [{"calculate": "format(datum.share, '.1%') + ' of value'", "as": "_t"}],
-         "mark": {"type": "text", "x": {"expr": "width - 78"}, "align": "right", "baseline": "middle", "fontSize": 10.5, "color": MUTED, "yOffset": 9}, "encoding": {"y": Y, "text": {"field": "_t"}}},
+         "mark": {"type": "text", "x": {"expr": "width - 78"}, "align": "right", "baseline": "middle", "fontSize": 12.5, "fontWeight": 600}, "encoding": {"y": Y, "text": {"field": "_t"}}},
         {"transform": [{"calculate": _delta_text("yoy", "pct"), "as": "_t"}],
          "mark": {"type": "text", "x": {"expr": "width - 2"}, "align": "right", "baseline": "middle", "fontSize": 12, "fontWeight": 600},
          "encoding": {"y": Y, "text": {"field": "_t"}, "color": {"condition": {"test": "datum.yoy >= 0", "value": GOOD}, "value": BAD}}},
@@ -395,7 +393,7 @@ def yoy_bars():
     """Monthly real growth vs same month a year earlier. Fields: m ('YYYY-MM'), g, r, rl (₦tn real), hv, y."""
     x = {"field": "m", "type": "ordinal", "scale": {"paddingInner": 0.38, "paddingOuter": 0.1},
          "axis": {"labelExpr": "substring(datum.value, 5) == '01' ? substring(datum.value, 0, 4) : ''", "labelAngle": 0, "domain": False, "labelOverlap": False}}
-    y = {"field": "g", "type": "quantitative", "scale": {"range": [{"expr": "height"}, 48]}, "axis": {"format": ".0%", "tickCount": 4}}
+    y = {"field": "g", "type": "quantitative", "scale": {"range": [{"expr": "height"}, 10]}, "axis": {"format": ".0%", "tickCount": 3}}
     tip = [{"field": "_tM", "title": "Month"}, {"field": "_tr", "title": "Real value, 2024 prices"},
            {"field": "_tl", "title": "Same month a year earlier"}, {"field": "_tg", "title": "Real growth"}]
     prep = [{"calculate": "utcFormat(toDate(datum.m + '-01T00:00:00Z'), '%B %Y')", "as": "_tM"},
@@ -404,13 +402,6 @@ def yoy_bars():
             {"calculate": _signed_pct("g"), "as": "_tg"},
             {"calculate": "toNumber(substring(datum.m, 0, 4)) == datum.y", "as": "_sel"}]
     return {"padding": {"left": 0, "right": 4, "top": 2, "bottom": 0}, "transform": prep, "layer": [
-        _first({"mark": {"type": "text", "x": 0, "y": 14, "align": "left", "baseline": "middle", "fontSize": 24, "fontWeight": 600},
-                "encoding": {"text": {"field": "_t"}},
-                "transform": [{"calculate": "isValid(datum.hv) ? (datum.hv < 0 ? '−' : '+') + format(abs(datum.hv), '.1%') : '–'", "as": "_t"}]}),
-        _first({"mark": {"type": "text", "y": 15, "align": "left", "baseline": "middle", "fontSize": 11, "color": MUTED},
-                "encoding": {"text": {"field": "_n"}, "x": {"field": "_x", "type": "quantitative", "scale": None}},
-                "transform": [{"calculate": "'real growth in ' + datum.y", "as": "_n"},
-                              {"calculate": "isValid(datum.hv) ? length(format(abs(datum.hv), '.1%')) * 13.6 + 26 : 30", "as": "_x"}]}),
         {"params": [{"name": "hb", "select": {"type": "point", "fields": ["m"], "on": "mouseover", "clear": "mouseout"}}],
          "mark": {"type": "bar", "cornerRadiusEnd": 3},
          "encoding": {"x": x, "y": y, "y2": {"datum": 0}, "tooltip": tip,
@@ -423,7 +414,7 @@ def yoy_bars():
 def share_area():
     """Monthly share of core payments (count) by channel, 100% stacked. Fields: month, channel, n, y."""
     x = {"field": "month", "type": "temporal", "axis": {"format": "%Y", "tickCount": "year"}}
-    yscale = {"range": [{"expr": "height"}, 48]}
+    yscale = {"range": [{"expr": "height"}, 6]}
     st = [_month_tm(), {"calculate": f"indexof({CHANNELS}, datum.channel)", "as": "_o"},
           {"calculate": "year(datum.month)", "as": "_yr"},
           {"calculate": "datum._yr == datum.y ? datum.n : 0", "as": "_a5"}, {"calculate": "datum._yr == datum.y - 1 ? datum.n : 0", "as": "_a4"},
@@ -438,8 +429,7 @@ def share_area():
            {"calculate": "timeFormat(datum.month, '%B %Y')", "as": "_tM"}] + [
            {"calculate": f"isValid(datum.{c}) ? format(datum.{c}, '.1%') : '–'", "as": f"_t{c}"} for c in CHANNELS]
     tip = [{"field": "_tM", "title": "Month"}] + [{"field": f"_t{c}", "title": CH_LABEL[c]} for c in CHANNELS]
-    return {"padding": {"left": 0, "right": 4, "top": 2, "bottom": 2}, "transform": st, "layer": header(
-        "isValid(datum.hv) ? format(datum.hv, '.1%') : '–'", "pp", note_expr=f"'POS + mobile share, ' + {YR} + ' vs ' + {PY}", hx=-34) + [
+    return {"padding": {"left": 0, "right": 4, "top": 2, "bottom": 2}, "transform": st, "layer": [
         {"mark": {"type": "area", "interpolate": "monotone", "stroke": "white", "strokeWidth": 1.2, "opacity": 0.92},
          "encoding": {"x": x, "y": {"field": "_y0", "type": "quantitative", "scale": yscale, "axis": {"labelAlign": "right", "labelBaseline": "middle", "labelPadding": 6, "labelOffset": 0, "format": ".0%", "tickCount": 4}}, "y2": {"field": "_y1"},
                       "color": {"field": "channel", "scale": _ch_scale()}, "order": {"field": "_o"}}},
@@ -451,7 +441,7 @@ def share_area():
          "encoding": {"x": x, "y": {"field": "_mid", "type": "quantitative", "scale": yscale}, "text": {"field": "_t"}, "color": {"field": "channel", "scale": _ch_scale()}}},
         {"transform": piv, "layer": [
             {"params": [{"name": "hover", "select": {"type": "point", "fields": ["_tm"], "nearest": True, "on": "mouseover", "clear": "mouseout"}}],
-             "mark": {"type": "rule", "color": "white", "strokeWidth": 1.6, "y": 48, "y2": {"expr": "height"}},
+             "mark": {"type": "rule", "color": "white", "strokeWidth": 1.6, "y": 6, "y2": {"expr": "height"}},
              "encoding": {"x": x, "opacity": {"condition": {"param": "hover", "empty": False, "value": 1}, "value": 0}, "tooltip": tip}}]},
     ]}
 

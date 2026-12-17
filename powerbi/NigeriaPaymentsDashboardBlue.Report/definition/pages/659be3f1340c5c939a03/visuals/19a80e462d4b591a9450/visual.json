@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "19a80e462d4b591a9450",
   "position": {
-    "x": 704.4,
-    "y": 273.25,
+    "x": 280,
+    "y": 300.7,
     "z": 36000,
-    "width": 98.6,
-    "height": 18.5,
+    "width": 193.2,
+    "height": 20.1,
     "tabOrder": 36000
   },
   "visual": {
@@ -19,15 +19,15 @@
               {
                 "textRuns": [
                   {
-                    "value": "Monthly · count",
+                    "value": "Monthly, by number of payments",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
-                      "fontSize": "8pt",
-                      "color": "#33465F"
+                      "fontSize": "8.5pt",
+                      "color": "#6B7C93"
                     }
                   }
                 ],
-                "horizontalTextAlignment": "center"
+                "horizontalTextAlignment": "left"
               }
             ]
           }

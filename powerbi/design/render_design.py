@@ -82,12 +82,12 @@ for kk, (s, data) in charts.items():
 
 def svg(icon, size=18, color='currentColor', sw=0.16):
     return f'<svg width="{size}" height="{size}" viewBox="-1.25 -1.25 2.5 2.5" fill="none" style="stroke:{color}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"><path d="{S.ICON[icon]}"/></svg>'
-W0, MX, GAP = 1152, 256, 16
-def card(id_, x, y, w, h, title=None, sub=None, pill=None, pad=20, top=None):
+W0, MX, GAP = 1152, 256, 20
+def card(id_, x, y, w, h, title=None, sub=None, pill=None, pad=24, top=None):
     head = ''
     if title:
         head = f'<div class="ct">{title}</div>' + (f'<div class="cs">{sub}</div>' if sub else '') + (f'<span class="pill">{pill}</span>' if pill else '')
-    t = top if top is not None else (66 if sub else 50) if title else pad
+    t = top if top is not None else (74 if sub else 60) if title else pad
     return f'<div class="card" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">{head}<div class="ch" style="left:{pad}px;right:{pad}px;top:{t}px;bottom:{pad - 4}px"><div id="{id_}" style="width:100%;height:100%"></div></div></div>'
 def tiles(pre, lead=1, lead_w=360):
     """The headline tile (slot lead) comes first and wide; the other four share the rest of the row."""
@@ -127,11 +127,11 @@ def head(title, sub):
         x -= 10
     return f'''<div class="abs" style="left:{MX + 2}px;top:38px"><h1>{title}</h1><div class="sub">{sub}</div></div>{out}'''
 p1 = side(0) + head('Payments growth vs inflation', 'Is the boom in Nigeria’s card and digital payments real, or is it just higher prices?') + tiles('k1') + \
-    row(254, 370, [564, 290, 266], [('a1', 'Payments value: nominal vs real', None, 'Monthly · ₦ trillion'), ('b1', 'Value by channel', None, 'Year in focus'), ('c1', 'Biggest changes', None, 'Since 2021')]) + \
-    row(640, 288, [384, 368, 368], [('d1', 'Why value grew since 2021', None), ('e1', 'Channel performance', None, 'Year in focus'), ('f1', 'Real growth vs a year earlier', 'Each month vs the same month a year before, in 2024 prices')])
+    row(258, 366, [522, 320, 270], [('a1', 'Payments value: nominal vs real', 'Monthly, ₦ trillion'), ('b1', 'Value by channel', 'Share of value in the year in focus'), ('c1', 'Biggest changes', 'Year in focus vs 2021')]) + \
+    row(644, 284, [380, 366, 366], [('d1', 'Why value grew since 2021', None), ('e1', 'Channel performance, year in focus', None), ('f1', 'Real growth vs a year earlier', 'Each month vs the same month a year before, in 2024 prices')])
 p2 = side(1) + head('Where Nigerians pay', 'How payments split across channels, and what each payment is really worth.') + tiles('k2') + \
-    row(254, 370, [564, 290, 266], [('a2', 'Share of payments by channel', None, 'Monthly · count'), ('b2', 'Payments by channel', None, 'Year in focus'), ('c2', 'Share gained or lost', None, 'Since 2021')]) + \
-    row(640, 288, [384, 368, 368], [('d2', 'Average payment, 2024 prices', 'By channel. Cheque (≈₦1.2m) left out.'), ('e2', 'Consumer prices (CPI)', 'Headline index, 2024 = 100. NBS, rebased'), ('f2', 'Exchange rate (₦ per US$)', 'CBN official window, monthly average')])
+    row(258, 366, [522, 320, 270], [('a2', 'Share of payments by channel', 'Monthly, by number of payments'), ('b2', 'Payments by channel', 'Share of payments in the year in focus'), ('c2', 'Share gained or lost', 'Year in focus vs 2021')]) + \
+    row(644, 284, [380, 366, 366], [('d2', 'Average payment, 2024 prices', 'By channel. Cheque (≈₦1.2m) left out.'), ('e2', 'Consumer prices (CPI)', 'Headline index, 2024 = 100. NBS, rebased'), ('f2', 'Exchange rate (₦ per US$)', 'CBN official window, monthly average')])
 THEME_CSS = {
     'green': dict(ink='#14302C', sub='#5E7472', muted='#76888A', nav='#3E5654', line='#E3ECEB', acc='#0D9488', **{'acc-d': '#0B6F66', 'acc-rgb': '13,148,136'},
                   sh='31,84,80', g1='#0B7D73', g2='#3FBFB0', sec='#A0AFAF', icon='#8FA2A1', soft='#DDF3F0', btn='#0D7F75', av='#CDEDE8', out='#cfdedd',
@@ -159,7 +159,7 @@ body{{margin:0;background:var(--out);font-family:"Segoe UI",sans-serif;color:var
 .abs{{position:absolute}} h1{{font-size:27px;font-weight:600;margin:0;letter-spacing:-.4px}} .sub{{font-size:13px;color:var(--sub);margin-top:6px}}
 .card{{position:absolute;box-sizing:border-box;background:rgba(255,255,255,.66);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);border-radius:18px;
  box-shadow:0 10px 28px rgba(var(--sh),.07),inset 0 1px 0 rgba(255,255,255,.7)}}
-.ch{{position:absolute}} .ct{{position:absolute;left:20px;top:18px;font-size:15px;font-weight:600}} .cs{{position:absolute;left:20px;top:40px;font-size:11.5px;color:var(--muted)}}
+.ch{{position:absolute}} .ct{{position:absolute;left:24px;top:22px;font-size:15px;font-weight:600}} .cs{{position:absolute;left:24px;top:44px;font-size:11.5px;color:var(--muted)}}
 .pill{{position:absolute;right:16px;top:14px;font-size:11px;color:var(--nav);background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:9px;padding:5px 10px;box-shadow:0 1px 2px rgba(var(--sh),.05)}}
 .chips{{display:flex;gap:10px}} .chip{{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink);background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);border-radius:12px;padding:9px 14px;box-shadow:0 4px 14px rgba(var(--sh),.06)}} .chip b{{color:var(--muted);font-weight:400;margin-left:4px}}
 .flt{{position:absolute;box-sizing:border-box;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);border-radius:14px;box-shadow:0 4px 14px rgba(var(--sh),.06)}}

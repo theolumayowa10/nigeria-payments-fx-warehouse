@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "21c1ed4988c05fec90f0",
   "position": {
-    "x": 1025,
-    "y": 273.25,
+    "x": 822,
+    "y": 300.7,
     "z": 38000,
-    "width": 84,
-    "height": 18.5,
+    "width": 217.7,
+    "height": 20.1,
     "tabOrder": 38000
   },
   "visual": {
@@ -19,15 +19,15 @@
               {
                 "textRuns": [
                   {
-                    "value": "Year in focus",
+                    "value": "Share of payments in the year in focus",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
-                      "fontSize": "8pt",
-                      "color": "#33465F"
+                      "fontSize": "8.5pt",
+                      "color": "#6B7C93"
                     }
                   }
                 ],
-                "horizontalTextAlignment": "center"
+                "horizontalTextAlignment": "left"
               }
             ]
           }
