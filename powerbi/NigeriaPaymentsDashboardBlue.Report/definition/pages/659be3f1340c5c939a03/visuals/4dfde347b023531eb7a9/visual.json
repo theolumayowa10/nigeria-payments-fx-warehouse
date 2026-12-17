@@ -5,7 +5,7 @@
     "x": 1060,
     "y": 626.0,
     "z": 45000,
-    "width": 159.6,
+    "width": 204.9,
     "height": 25.0,
     "tabOrder": 45000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Naira per US dollar",
+                    "value": "Exchange rate (₦ per US$)",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "11pt",

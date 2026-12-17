@@ -5,7 +5,7 @@
     "x": 676,
     "y": 626.0,
     "z": 42000,
-    "width": 160.9,
+    "width": 172.5,
     "height": 25.0,
     "tabOrder": 42000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Channel scorecard",
+                    "value": "Channel performance",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "11pt",

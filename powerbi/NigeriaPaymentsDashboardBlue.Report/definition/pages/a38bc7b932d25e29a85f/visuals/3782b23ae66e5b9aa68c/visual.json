@@ -5,7 +5,7 @@
     "x": 276,
     "y": 270.0,
     "z": 35000,
-    "width": 177.2,
+    "width": 244.5,
     "height": 25.0,
     "tabOrder": 35000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Core payments value",
+                    "value": "Payments value: nominal vs real",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "11pt",

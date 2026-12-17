@@ -5,7 +5,7 @@
     "x": 676,
     "y": 648.7,
     "z": 44000,
-    "width": 98.4,
+    "width": 235.5,
     "height": 20.1,
     "tabOrder": 44000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "NBS, rebased",
+                    "value": "Headline index, 2024 = 100. NBS, rebased",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "8.5pt",

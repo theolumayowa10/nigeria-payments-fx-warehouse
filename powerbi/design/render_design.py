@@ -4,6 +4,8 @@ Dev tool, not needed to open the report. Needs pandas, plus vega, vega-lite and 
     npm install --prefix /tmp/vega vega@5 vega-lite@5 vega-embed@6
     python powerbi/design/render_design.py --node-modules /tmp/vega/node_modules
     node powerbi/design/render_design.js    # screenshots bg_*.png, mockup_*.png and layout.json into this folder
+Segoe UI, Power BI's font, is not on Linux. For a mockup that looks like Desktop, pass --font-dir with Microsoft's
+open-source Selawik (its Segoe UI stand-in, same metrics): npm pack @fontsource/selawik, untar, --font-dir package/files.
 The same Vega-Lite specs (powerbi/deneb_v3.py) drive the Deneb visuals, so the mockup is what Power BI shows.
 """
 import argparse, json, sys
@@ -11,7 +13,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import pandas as pd, deneb_v3 as S
-ap = argparse.ArgumentParser(); ap.add_argument('--node-modules', default='/tmp/vega/node_modules'); ap.add_argument('--out', default=str(HERE / 'build')); ap.add_argument('--theme', default='green', choices=['green', 'blue'])
+ap = argparse.ArgumentParser(); ap.add_argument('--node-modules', default='/tmp/vega/node_modules'); ap.add_argument('--out', default=str(HERE / 'build')); ap.add_argument('--theme', default='blue', choices=['green', 'blue'])
+ap.add_argument('--font-dir', default=None, help='folder with Selawik woff2 files, a stand-in for Segoe UI in the mockup (see the docstring)')
 A = ap.parse_args(); OUT = Path(A.out) / A.theme; OUT.mkdir(parents=True, exist_ok=True); S.set_theme(A.theme)
 X = str(HERE.parents[1] / 'exports' / 'powerbi') + '/'
 p = pd.read_csv(X+'fact_payments.csv'); d = pd.read_csv(X+'dim_date.csv'); c = pd.read_csv(X+'dim_channel.csv')
@@ -117,12 +120,12 @@ def head(title, sub):
         out = f'<div class="flt" style="left:{x}px;top:30px;width:{w}px;height:76px"><div class="fl">{lab}</div><div class="fs" id="{id_}">{mock}</div></div>' + out
         x -= 10
     return f'''<div class="abs" style="left:{MX + 2}px;top:38px"><h1>{title}</h1><div class="sub">{sub}</div></div>{out}'''
-p1 = side(0) + head('Growth overview', 'Is Nigeria’s card and digital payments boom real, or is it inflation?') + tiles('k1') + \
-    row(254, 340, [492, 330, 298], [('a1', 'Core payments value', None, 'Monthly · ₦ trillion'), ('b1', 'Where the value went', None, 'Year in focus'), ('c1', 'Key signals', None, 'Since 2021')]) + \
-    row(610, 318, [384, 368, 368], [('d1', 'What multiplied the value', None), ('e1', 'Channel scorecard', None, 'Year in focus'), ('f1', 'Real growth, month by month', 'vs the same month a year earlier, in 2024 prices')])
-p2 = side(1) + head('Channel mix', 'Where Nigerians pay, and how much each payment is really worth.') + tiles('k2') + \
-    row(254, 340, [492, 330, 298], [('a2', 'Share of payments by channel', None, 'Monthly · count'), ('b2', 'Payments by channel', None, 'Year in focus'), ('c2', 'Channel shifts', None, 'Since 2021')]) + \
-    row(610, 318, [384, 368, 368], [('d2', 'Real size of a payment', 'Average ticket, 2024 prices. Cheque (≈₦1.2m) left out.'), ('e2', 'Headline CPI, 2024 = 100', 'NBS, rebased'), ('f2', 'Naira per US dollar', 'CBN official window, monthly average')])
+p1 = side(0) + head('Payments growth vs inflation', 'Is the boom in Nigeria’s card and digital payments real, or is it just higher prices?') + tiles('k1') + \
+    row(254, 340, [492, 330, 298], [('a1', 'Payments value: nominal vs real', None, 'Monthly · ₦ trillion'), ('b1', 'Value by channel', None, 'Year in focus'), ('c1', 'Biggest changes', None, 'Since 2021')]) + \
+    row(610, 318, [384, 368, 368], [('d1', 'Why value grew since 2021', None), ('e1', 'Channel performance', None, 'Year in focus'), ('f1', 'Real growth vs a year earlier', 'Each month vs the same month a year before, in 2024 prices')])
+p2 = side(1) + head('Where Nigerians pay', 'How payments split across channels, and what each payment is really worth.') + tiles('k2') + \
+    row(254, 340, [492, 330, 298], [('a2', 'Share of payments by channel', None, 'Monthly · count'), ('b2', 'Payment count by channel', None, 'Year in focus'), ('c2', 'Share gained or lost', None, 'Since 2021')]) + \
+    row(610, 318, [384, 368, 368], [('d2', 'Average payment, 2024 prices', 'By channel. Cheque (≈₦1.2m) left out.'), ('e2', 'Consumer prices (CPI)', 'Headline index, 2024 = 100. NBS, rebased'), ('f2', 'Exchange rate (₦ per US$)', 'CBN official window, monthly average')])
 THEME_CSS = {
     'green': dict(ink='#14302C', sub='#5E7472', muted='#76888A', nav='#3E5654', line='#E3ECEB', acc='#0D9488', **{'acc-d': '#0B6F66', 'acc-rgb': '13,148,136'},
                   sh='31,84,80', g1='#0B7D73', g2='#3FBFB0', sec='#A0AFAF', icon='#8FA2A1', soft='#DDF3F0', btn='#0D7F75', av='#CDEDE8', out='#cfdedd',
@@ -132,13 +135,16 @@ THEME_CSS = {
                  sh='22,62,120', g1='#007FFF', g2='#66CCFF', sec='#9AAAC0', icon='#8EA0B8', soft='#E5F1FF', btn='#007FFF', av='#DCEBFF', out='#E3EFFC',
                  glow='rgba(102,204,255,.22)', bg1='#E2EFFD', bg2='#F0F8FF', bg3='#E1EDFB'),
 }
+FONT_FACE = ''.join(f'@font-face{{font-family:"Segoe UI";font-weight:{w};src:url("file://{Path(A.font_dir).resolve()}/selawik-latin-{w}-normal.woff2")}}'
+                    for w in (400, 600, 700)) if A.font_dir else ''
 ROOT = ':root{' + ';'.join(f'--{k}:{v}' for k, v in THEME_CSS[A.theme].items()) + '}'
 N = A.node_modules.rstrip('/') + '/'
 html = f'''<!doctype html><html><head><meta charset="utf-8">
 <script src="file://{N}vega/build/vega.min.js"></script><script src="file://{N}vega-lite/build/vega-lite.min.js"></script><script src="file://{N}vega-embed/build/vega-embed.min.js"></script>
 <style>
+{FONT_FACE}
 {ROOT}
-body{{margin:0;background:var(--out);font-family:"Segoe UI",Inter,sans-serif;color:var(--ink)}}
+body{{margin:0;background:var(--out);font-family:"Segoe UI",sans-serif;color:var(--ink)}}
 .page{{position:relative;width:1440px;height:960px;overflow:hidden;margin-bottom:20px;
  background:radial-gradient(900px 500px at 8% 105%,rgba(255,255,255,.75),transparent 60%),radial-gradient(700px 420px at 92% -8%,rgba(255,255,255,.7),transparent 60%),
  radial-gradient(600px 400px at 60% 55%,var(--glow),transparent 70%),linear-gradient(140deg,var(--bg1) 0%,var(--bg2) 45%,var(--bg3) 100%)}}

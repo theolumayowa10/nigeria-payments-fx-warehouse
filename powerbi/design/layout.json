@@ -107,9 +107,9 @@
     "text": "NG Payments",
     "box": [
      102,
-     58.5,
-     102.5,
-     20
+     59.5,
+     97.5,
+     19
     ],
     "size": 16,
     "weight": 600,
@@ -122,8 +122,8 @@
     "box": [
      102,
      79.5,
-     84.7,
-     14
+     79.1,
+     13
     ],
     "size": 11,
     "weight": 400,
@@ -136,7 +136,7 @@
     "box": [
      87,
      137,
-     47.6,
+     46.2,
      16
     ],
     "size": 13.5,
@@ -150,7 +150,7 @@
     "box": [
      87,
      181,
-     59.7,
+     54.2,
      16
     ],
     "size": 13.5,
@@ -164,7 +164,7 @@
     "box": [
      57,
      235,
-     98.1,
+     95,
      12
     ],
     "size": 10,
@@ -177,9 +177,9 @@
     "text": "CBN and NBS data only",
     "box": [
      82,
-     255,
-     128.2,
-     14
+     256,
+     119.3,
+     13
     ],
     "size": 11.5,
     "weight": 400,
@@ -219,8 +219,8 @@
     "text": "Data quality",
     "box": [
      62,
-     696.3,
-     78,
+     712.2,
+     75.5,
      16
     ],
     "size": 13.5,
@@ -233,22 +233,22 @@
     "text": "23 warehouse checks, 0 blocking failures. 4 warnings are kept visible, not hidden.",
     "box": [
      62,
-     717.3,
+     733.2,
      140,
-     63.8
+     47.8
     ],
     "size": 11,
     "weight": 400,
     "color": "#52637A",
     "align": "left",
-    "lines": 4
+    "lines": 3
    },
    {
     "text": "View on GitHub",
     "box": [
      74,
      802,
-     89.7,
+     87.2,
      15
     ],
     "size": 12,
@@ -260,9 +260,9 @@
    {
     "text": "›",
     "box": [
-     185,
+     186,
      802,
-     5,
+     4,
      15
     ],
     "size": 12,
@@ -290,7 +290,7 @@
     "box": [
      97,
      867,
-     33.3,
+     31.4,
      11
     ],
     "size": 9.5,
@@ -304,7 +304,7 @@
     "box": [
      97,
      878,
-     99.8,
+     96.4,
      15
     ],
     "size": 12.5,
@@ -318,7 +318,7 @@
     "box": [
      97,
      893,
-     106.2,
+     97.3,
      11
     ],
     "size": 9.5,
@@ -328,11 +328,11 @@
     "lines": 1
    },
    {
-    "text": "Growth overview",
+    "text": "Payments growth vs inflation",
     "box": [
      258,
      38,
-     215.5,
+     351.8,
      33
     ],
     "size": 27,
@@ -342,11 +342,11 @@
     "lines": 1
    },
    {
-    "text": "Is Nigeria’s card and digital payments boom real, or is it inflation?",
+    "text": "Is the boom in Nigeria’s card and digital payments real, or is it just higher prices?",
     "box": [
      258,
      77,
-     398.4,
+     462.6,
      16
     ],
     "size": 13,
@@ -360,7 +360,7 @@
     "box": [
      785,
      40,
-     82.4,
+     77.6,
      11
     ],
     "size": 9.5,
@@ -374,7 +374,7 @@
     "box": [
      927,
      40,
-     58.3,
+     54.8,
      11
     ],
     "size": 9.5,
@@ -388,7 +388,7 @@
     "box": [
      1127,
      40,
-     86.3,
+     84.6,
      11
     ],
     "size": 9.5,
@@ -398,12 +398,12 @@
     "lines": 1
    },
    {
-    "text": "Core payments value",
+    "text": "Payments value: nominal vs real",
     "box": [
      277,
      273,
-     153.2,
-     19
+     220.5,
+     18
     ],
     "size": 15,
     "weight": 600,
@@ -414,9 +414,9 @@
    {
     "text": "Monthly · ₦ trillion",
     "box": [
-     614.4,
+     618.3,
      269,
-     116.6,
+     112.7,
      26
     ],
     "size": 11,
@@ -426,12 +426,12 @@
     "lines": 1
    },
    {
-    "text": "Where the value went",
+    "text": "Value by channel",
     "box": [
      785,
      273,
-     157.5,
-     19
+     117.6,
+     18
     ],
     "size": 15,
     "weight": 600,
@@ -442,10 +442,10 @@
    {
     "text": "Year in focus",
     "box": [
-     987.2,
+     993,
      269,
-     89.8,
-     26
+     84,
+     25
     ],
     "size": 11,
     "weight": 400,
@@ -454,12 +454,12 @@
     "lines": 1
    },
    {
-    "text": "Key signals",
+    "text": "Biggest changes",
     "box": [
      1131,
      273,
-     82.7,
-     19
+     112.3,
+     18
     ],
     "size": 15,
     "weight": 600,
@@ -470,10 +470,10 @@
    {
     "text": "Since 2021",
     "box": [
-     1312.2,
+     1316.7,
      269,
-     78.8,
-     26
+     74.3,
+     25
     ],
     "size": 11,
     "weight": 400,
@@ -482,12 +482,12 @@
     "lines": 1
    },
    {
-    "text": "What multiplied the value",
+    "text": "Why value grew since 2021",
     "box": [
      277,
      629,
-     183.9,
-     19
+     187.4,
+     18
     ],
     "size": 15,
     "weight": 600,
@@ -496,12 +496,12 @@
     "lines": 1
    },
    {
-    "text": "Channel scorecard",
+    "text": "Channel performance",
     "box": [
      677,
      629,
-     136.9,
-     19
+     148.5,
+     18
     ],
     "size": 15,
     "weight": 600,
@@ -512,10 +512,10 @@
    {
     "text": "Year in focus",
     "box": [
-     917.2,
+     923,
      625,
-     89.8,
-     26
+     84,
+     25
     ],
     "size": 11,
     "weight": 400,
@@ -524,12 +524,12 @@
     "lines": 1
    },
    {
-    "text": "Real growth, month by month",
+    "text": "Real growth vs a year earlier",
     "box": [
      1061,
      629,
-     212.3,
-     19
+     195.4,
+     18
     ],
     "size": 15,
     "weight": 600,
@@ -538,12 +538,12 @@
     "lines": 1
    },
    {
-    "text": "vs the same month a year earlier, in 2024 prices",
+    "text": "Each month vs the same month a year before, in 2024 prices",
     "box": [
      1061,
      651,
-     261.6,
-     14
+     305.5,
+     13
     ],
     "size": 11.5,
     "weight": 400,
@@ -661,9 +661,9 @@
     "text": "NG Payments",
     "box": [
      102,
-     58.5,
-     102.5,
-     20
+     59.5,
+     97.5,
+     19
     ],
     "size": 16,
     "weight": 600,
@@ -676,8 +676,8 @@
     "box": [
      102,
      79.5,
-     84.7,
-     14
+     79.1,
+     13
     ],
     "size": 11,
     "weight": 400,
@@ -690,7 +690,7 @@
     "box": [
      87,
      137,
-     46.2,
+     43.8,
      16
     ],
     "size": 13.5,
@@ -704,7 +704,7 @@
     "box": [
      87,
      181,
-     61.4,
+     56.2,
      16
     ],
     "size": 13.5,
@@ -718,7 +718,7 @@
     "box": [
      57,
      235,
-     98.1,
+     95,
      12
     ],
     "size": 10,
@@ -731,9 +731,9 @@
     "text": "CBN and NBS data only",
     "box": [
      82,
-     255,
-     128.2,
-     14
+     256,
+     119.3,
+     13
     ],
     "size": 11.5,
     "weight": 400,
@@ -773,8 +773,8 @@
     "text": "Data quality",
     "box": [
      62,
-     696.3,
-     78,
+     712.2,
+     75.5,
      16
     ],
     "size": 13.5,
@@ -787,22 +787,22 @@
     "text": "23 warehouse checks, 0 blocking failures. 4 warnings are kept visible, not hidden.",
     "box": [
      62,
-     717.3,
+     733.2,
      140,
-     63.8
+     47.8
     ],
     "size": 11,
     "weight": 400,
     "color": "#52637A",
     "align": "left",
-    "lines": 4
+    "lines": 3
    },
    {
     "text": "View on GitHub",
     "box": [
      74,
      802,
-     89.7,
+     87.2,
      15
     ],
     "size": 12,
@@ -814,9 +814,9 @@
    {
     "text": "›",
     "box": [
-     185,
+     186,
      802,
-     5,
+     4,
      15
     ],
     "size": 12,
@@ -844,7 +844,7 @@
     "box": [
      97,
      867,
-     33.3,
+     31.4,
      11
     ],
     "size": 9.5,
@@ -858,7 +858,7 @@
     "box": [
      97,
      878,
-     99.8,
+     96.4,
      15
     ],
     "size": 12.5,
@@ -872,7 +872,7 @@
     "box": [
      97,
      893,
-     106.2,
+     97.3,
      11
     ],
     "size": 9.5,
@@ -882,11 +882,11 @@
     "lines": 1
    },
    {
-    "text": "Channel mix",
+    "text": "Where Nigerians pay",
     "box": [
      258,
      38,
-     157.1,
+     252.3,
      33
     ],
     "size": 27,
@@ -896,11 +896,11 @@
     "lines": 1
    },
    {
-    "text": "Where Nigerians pay, and how much each payment is really worth.",
+    "text": "How payments split across channels, and what each payment is really worth.",
     "box": [
      258,
      77,
-     410,
+     435.6,
      16
     ],
     "size": 13,
@@ -914,7 +914,7 @@
     "box": [
      785,
      40,
-     82.4,
+     77.6,
      11
     ],
     "size": 9.5,
@@ -928,7 +928,7 @@
     "box": [
      927,
      40,
-     58.3,
+     54.8,
      11
     ],
     "size": 9.5,
@@ -942,7 +942,7 @@
     "box": [
      1127,
      40,
-     86.3,
+     84.6,
      11
     ],
     "size": 9.5,
@@ -956,8 +956,8 @@
     "box": [
      277,
      273,
-     219.4,
-     19
+     207.8,
+     18
     ],
     "size": 15,
     "weight": 600,
@@ -968,10 +968,10 @@
    {
     "text": "Monthly · count",
     "box": [
-     628.1,
+     632.4,
      269,
-     102.9,
-     26
+     98.6,
+     25
     ],
     "size": 11,
     "weight": 400,
@@ -980,12 +980,12 @@
     "lines": 1
    },
    {
-    "text": "Payments by channel",
+    "text": "Payment count by channel",
     "box": [
      785,
      273,
-     154.9,
-     19
+     183.2,
+     18
     ],
     "size": 15,
     "weight": 600,
@@ -996,10 +996,10 @@
    {
     "text": "Year in focus",
     "box": [
-     987.2,
+     993,
      269,
-     89.8,
-     26
+     84,
+     25
     ],
     "size": 11,
     "weight": 400,
@@ -1008,12 +1008,12 @@
     "lines": 1
    },
    {
-    "text": "Channel shifts",
+    "text": "Share gained or lost",
     "box": [
      1131,
      273,
-     103.8,
-     19
+     138.3,
+     18
     ],
     "size": 15,
     "weight": 600,
@@ -1024,10 +1024,10 @@
    {
     "text": "Since 2021",
     "box": [
-     1312.2,
+     1316.7,
      269,
-     78.8,
-     26
+     74.3,
+     25
     ],
     "size": 11,
     "weight": 400,
@@ -1036,12 +1036,12 @@
     "lines": 1
    },
    {
-    "text": "Real size of a payment",
+    "text": "Average payment, 2024 prices",
     "box": [
      277,
      629,
-     162.7,
-     19
+     208.3,
+     18
     ],
     "size": 15,
     "weight": 600,
@@ -1050,12 +1050,12 @@
     "lines": 1
    },
    {
-    "text": "Average ticket, 2024 prices. Cheque (≈₦1.2m) left out.",
+    "text": "By channel. Cheque (≈₦1.2m) left out.",
     "box": [
      277,
      651,
-     296,
-     14
+     191.1,
+     13
     ],
     "size": 11.5,
     "weight": 400,
@@ -1064,12 +1064,12 @@
     "lines": 1
    },
    {
-    "text": "Headline CPI, 2024 = 100",
+    "text": "Consumer prices (CPI)",
     "box": [
      677,
      629,
-     183.1,
-     19
+     151.9,
+     18
     ],
     "size": 15,
     "weight": 600,
@@ -1078,12 +1078,12 @@
     "lines": 1
    },
    {
-    "text": "NBS, rebased",
+    "text": "Headline index, 2024 = 100. NBS, rebased",
     "box": [
      677,
      651,
-     74.4,
-     14
+     211.5,
+     13
     ],
     "size": 11.5,
     "weight": 400,
@@ -1092,12 +1092,12 @@
     "lines": 1
    },
    {
-    "text": "Naira per US dollar",
+    "text": "Exchange rate (₦ per US$)",
     "box": [
      1061,
      629,
-     135.6,
-     19
+     180.9,
+     18
     ],
     "size": 15,
     "weight": 600,
@@ -1110,8 +1110,8 @@
     "box": [
      1061,
      651,
-     205.9,
-     14
+     192.2,
+     13
     ],
     "size": 11.5,
     "weight": 400,

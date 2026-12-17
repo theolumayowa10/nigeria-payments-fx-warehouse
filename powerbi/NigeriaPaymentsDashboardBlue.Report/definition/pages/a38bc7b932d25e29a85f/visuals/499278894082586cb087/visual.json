@@ -5,7 +5,7 @@
     "x": 1060,
     "y": 648.7,
     "z": 45000,
-    "width": 285.6,
+    "width": 329.5,
     "height": 20.1,
     "tabOrder": 45000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "vs the same month a year earlier, in 2024 prices",
+                    "value": "Each month vs the same month a year before, in 2024 prices",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "8.5pt",
