@@ -11,7 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import pandas as pd, deneb_v3 as S
-ap = argparse.ArgumentParser(); ap.add_argument('--node-modules', default='/tmp/vega/node_modules'); ap.add_argument('--out', default=str(HERE / 'build')); ap.add_argument('--theme', default='blue', choices=['green', 'blue'])
+ap = argparse.ArgumentParser(); ap.add_argument('--node-modules', default='/tmp/vega/node_modules'); ap.add_argument('--out', default=str(HERE / 'build')); ap.add_argument('--theme', default='green', choices=['green', 'blue'])
 A = ap.parse_args(); OUT = Path(A.out) / A.theme; OUT.mkdir(parents=True, exist_ok=True); S.set_theme(A.theme)
 X = str(HERE.parents[1] / 'exports' / 'powerbi') + '/'
 p = pd.read_csv(X+'fact_payments.csv'); d = pd.read_csv(X+'dim_date.csv'); c = pd.read_csv(X+'dim_channel.csv')
@@ -77,95 +77,109 @@ for kk, (s, data) in charts.items():
     s['width'] = 'container'; s['height'] = 'container'; s['autosize'] = {'type': 'fit', 'contains': 'padding'}
     specs[kk] = s
 
-# Plain report layout: a top bar with page tabs and the slicers, a finding as the page title, one headline number
-# beside a strip of four smaller ones, a wide main chart, and a footer that carries the sources and the author.
-# Flat white cards with a thin border; no glass, glow, gradients, icons or badges.
-W, M, GAP = 1440, 32, 16
-def card(id_, x, y, w, h, title, sub, pad=18):
-    return (f'<div class="card" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"><div class="ct">{title}</div><div class="cs">{sub}</div>'
-            f'<div class="ch" style="left:{pad}px;right:{pad}px;top:68px;bottom:{pad - 6}px"><div id="{id_}" style="width:100%;height:100%"></div></div></div>')
+def svg(icon, size=18, color='currentColor', sw=0.16):
+    return f'<svg width="{size}" height="{size}" viewBox="-1.25 -1.25 2.5 2.5" fill="none" style="stroke:{color}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"><path d="{S.ICON[icon]}"/></svg>'
+W0, MX, GAP = 1152, 256, 16
+def card(id_, x, y, w, h, title=None, sub=None, pill=None, pad=20, top=None):
+    head = ''
+    if title:
+        head = f'<div class="ct">{title}</div>' + (f'<div class="cs">{sub}</div>' if sub else '') + (f'<span class="pill">{pill}</span>' if pill else '')
+    t = top if top is not None else (66 if sub else 50) if title else pad
+    return f'<div class="card" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">{head}<div class="ch" style="left:{pad}px;right:{pad}px;top:{t}px;bottom:{pad - 4}px"><div id="{id_}" style="width:100%;height:100%"></div></div></div>'
+def tiles(pre):
+    w = (W0 - 4*GAP)/5
+    return ''.join(f'<div class="card" style="left:{MX + i*(w+GAP):.1f}px;top:116px;width:{w:.1f}px;height:122px"><div class="ch" style="left:0;right:0;top:4px;bottom:4px"><div id="{pre}{i}" style="width:100%;height:100%"></div></div></div>' for i in range(5))
 def row(y, h, ws, items):
-    out, x = '', M
+    out, x = '', MX
     for w, it in zip(ws, items):
         out += card(it[0], x, y, w, h, *it[1:]); x += w + GAP
     return out
-def kpis(pre, lead, rest):
-    y, h, hw = 156, 128, 440
-    out = f'<div class="card" style="left:{M}px;top:{y}px;width:{hw}px;height:{h}px"><div class="ch" style="left:22px;right:22px;top:12px;bottom:8px"><div id="{pre}{lead}" style="width:100%;height:100%"></div></div></div>'
-    x0 = M + hw + GAP; sw = W - M - x0; cw = sw / len(rest)
-    out += f'<div class="card" style="left:{x0}px;top:{y}px;width:{sw}px;height:{h}px">'
-    for i, k in enumerate(rest):
-        if i:
-            out += f'<div class="vr" style="left:{i * cw:.1f}px"></div>'
-        out += f'<div class="ch" style="left:{i * cw + 20:.1f}px;width:{cw - 36:.1f}px;top:20px;bottom:14px"><div id="{pre}{k}" style="width:100%;height:100%"></div></div>'
-    return out + '</div>'
+def side(active):
+    nav = ''.join(f'<div class="nav{" on" if i == active else ""}">{svg(ic, 18)}<span>{t}</span></div>' for i, (t, ic) in enumerate([('Growth', 'up'), ('Channels', 'pie')]))
+    info = ''.join(f'<div class="info">{svg(ic, 15)}<span>{t}</span></div>' for ic, t in [('doc', 'CBN and NBS data only'), ('pulse', 'Monthly, Jan 2021 to Mar 2026'), ('card', 'Core: Web, Mobile, POS, ATM, Cheque')])
+    return f'''<div class="side">
+ <div class="logo"><div class="mark">{svg('naira', 20, 'white', 0.2)}</div><div><div class="lt">NG Payments</div><div class="ls">&amp; FX warehouse</div></div></div>
+ <div class="navs">{nav}</div>
+ <div class="sec">ABOUT THE DATA</div>{info}
+ <div class="dq"><div class="dqi">{svg('pulse', 18, 'var(--acc)')}</div><div class="dqt">Data quality</div>
+  <div class="dqs">23 warehouse checks, 0 blocking failures. 4 warnings are kept visible, not hidden.</div>
+  <div class="btn">View on GitHub <span>›</span></div></div>
+ <div class="me"><div class="av">M</div><div><div class="mb">Built by</div><div class="mt">Mayowa Oluyole</div><div class="ms">Python · SQL · Power BI</div></div></div>
+</div>'''
 CHEV = '<svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 3.5 5 6.5 8 3.5" fill="none" style="stroke:var(--muted)" stroke-width="1.4" stroke-linecap="round"/></svg>'
-SLICERS = [('s_year', 'Year in focus', 110, f'<div class="dd"><span>2025</span>{CHEV}</div>'),
-           ('s_chan', 'Channels', 170, f'<div class="dd"><span>All</span>{CHEV}</div>'),
-           ('s_months', 'Trend window', 260, '<div class="rng"><span class="db">1/1/2021</span><span class="db">3/1/2026</span></div>')]
-def top(active, title, sub):
-    tabs, x = '', 252
-    for i, t in enumerate(['Growth', 'Channels']):
-        tabs += f'<div class="nav{" on" if i == active else ""}" style="left:{x}px;width:96px"><span>{t}</span></div>'; x += 96
-    sl, x = '', W - M
+SLICERS = [('s_year', 'Year in focus', 132, f'<div class="dd"><span>2025</span>{CHEV}</div>'),
+           ('s_chan', 'Channels', 190, f'<div class="dd"><span>All core channels</span>{CHEV}</div>'),
+           ('s_months', 'Trend window', 296, '<div class="rng"><span class="db">1/1/2021</span><span class="db">3/1/2026</span></div><div class="sl"><i></i><b style="left:0"></b><b style="right:0"></b></div>')]
+def head(title, sub):
+    x, out = 1408, ''
     for id_, lab, w, mock in reversed(SLICERS):
         x -= w
-        sl = f'<div class="fl" style="left:{x}px">{lab}</div><div class="fs" id="{id_}" style="left:{x}px;width:{w}px">{mock}</div>' + sl
-        x -= 16
-    return (f'<div class="bar"></div><div class="brand">Nigeria Payments &amp; FX</div>{tabs}{sl}'
-            f'<div class="abs" style="left:{M}px;top:92px"><h1>{title}</h1><div class="sub">{sub}</div></div>')
-FOOT = ('<div class="foot"><span>Source: Central Bank of Nigeria; National Bureau of Statistics. Monthly, Jan 2021 to Mar 2026. '
-        'Core channels: Web, Mobile, POS, ATM, Cheque.</span></div>'
-        '<div class="foot r"><span>23 warehouse checks passed, 4 warnings shown</span><span>·</span>'
-        '<span>Built by Mayowa Oluyole</span><span>·</span><span class="btn">Code on GitHub</span></div>')
-R2, R3 = (300, 316, [760, 296, 288]), (632, 288, [480, 440, 424])
-p1 = top(0, 'Payments boomed in naira since 2021, but most of the growth is inflation',
-         'Core payment value, volume and ticket size, in nominal naira, 2024 prices and US dollars.') + kpis('k1', 1, [0, 2, 3, 4]) + \
-    row(*R2, [('a1', 'Nominal value keeps climbing while real value has flattened', 'Core payments value per month, ₦ trillion'),
-              ('b1', 'Web transfers carry most of the value', 'Value by channel in the year in focus'),
-              ('c1', 'What changed since 2021', 'Year in focus vs 2021')]) + \
-    row(*R3, [('d1', 'Prices and volume did the multiplying', 'What multiplied core value since 2021'),
-              ('e1', 'How each channel did', 'Year in focus: value, and change vs the year before'),
-              ('f1', 'Real growth turned negative in 2025', 'Real value vs the same month a year earlier, 2024 prices')]) + FOOT
-p2 = top(1, 'Nigerians are moving from web transfers to POS and mobile',
-         'Where payments happen, how that mix has shifted, and what each payment is worth in 2024 prices.') + kpis('k2', 1, [0, 2, 3, 4]) + \
-    row(*R2, [('a2', 'POS and mobile took share from web transfers', 'Share of core payments by count, per month'),
-              ('b2', 'Web transfers still lead on count', 'Payments by channel in the year in focus'),
-              ('c2', 'Shifts since 2021', 'Year in focus vs 2021')]) + \
-    row(*R3, [('d2', 'Mobile payments got smaller in real terms', 'Average payment, 2024 prices. Cheque (about ₦1.2m) left out.'),
-              ('e2', 'Prices have kept rising since 2021', 'Headline CPI, 2024 = 100 (NBS, rebased)'),
-              ('f2', 'The naira lost most of its value in 2023 and 2024', 'Naira per US dollar, CBN official window, monthly average')]) + FOOT
-ROOT = ':root{--ink:#1F2A37;--sub:#5F6B7A;--muted:#5F6B7A;--faint:#7D8896;--line:#E3E7EC;--acc:#007FFF;--page:#F4F6F8}'
+        out = f'<div class="flt" style="left:{x}px;top:30px;width:{w}px;height:76px"><div class="fl">{lab}</div><div class="fs" id="{id_}">{mock}</div></div>' + out
+        x -= 10
+    return f'''<div class="abs" style="left:{MX + 2}px;top:38px"><h1>{title}</h1><div class="sub">{sub}</div></div>{out}'''
+p1 = side(0) + head('Growth overview', 'Is Nigeria’s card and digital payments boom real, or is it inflation?') + tiles('k1') + \
+    row(254, 340, [492, 330, 298], [('a1', 'Core payments value', None, 'Monthly · ₦ trillion'), ('b1', 'Where the value went', None, 'Year in focus'), ('c1', 'Key signals', None, 'Since 2021')]) + \
+    row(610, 318, [384, 368, 368], [('d1', 'What multiplied the value', None), ('e1', 'Channel scorecard', None, 'Year in focus'), ('f1', 'Real growth, month by month', 'vs the same month a year earlier, in 2024 prices')])
+p2 = side(1) + head('Channel mix', 'Where Nigerians pay, and how much each payment is really worth.') + tiles('k2') + \
+    row(254, 340, [492, 330, 298], [('a2', 'Share of payments by channel', None, 'Monthly · count'), ('b2', 'Payments by channel', None, 'Year in focus'), ('c2', 'Channel shifts', None, 'Since 2021')]) + \
+    row(610, 318, [384, 368, 368], [('d2', 'Real size of a payment', 'Average ticket, 2024 prices. Cheque (≈₦1.2m) left out.'), ('e2', 'Headline CPI, 2024 = 100', 'NBS, rebased'), ('f2', 'Naira per US dollar', 'CBN official window, monthly average')])
+THEME_CSS = {
+    'green': dict(ink='#14302C', sub='#5E7472', muted='#76888A', nav='#3E5654', line='#E3ECEB', acc='#0D9488', **{'acc-d': '#0B6F66', 'acc-rgb': '13,148,136'},
+                  sh='31,84,80', g1='#0B7D73', g2='#3FBFB0', sec='#A0AFAF', icon='#8FA2A1', soft='#DDF3F0', btn='#0D7F75', av='#CDEDE8', out='#cfdedd',
+                  glow='rgba(190,228,224,.55)', bg1='#CFE9E5', bg2='#E3F1F2', bg3='#D6E7EE'),
+    # #F0F8FF canvas, #007FFF brand, #66CCFF only as the light end of the logo gradient and the glow
+    'blue': dict(ink='#0B1B33', sub='#52637A', muted='#6B7C93', nav='#33465F', line='#E1EAF5', acc='#007FFF', **{'acc-d': '#0062CC', 'acc-rgb': '0,127,255'},
+                 sh='22,62,120', g1='#007FFF', g2='#66CCFF', sec='#9AAAC0', icon='#8EA0B8', soft='#E5F1FF', btn='#007FFF', av='#DCEBFF', out='#E3EFFC',
+                 glow='rgba(102,204,255,.22)', bg1='#E2EFFD', bg2='#F0F8FF', bg3='#E1EDFB'),
+}
+ROOT = ':root{' + ';'.join(f'--{k}:{v}' for k, v in THEME_CSS[A.theme].items()) + '}'
 N = A.node_modules.rstrip('/') + '/'
 html = f'''<!doctype html><html><head><meta charset="utf-8">
 <script src="file://{N}vega/build/vega.min.js"></script><script src="file://{N}vega-lite/build/vega-lite.min.js"></script><script src="file://{N}vega-embed/build/vega-embed.min.js"></script>
 <style>
 {ROOT}
-body{{margin:0;background:#E9ECF0;font-family:"Segoe UI",Selawik,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}}
-.page{{position:relative;width:1440px;height:960px;overflow:hidden;margin-bottom:20px;background:var(--page)}}
-.abs{{position:absolute}} h1{{font-size:22px;font-weight:600;margin:0}} .sub{{font-size:13px;color:var(--sub);margin-top:6px}}
-.bar{{position:absolute;left:0;top:0;width:1440px;height:72px;background:#fff;border-bottom:1px solid var(--line);box-sizing:border-box}}
-.brand{{position:absolute;left:32px;top:26px;font-size:15px;font-weight:600}}
-.nav{{position:absolute;top:0;height:72px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:13.5px;color:var(--muted)}}
-.nav.on{{color:var(--ink);font-weight:600;border-bottom:2px solid var(--acc)}}
-.fl{{position:absolute;top:8px;font-size:11px;color:var(--muted)}}
-.fs{{position:absolute;top:27px;height:36px}}
-.dd{{height:30px;box-sizing:border-box;border:1px solid #CDD3DA;background:#fff;border-radius:2px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:12.5px}}
-.rng{{display:flex;gap:8px}} .db{{flex:1;height:30px;box-sizing:border-box;border:1px solid #CDD3DA;background:#fff;border-radius:2px;font-size:12px;display:flex;align-items:center;padding-left:8px}}
-.card{{position:absolute;box-sizing:border-box;background:#fff;border:1px solid var(--line);border-radius:6px}}
-.ch{{position:absolute}} .vr{{position:absolute;top:18px;bottom:18px;width:1px;background:var(--line)}}
-.ct{{position:absolute;left:18px;right:18px;top:16px;font-size:14px;font-weight:600}} .cs{{position:absolute;left:18px;right:18px;top:38px;font-size:12px;color:var(--muted)}}
-.foot{{position:absolute;left:32px;top:932px;font-size:11px;color:var(--faint);display:flex;gap:6px}} .foot.r{{left:auto;right:32px}}
-.btn{{color:var(--acc)}}
+body{{margin:0;background:var(--out);font-family:"Segoe UI",Inter,sans-serif;color:var(--ink)}}
+.page{{position:relative;width:1440px;height:960px;overflow:hidden;margin-bottom:20px;
+ background:radial-gradient(900px 500px at 8% 105%,rgba(255,255,255,.75),transparent 60%),radial-gradient(700px 420px at 92% -8%,rgba(255,255,255,.7),transparent 60%),
+ radial-gradient(600px 400px at 60% 55%,var(--glow),transparent 70%),linear-gradient(140deg,var(--bg1) 0%,var(--bg2) 45%,var(--bg3) 100%)}}
+.waves{{position:absolute;inset:0;pointer-events:none}}
+.frame{{position:absolute;left:14px;top:14px;right:14px;bottom:14px;border-radius:28px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.75);box-shadow:0 20px 60px rgba(var(--sh),.10);backdrop-filter:blur(6px)}}
+.abs{{position:absolute}} h1{{font-size:27px;font-weight:600;margin:0;letter-spacing:-.4px}} .sub{{font-size:13px;color:var(--sub);margin-top:6px}}
+.card{{position:absolute;box-sizing:border-box;background:rgba(255,255,255,.66);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);border-radius:18px;
+ box-shadow:0 10px 28px rgba(var(--sh),.07),inset 0 1px 0 rgba(255,255,255,.7)}}
+.ch{{position:absolute}} .ct{{position:absolute;left:20px;top:18px;font-size:15px;font-weight:600}} .cs{{position:absolute;left:20px;top:40px;font-size:11.5px;color:var(--muted)}}
+.pill{{position:absolute;right:16px;top:14px;font-size:11px;color:var(--nav);background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:9px;padding:5px 10px;box-shadow:0 1px 2px rgba(var(--sh),.05)}}
+.chips{{display:flex;gap:10px}} .chip{{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink);background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);border-radius:12px;padding:9px 14px;box-shadow:0 4px 14px rgba(var(--sh),.06)}} .chip b{{color:var(--muted);font-weight:400;margin-left:4px}}
+.flt{{position:absolute;box-sizing:border-box;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);border-radius:14px;box-shadow:0 4px 14px rgba(var(--sh),.06)}}
+.fl{{position:absolute;left:14px;top:9px;font-size:9.5px;letter-spacing:.7px;text-transform:uppercase;font-weight:600;color:var(--sec)}}
+.fs{{position:absolute;left:8px;right:8px;top:25px;bottom:6px}}
+.dd{{margin:3px 4px 0;height:30px;box-sizing:border-box;border:1px solid var(--line);background:#fff;border-radius:9px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:12.5px;color:var(--ink)}}
+.rng{{display:flex;gap:8px;margin:1px 4px 0}} .db{{flex:1;height:22px;border:1px solid var(--line);background:#fff;border-radius:7px;font-size:11px;display:flex;align-items:center;padding-left:8px;color:var(--ink)}}
+.sl{{position:relative;margin:9px 10px 0;height:4px;border-radius:2px;background:var(--acc)}} .sl b{{position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--acc);box-sizing:border-box;margin:0 -7px}}
+.side{{position:absolute;left:30px;top:30px;width:202px;bottom:30px;border-radius:22px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.9);backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(var(--sh),.06)}}
+.logo{{display:flex;gap:11px;align-items:center;margin:26px 0 0 22px}} .mark{{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--g1),var(--g2));display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(var(--acc-rgb),.3)}}
+.lt{{font-size:16px;font-weight:600;letter-spacing:-.2px}} .ls{{font-size:11px;color:var(--muted);margin-top:1px}}
+.navs{{margin:30px 12px 0}} .nav{{display:flex;gap:12px;align-items:center;font-size:13.5px;color:var(--nav);padding:11px 14px;border-radius:12px;margin-bottom:4px}} .nav svg{{color:var(--sub)}}
+.nav.on{{background:rgba(var(--acc-rgb),.11);color:var(--acc-d);font-weight:600}} .nav.on svg{{color:var(--acc)}}
+.sec{{font-size:10px;letter-spacing:.8px;color:var(--sec);font-weight:600;margin:26px 0 8px 26px}}
+.info{{display:flex;gap:10px;align-items:flex-start;font-size:11.5px;color:var(--sub);margin:0 18px 10px 26px;line-height:1.35}} .info svg{{flex:none;color:var(--icon);margin-top:1px}}
+.dq{{position:absolute;left:14px;right:14px;bottom:86px;border-radius:16px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);padding:16px;box-shadow:0 6px 18px rgba(var(--sh),.06)}}
+.dqi{{width:34px;height:34px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center}} .dqt{{font-size:13.5px;font-weight:600;margin-top:10px}}
+.dqs{{font-size:11px;color:var(--sub);line-height:1.45;margin-top:5px}} .btn{{margin-top:12px;background:var(--btn);color:#fff;font-size:12px;font-weight:600;border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between}}
+.me{{position:absolute;left:14px;right:14px;bottom:16px;display:flex;gap:9px;align-items:center;border-radius:14px;background:rgba(255,255,255,.6);padding:9px 11px}}
+.av{{flex:none;width:32px;height:32px;border-radius:50%;background:var(--av);color:var(--acc-d);font-weight:600;display:flex;align-items:center;justify-content:center}} .mb{{font-size:9.5px;color:var(--muted)}} .mt{{font-size:12.5px;white-space:nowrap;font-weight:600}} .ms{{font-size:9.5px;white-space:nowrap;color:var(--muted)}}
 </style></head><body>
-''' + ''.join(f'<div class="page" id="pg{i}">{body}</div>' for i, body in [(1, p1), (2, p2)]) + '''
+<svg width="0" height="0" style="position:absolute"><defs><filter id="bl"><feGaussianBlur stdDeviation="18"/></filter></defs></svg>
+''' + ''.join(f'''<div class="page" id="pg{i}"><svg class="waves" viewBox="0 0 1440 960"><g filter="url(#bl)" fill="none" stroke="white" stroke-opacity=".55">
+<path d="M-60 820 C 260 700, 420 980, 760 860 S 1250 760, 1520 900" stroke-width="70"/><path d="M-80 120 C 240 40, 520 220, 860 90 S 1300 20, 1520 120" stroke-width="40" stroke-opacity=".4"/></g></svg>
+<div class="frame"></div>{body}</div>''' for i, body in [(1, p1), (2, p2)]) + '''
 <script>
 const specs = ''' + json.dumps(specs) + ''';
 Promise.all(Object.entries(specs).map(([k, s]) => vegaEmbed('#' + k, s, {actions: false, renderer: 'svg'}).catch(e => { document.body.dataset.err = (document.body.dataset.err || '') + k + ':' + e.message + ' | '; })))
  .then(() => setTimeout(() => document.body.dataset.done = 1, 600));
 </script></body></html>'''
 (OUT / 'mockup.html').write_text(html, encoding='utf-8')
-# The background keeps shapes only: every word on the page is a native Power BI text box (Segoe UI),
+# The background keeps shapes and icons only: every word on the page is a native Power BI text box (Segoe UI),
 # placed by build_pbip.py from the 'texts' that render_design.js measures in mockup.html.
 (OUT / 'background.html').write_text(html.replace('</style>', '.ch,.fs{visibility:hidden} .page *{-webkit-text-fill-color:transparent}</style>'), encoding='utf-8')
 print('wrote', OUT)

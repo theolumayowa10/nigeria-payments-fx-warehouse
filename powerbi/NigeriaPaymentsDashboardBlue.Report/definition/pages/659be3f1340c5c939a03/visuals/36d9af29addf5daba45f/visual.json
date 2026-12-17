@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "36d9af29addf5daba45f",
   "position": {
-    "x": 546,
-    "y": 646.2,
+    "x": 257,
+    "y": 32.6,
     "z": 30000,
-    "width": 253.4,
-    "height": 23.6,
+    "width": 181.1,
+    "height": 41.8,
     "tabOrder": 30000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Prices have kept rising since 2021",
+                    "value": "Channel mix",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "10.5pt",
-                      "color": "#1F2A37"
+                      "fontSize": "20pt",
+                      "color": "#0B1B33"
                     }
                   }
                 ],

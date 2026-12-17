@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "a2a23379a7b658f38c89",
   "position": {
-    "x": 1002,
-    "y": 668.6,
+    "x": 926,
+    "y": 38.1,
     "z": 33000,
-    "width": 352.1,
-    "height": 20.8,
+    "width": 82.3,
+    "height": 17.3,
     "tabOrder": 33000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Naira per US dollar, CBN official window, monthly average",
+                    "value": "CHANNELS",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
-                      "fontSize": "9pt",
-                      "color": "#5F6B7A"
+                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+                      "fontSize": "8pt",
+                      "color": "#9AAAC0"
                     }
                   }
                 ],

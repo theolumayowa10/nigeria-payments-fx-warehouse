@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "e75d194e58035992b61e",
   "position": {
-    "x": 50,
-    "y": 314.2,
+    "x": 61,
+    "y": 693.6,
     "z": 22000,
-    "width": 425.6,
-    "height": 23.6,
+    "width": 102,
+    "height": 22.9,
     "tabOrder": 22000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Nominal value keeps climbing while real value has flattened",
+                    "value": "Data quality",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "10.5pt",
-                      "color": "#1F2A37"
+                      "fontSize": "10pt",
+                      "color": "#0B1B33"
                     }
                   }
                 ],

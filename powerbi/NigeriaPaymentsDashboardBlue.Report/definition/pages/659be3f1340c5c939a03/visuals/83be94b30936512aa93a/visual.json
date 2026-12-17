@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "83be94b30936512aa93a",
   "position": {
-    "x": 50,
-    "y": 336.6,
+    "x": 61,
+    "y": 715.1,
     "z": 23000,
-    "width": 277.2,
-    "height": 20.8,
+    "width": 148,
+    "height": 65.6,
     "tabOrder": 23000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Share of core payments by count, per month",
+                    "value": "23 warehouse checks, 0 blocking failures. 4 warnings are kept visible, not hidden.",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
-                      "fontSize": "9pt",
-                      "color": "#5F6B7A"
+                      "fontSize": "8pt",
+                      "color": "#52637A"
                     }
                   }
                 ],

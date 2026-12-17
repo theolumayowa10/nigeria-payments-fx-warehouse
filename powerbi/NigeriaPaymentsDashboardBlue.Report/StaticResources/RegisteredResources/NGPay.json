@@ -1,34 +1,34 @@
 {
   "name": "NGPay",
   "dataColors": [
-    "#C3CAD4",
     "#007FFF",
-    "#66B2FF",
-    "#6E7A89",
-    "#DDE1E7",
-    "#9AA4B1",
+    "#264E99",
+    "#47B5F0",
+    "#8A7CF0",
+    "#E0982B",
+    "#264E99",
     "#E04F5F",
     "#17945F"
   ],
-  "foreground": "#1F2A37",
+  "foreground": "#0B1B33",
   "background": "#FFFFFF",
   "tableAccent": "#007FFF",
   "textClasses": {
     "callout": {
       "fontFace": "DIN",
-      "color": "#1F2A37"
+      "color": "#0B1B33"
     },
     "title": {
       "fontFace": "Segoe UI Semibold",
-      "color": "#1F2A37"
+      "color": "#0B1B33"
     },
     "header": {
       "fontFace": "Segoe UI Semibold",
-      "color": "#1F2A37"
+      "color": "#0B1B33"
     },
     "label": {
       "fontFace": "Segoe UI",
-      "color": "#1F2A37"
+      "color": "#0B1B33"
     }
   }
 }

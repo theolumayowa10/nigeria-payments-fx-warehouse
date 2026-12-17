@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "c76bca150bb6567197f5",
   "position": {
-    "x": 961,
-    "y": 5.8,
+    "x": 56,
+    "y": 233.0,
     "z": 18000,
-    "width": 72.6,
-    "height": 19.4,
+    "width": 122.1,
+    "height": 18.0,
     "tabOrder": 18000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Channels",
+                    "value": "ABOUT THE DATA",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "8pt",
-                      "color": "#5F6B7A"
+                      "color": "#9AAAC0"
                     }
                   }
                 ],

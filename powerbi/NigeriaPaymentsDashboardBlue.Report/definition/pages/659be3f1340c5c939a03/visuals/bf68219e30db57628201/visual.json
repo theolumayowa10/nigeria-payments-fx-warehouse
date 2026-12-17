@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "bf68219e30db57628201",
   "position": {
-    "x": 826,
-    "y": 336.6,
+    "x": 184,
+    "y": 799.6,
     "z": 25000,
-    "width": 256.4,
+    "width": 29,
     "height": 20.8,
     "tabOrder": 25000
   },
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Payments by channel in the year in focus",
+                    "value": "›",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "9pt",
-                      "color": "#5F6B7A"
+                      "color": "#FFFFFF"
                     }
                   }
                 ],

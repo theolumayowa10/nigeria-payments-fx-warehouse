@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "3785ddbd37895ac3a7c8",
   "position": {
-    "x": 826,
-    "y": 314.2,
+    "x": 73,
+    "y": 799.6,
     "z": 24000,
-    "width": 279.3,
-    "height": 23.6,
+    "width": 113.7,
+    "height": 20.8,
     "tabOrder": 24000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Web transfers carry most of the value",
+                    "value": "View on GitHub",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "10.5pt",
-                      "color": "#1F2A37"
+                      "fontSize": "9pt",
+                      "color": "#FFFFFF"
                     }
                   }
                 ],

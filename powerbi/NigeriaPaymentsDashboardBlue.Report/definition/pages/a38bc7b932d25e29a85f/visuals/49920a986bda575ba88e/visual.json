@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "49920a986bda575ba88e",
   "position": {
-    "x": 835,
-    "y": 5.8,
+    "x": 86,
+    "y": 178.3,
     "z": 17000,
-    "width": 91.8,
-    "height": 19.4,
+    "width": 83.7,
+    "height": 22.9,
     "tabOrder": 17000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Year in focus",
+                    "value": "Channels",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
-                      "fontSize": "8pt",
-                      "color": "#5F6B7A"
+                      "fontSize": "10pt",
+                      "color": "#33465F"
                     }
                   }
                 ],
