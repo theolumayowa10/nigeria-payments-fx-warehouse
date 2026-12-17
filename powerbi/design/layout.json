@@ -18,71 +18,71 @@
    278,
    43
   ],
-  "k10": [
+  "k11": [
    257,
    121,
-   215.6,
+   358,
    112
   ],
-  "k11": [
-   490.6,
+  "k10": [
+   637,
    121,
-   215.6,
+   176,
    112
   ],
   "k12": [
-   724.2,
+   835,
    121,
-   215.6,
+   176,
    112
   ],
   "k13": [
-   957.8,
+   1033,
    121,
-   215.6,
+   176,
    112
   ],
   "k14": [
-   1191.4,
+   1231,
    121,
-   215.6,
+   176,
    112
   ],
   "a1": [
-   277,
-   305,
-   450,
-   272
+   281,
+   333,
+   472,
+   270
   ],
   "b1": [
-   785,
-   305,
-   288,
-   272
+   823,
+   333,
+   270,
+   270
   ],
   "c1": [
-   1131,
-   305,
-   256,
-   272
+   1163,
+   333,
+   220,
+   270
   ],
   "d1": [
-   277,
-   661,
-   342,
-   250
+   281,
+   705,
+   330,
+   202
   ],
   "e1": [
-   677,
-   661,
-   326,
-   250
+   681,
+   705,
+   316,
+   202
   ],
   "f1": [
-   1061,
-   677,
-   326,
-   234
+   1067,
+   719,
+   316,
+   188
   ],
   "nav0": [
    43,
@@ -101,6 +101,442 @@
    793,
    140,
    33
+  ],
+  "texts": [
+   {
+    "text": "NG Payments",
+    "box": [
+     102,
+     59.5,
+     97.5,
+     19
+    ],
+    "size": 16,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "& FX warehouse",
+    "box": [
+     102,
+     79.5,
+     79.1,
+     13
+    ],
+    "size": 11,
+    "weight": 400,
+    "color": "#6B7C93",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Growth",
+    "box": [
+     87,
+     137,
+     46.2,
+     16
+    ],
+    "size": 13.5,
+    "weight": 600,
+    "color": "#0062CC",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Channels",
+    "box": [
+     87,
+     181,
+     54.2,
+     16
+    ],
+    "size": 13.5,
+    "weight": 400,
+    "color": "#33465F",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "ABOUT THE DATA",
+    "box": [
+     57,
+     235,
+     95,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "color": "#9AAAC0",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "CBN and NBS data only",
+    "box": [
+     82,
+     256,
+     119.3,
+     13
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "color": "#52637A",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Monthly, Jan 2021 to Mar 2026",
+    "box": [
+     82,
+     281,
+     133,
+     31
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "color": "#52637A",
+    "align": "left",
+    "lines": 2
+   },
+   {
+    "text": "Core: Web, Mobile, POS, ATM, Cheque",
+    "box": [
+     82,
+     322,
+     133,
+     31
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "color": "#52637A",
+    "align": "left",
+    "lines": 2
+   },
+   {
+    "text": "Data quality",
+    "box": [
+     62,
+     712.2,
+     75.5,
+     16
+    ],
+    "size": 13.5,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "23 warehouse checks, 0 blocking failures. 4 warnings are kept visible, not hidden.",
+    "box": [
+     62,
+     733.2,
+     140,
+     47.8
+    ],
+    "size": 11,
+    "weight": 400,
+    "color": "#52637A",
+    "align": "left",
+    "lines": 3
+   },
+   {
+    "text": "View on GitHub",
+    "box": [
+     74,
+     802,
+     87.2,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "color": "#FFFFFF",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "›",
+    "box": [
+     186,
+     802,
+     4,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "color": "#FFFFFF",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "M",
+    "box": [
+     56,
+     869.5,
+     32,
+     32
+    ],
+    "size": 16,
+    "weight": 600,
+    "color": "#0062CC",
+    "align": "center",
+    "lines": 1
+   },
+   {
+    "text": "Built by",
+    "box": [
+     97,
+     867,
+     31.4,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "color": "#6B7C93",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Mayowa Oluyole",
+    "box": [
+     97,
+     878,
+     96.4,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Python · SQL · Power BI",
+    "box": [
+     97,
+     893,
+     97.3,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "color": "#6B7C93",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Payments growth vs inflation",
+    "box": [
+     258,
+     38,
+     351.8,
+     33
+    ],
+    "size": 27,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Is the boom in Nigeria’s card and digital payments real, or is it just higher prices?",
+    "box": [
+     258,
+     77,
+     462.6,
+     16
+    ],
+    "size": 13,
+    "weight": 400,
+    "color": "#52637A",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "YEAR IN FOCUS",
+    "box": [
+     785,
+     40,
+     77.6,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "color": "#9AAAC0",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "CHANNELS",
+    "box": [
+     927,
+     40,
+     54.8,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "color": "#9AAAC0",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "TREND WINDOW",
+    "box": [
+     1127,
+     40,
+     84.6,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "color": "#9AAAC0",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Payments value: nominal vs real",
+    "box": [
+     281,
+     281,
+     220.5,
+     18
+    ],
+    "size": 15,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Monthly, ₦ trillion",
+    "box": [
+     281,
+     303,
+     91.7,
+     13
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "color": "#6B7C93",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Value by channel",
+    "box": [
+     823,
+     281,
+     117.6,
+     18
+    ],
+    "size": 15,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Share of value in the year in focus",
+    "box": [
+     823,
+     303,
+     171,
+     13
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "color": "#6B7C93",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Biggest changes",
+    "box": [
+     1163,
+     281,
+     112.3,
+     18
+    ],
+    "size": 15,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Year in focus vs 2021",
+    "box": [
+     1163,
+     303,
+     106.3,
+     13
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "color": "#6B7C93",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Why value grew since 2021",
+    "box": [
+     281,
+     667,
+     187.4,
+     18
+    ],
+    "size": 15,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Channel performance, year in focus",
+    "box": [
+     681,
+     667,
+     244.1,
+     18
+    ],
+    "size": 15,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Real growth vs a year earlier",
+    "box": [
+     1067,
+     667,
+     195.4,
+     18
+    ],
+    "size": 15,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Each month vs the same month a year before, in 2024 prices",
+    "box": [
+     1067,
+     689,
+     305.5,
+     13
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "color": "#6B7C93",
+    "align": "left",
+    "lines": 1
+   }
   ]
  },
  "pg2": {
@@ -122,71 +558,71 @@
    278,
    43
   ],
-  "k20": [
+  "k21": [
    257,
    121,
-   215.6,
+   358,
    112
   ],
-  "k21": [
-   490.6,
+  "k20": [
+   637,
    121,
-   215.6,
+   176,
    112
   ],
   "k22": [
-   724.2,
+   835,
    121,
-   215.6,
+   176,
    112
   ],
   "k23": [
-   957.8,
+   1033,
    121,
-   215.6,
+   176,
    112
   ],
   "k24": [
-   1191.4,
+   1231,
    121,
-   215.6,
+   176,
    112
   ],
   "a2": [
-   277,
-   305,
-   450,
-   272
+   281,
+   333,
+   472,
+   270
   ],
   "b2": [
-   785,
-   305,
-   288,
-   272
+   823,
+   333,
+   270,
+   270
   ],
   "c2": [
-   1131,
-   305,
-   256,
-   272
+   1163,
+   333,
+   220,
+   270
   ],
   "d2": [
-   277,
-   677,
-   342,
-   234
+   281,
+   719,
+   330,
+   188
   ],
   "e2": [
-   677,
-   677,
-   326,
-   234
+   681,
+   719,
+   316,
+   188
   ],
   "f2": [
-   1061,
-   677,
-   326,
-   234
+   1067,
+   719,
+   316,
+   188
   ],
   "nav0": [
    43,
@@ -205,6 +641,470 @@
    793,
    140,
    33
+  ],
+  "texts": [
+   {
+    "text": "NG Payments",
+    "box": [
+     102,
+     59.5,
+     97.5,
+     19
+    ],
+    "size": 16,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "& FX warehouse",
+    "box": [
+     102,
+     79.5,
+     79.1,
+     13
+    ],
+    "size": 11,
+    "weight": 400,
+    "color": "#6B7C93",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Growth",
+    "box": [
+     87,
+     137,
+     43.8,
+     16
+    ],
+    "size": 13.5,
+    "weight": 400,
+    "color": "#33465F",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Channels",
+    "box": [
+     87,
+     181,
+     56.2,
+     16
+    ],
+    "size": 13.5,
+    "weight": 600,
+    "color": "#0062CC",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "ABOUT THE DATA",
+    "box": [
+     57,
+     235,
+     95,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "color": "#9AAAC0",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "CBN and NBS data only",
+    "box": [
+     82,
+     256,
+     119.3,
+     13
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "color": "#52637A",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Monthly, Jan 2021 to Mar 2026",
+    "box": [
+     82,
+     281,
+     133,
+     31
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "color": "#52637A",
+    "align": "left",
+    "lines": 2
+   },
+   {
+    "text": "Core: Web, Mobile, POS, ATM, Cheque",
+    "box": [
+     82,
+     322,
+     133,
+     31
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "color": "#52637A",
+    "align": "left",
+    "lines": 2
+   },
+   {
+    "text": "Data quality",
+    "box": [
+     62,
+     712.2,
+     75.5,
+     16
+    ],
+    "size": 13.5,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "23 warehouse checks, 0 blocking failures. 4 warnings are kept visible, not hidden.",
+    "box": [
+     62,
+     733.2,
+     140,
+     47.8
+    ],
+    "size": 11,
+    "weight": 400,
+    "color": "#52637A",
+    "align": "left",
+    "lines": 3
+   },
+   {
+    "text": "View on GitHub",
+    "box": [
+     74,
+     802,
+     87.2,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "color": "#FFFFFF",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "›",
+    "box": [
+     186,
+     802,
+     4,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "color": "#FFFFFF",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "M",
+    "box": [
+     56,
+     869.5,
+     32,
+     32
+    ],
+    "size": 16,
+    "weight": 600,
+    "color": "#0062CC",
+    "align": "center",
+    "lines": 1
+   },
+   {
+    "text": "Built by",
+    "box": [
+     97,
+     867,
+     31.4,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "color": "#6B7C93",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Mayowa Oluyole",
+    "box": [
+     97,
+     878,
+     96.4,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Python · SQL · Power BI",
+    "box": [
+     97,
+     893,
+     97.3,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "color": "#6B7C93",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Where Nigerians pay",
+    "box": [
+     258,
+     38,
+     252.3,
+     33
+    ],
+    "size": 27,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "How payments split across channels, and what each payment is really worth.",
+    "box": [
+     258,
+     77,
+     435.6,
+     16
+    ],
+    "size": 13,
+    "weight": 400,
+    "color": "#52637A",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "YEAR IN FOCUS",
+    "box": [
+     785,
+     40,
+     77.6,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "color": "#9AAAC0",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "CHANNELS",
+    "box": [
+     927,
+     40,
+     54.8,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "color": "#9AAAC0",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "TREND WINDOW",
+    "box": [
+     1127,
+     40,
+     84.6,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "color": "#9AAAC0",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Share of payments by channel",
+    "box": [
+     281,
+     281,
+     207.8,
+     18
+    ],
+    "size": 15,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Monthly, by number of payments",
+    "box": [
+     281,
+     303,
+     169.2,
+     13
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "color": "#6B7C93",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Payments by channel",
+    "box": [
+     823,
+     281,
+     146.1,
+     18
+    ],
+    "size": 15,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Share of payments in the year in focus",
+    "box": [
+     823,
+     303,
+     193.7,
+     13
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "color": "#6B7C93",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Share gained or lost",
+    "box": [
+     1163,
+     281,
+     138.3,
+     18
+    ],
+    "size": 15,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Year in focus vs 2021",
+    "box": [
+     1163,
+     303,
+     106.3,
+     13
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "color": "#6B7C93",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Average payment, 2024 prices",
+    "box": [
+     281,
+     667,
+     208.3,
+     18
+    ],
+    "size": 15,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "By channel. Cheque (≈₦1.2m) left out.",
+    "box": [
+     281,
+     689,
+     191.1,
+     13
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "color": "#6B7C93",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Consumer prices (CPI)",
+    "box": [
+     681,
+     667,
+     151.9,
+     18
+    ],
+    "size": 15,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Headline index, 2024 = 100. NBS, rebased",
+    "box": [
+     681,
+     689,
+     211.5,
+     13
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "color": "#6B7C93",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "Exchange rate (₦ per US$)",
+    "box": [
+     1067,
+     667,
+     180.9,
+     18
+    ],
+    "size": 15,
+    "weight": 600,
+    "color": "#0B1B33",
+    "align": "left",
+    "lines": 1
+   },
+   {
+    "text": "CBN official window, monthly average",
+    "box": [
+     1067,
+     689,
+     192.2,
+     13
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "color": "#6B7C93",
+    "align": "left",
+    "lines": 1
+   }
   ]
  }
 }
