@@ -19,129 +19,129 @@
    36
   ],
   "k11": [
-   55,
-   169,
-   394,
-   106
+   59,
+   168,
+   391,
+   108
   ],
   "k10": [
-   509,
-   177,
+   508,
+   176,
    194,
-   92
+   94
   ],
   "k12": [
-   739,
-   177,
+   738,
+   176,
    194,
-   92
+   94
   ],
   "k13": [
-   969,
-   177,
+   968,
+   176,
    194,
-   92
+   94
   ],
   "k14": [
-   1199,
-   177,
+   1198,
+   176,
    194,
-   92
+   94
   ],
   "a1": [
-   51,
-   369,
-   722,
-   234
+   50,
+   368,
+   724,
+   236
   ],
   "b1": [
-   827,
-   369,
-   258,
-   234
+   826,
+   368,
+   260,
+   236
   ],
   "c1": [
-   1139,
-   369,
-   250,
-   234
+   1138,
+   368,
+   252,
+   236
   ],
   "d1": [
-   51,
-   701,
-   442,
-   206
+   50,
+   700,
+   444,
+   208
   ],
   "e1": [
-   547,
-   701,
-   402,
-   206
+   546,
+   700,
+   404,
+   208
   ],
   "f1": [
-   1003,
-   701,
-   386,
-   206
+   1002,
+   700,
+   388,
+   208
   ],
   "nav0": [
-   252,
-   0,
-   96,
-   72
+   264,
+   19,
+   108,
+   34
   ],
   "nav1": [
-   348,
-   0,
-   96,
-   72
+   382,
+   19,
+   108,
+   34
   ],
   "btn": [
-   1325,
+   1329,
    932,
-   83,
-   14
+   79,
+   13
   ],
   "texts": [
    {
     "text": "Nigeria Payments & FX",
     "box": [
      32,
-     26,
-     164.8,
+     25,
+     170.4,
      19
     ],
-    "size": 15,
+    "size": 16,
     "weight": 600,
-    "color": "#1F2A37",
+    "color": "#FFFFFF",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Growth",
     "box": [
-     276.2,
-     27,
-     47.6,
+     295.8,
+     28,
+     44.5,
      16
     ],
-    "size": 13.5,
+    "size": 13,
     "weight": 600,
-    "color": "#1F2A37",
+    "color": "#0B0B45",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Channels",
     "box": [
-     366.2,
+     408.9,
      28,
-     59.7,
+     54.1,
      16
     ],
-    "size": 13.5,
-    "weight": 400,
-    "color": "#5F6B7A",
+    "size": 13,
+    "weight": 600,
+    "color": "#DADAF2",
     "align": "left",
     "lines": 1
    },
@@ -150,12 +150,12 @@
     "box": [
      836,
      8,
-     67.8,
-     14
+     62,
+     13
     ],
     "size": 11,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#A3B5D9",
     "align": "left",
     "lines": 1
    },
@@ -164,12 +164,12 @@
     "box": [
      962,
      8,
-     48.6,
-     14
+     44.2,
+     13
     ],
     "size": 11,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#A3B5D9",
     "align": "left",
     "lines": 1
    },
@@ -178,12 +178,12 @@
     "box": [
      1148,
      8,
-     73.5,
-     14
+     68.8,
+     13
     ],
     "size": 11,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#A3B5D9",
     "align": "left",
     "lines": 1
    },
@@ -192,12 +192,12 @@
     "box": [
      32,
      92,
-     769.4,
-     26
+     812.3,
+     29
     ],
-    "size": 22,
+    "size": 24,
     "weight": 600,
-    "color": "#1F2A37",
+    "color": "#FFFFFF",
     "align": "left",
     "lines": 1
    },
@@ -205,181 +205,181 @@
     "text": "Core payment value, volume and ticket size, in nominal naira, 2024 prices and US dollars.",
     "box": [
      32,
-     124,
-     549.4,
+     127,
+     507.7,
      16
     ],
     "size": 13,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#A3B5D9",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Nominal value keeps climbing while real value has flattened",
     "box": [
-     51,
-     317,
-     401.6,
+     50,
+     316,
+     385.8,
      17
     ],
     "size": 14,
     "weight": 600,
-    "color": "#1F2A37",
+    "color": "#0B0B45",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Core payments value per month, ₦ trillion",
     "box": [
-     51,
-     339,
-     235.4,
+     50,
+     338,
+     222,
      15
     ],
     "size": 12,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#4A4F7A",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Web transfers carry most of the value",
     "box": [
-     827,
-     317,
-     255.3,
+     826,
+     316,
+     242.2,
      17
     ],
     "size": 14,
     "weight": 600,
-    "color": "#1F2A37",
+    "color": "#0B0B45",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Value by channel in the year in focus",
     "box": [
-     827,
-     339,
-     208.1,
+     826,
+     338,
+     193.7,
      15
     ],
     "size": 12,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#4A4F7A",
     "align": "left",
     "lines": 1
    },
    {
     "text": "What changed since 2021",
     "box": [
-     1139,
-     317,
-     174.5,
+     1138,
+     316,
+     165.1,
      17
     ],
     "size": 14,
     "weight": 600,
-    "color": "#1F2A37",
+    "color": "#0B0B45",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Year in focus vs 2021",
     "box": [
-     1139,
-     339,
-     120.8,
+     1138,
+     338,
+     111,
      15
     ],
     "size": 12,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#4A4F7A",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Prices and volume did the multiplying",
     "box": [
-     51,
-     649,
-     253.5,
+     50,
+     648,
+     244.6,
      17
     ],
     "size": 14,
     "weight": 600,
-    "color": "#1F2A37",
+    "color": "#0B0B45",
     "align": "left",
     "lines": 1
    },
    {
     "text": "What multiplied core value since 2021",
     "box": [
-     51,
-     671,
-     214.5,
+     50,
+     670,
+     201.2,
      15
     ],
     "size": 12,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#4A4F7A",
     "align": "left",
     "lines": 1
    },
    {
     "text": "How each channel did",
     "box": [
-     547,
-     649,
-     149.3,
+     546,
+     648,
+     142,
      17
     ],
     "size": 14,
     "weight": 600,
-    "color": "#1F2A37",
+    "color": "#0B0B45",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Year in focus: value, and change vs the year before",
     "box": [
-     547,
-     671,
-     291.1,
+     546,
+     670,
+     267.1,
      15
     ],
     "size": 12,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#4A4F7A",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Real growth turned negative in 2025",
     "box": [
-     1003,
-     649,
-     245.3,
+     1002,
+     648,
+     235.7,
      17
     ],
     "size": 14,
     "weight": 600,
-    "color": "#1F2A37",
+    "color": "#0B0B45",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Real value vs the same month a year earlier, 2024 prices",
     "box": [
-     1003,
-     671,
-     321.1,
+     1002,
+     670,
+     294.8,
      15
     ],
     "size": 12,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#4A4F7A",
     "align": "left",
     "lines": 1
    },
@@ -388,82 +388,82 @@
     "box": [
      32,
      932,
-     745.2,
-     14
+     688.4,
+     13
     ],
     "size": 11,
     "weight": 400,
-    "color": "#7D8896",
+    "color": "#A3B5D9",
     "align": "left",
     "lines": 1
    },
    {
     "text": "23 warehouse checks passed, 4 warnings shown",
     "box": [
-     910.5,
+     948.3,
      932,
-     256.8,
-     14
+     231.8,
+     13
     ],
     "size": 11,
     "weight": 400,
-    "color": "#7D8896",
+    "color": "#A3B5D9",
     "align": "left",
     "lines": 1
    },
    {
     "text": "·",
     "box": [
-     1173.2,
+     1186,
      932,
-     3.2,
-     14
+     2.4,
+     13
     ],
     "size": 11,
     "weight": 400,
-    "color": "#7D8896",
+    "color": "#A3B5D9",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Built by Mayowa Oluyole",
     "box": [
-     1182.4,
+     1194.4,
      932,
-     127.5,
-     14
+     120.6,
+     13
     ],
     "size": 11,
     "weight": 400,
-    "color": "#7D8896",
+    "color": "#A3B5D9",
     "align": "left",
     "lines": 1
    },
    {
     "text": "·",
     "box": [
-     1315.9,
+     1321,
      932,
-     3.2,
-     14
+     2.4,
+     13
     ],
     "size": 11,
     "weight": 400,
-    "color": "#7D8896",
+    "color": "#A3B5D9",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Code on GitHub",
     "box": [
-     1325,
+     1329.4,
      932,
-     83,
-     14
+     78.6,
+     13
     ],
     "size": 11,
     "weight": 400,
-    "color": "#007FFF",
+    "color": "#F28C28",
     "align": "left",
     "lines": 1
    }
@@ -489,129 +489,129 @@
    36
   ],
   "k21": [
-   55,
-   169,
-   394,
-   106
+   59,
+   168,
+   391,
+   108
   ],
   "k20": [
-   509,
-   177,
+   508,
+   176,
    194,
-   92
+   94
   ],
   "k22": [
-   739,
-   177,
+   738,
+   176,
    194,
-   92
+   94
   ],
   "k23": [
-   969,
-   177,
+   968,
+   176,
    194,
-   92
+   94
   ],
   "k24": [
-   1199,
-   177,
+   1198,
+   176,
    194,
-   92
+   94
   ],
   "a2": [
-   51,
-   369,
-   722,
-   234
+   50,
+   368,
+   724,
+   236
   ],
   "b2": [
-   827,
-   369,
-   258,
-   234
+   826,
+   368,
+   260,
+   236
   ],
   "c2": [
-   1139,
-   369,
-   250,
-   234
+   1138,
+   368,
+   252,
+   236
   ],
   "d2": [
-   51,
-   701,
-   442,
-   206
+   50,
+   700,
+   444,
+   208
   ],
   "e2": [
-   547,
-   701,
-   402,
-   206
+   546,
+   700,
+   404,
+   208
   ],
   "f2": [
-   1003,
-   701,
-   386,
-   206
+   1002,
+   700,
+   388,
+   208
   ],
   "nav0": [
-   252,
-   0,
-   96,
-   72
+   264,
+   19,
+   108,
+   34
   ],
   "nav1": [
-   348,
-   0,
-   96,
-   72
+   382,
+   19,
+   108,
+   34
   ],
   "btn": [
-   1325,
+   1329,
    932,
-   83,
-   14
+   79,
+   13
   ],
   "texts": [
    {
     "text": "Nigeria Payments & FX",
     "box": [
      32,
-     26,
-     164.8,
+     25,
+     170.4,
      19
     ],
-    "size": 15,
+    "size": 16,
     "weight": 600,
-    "color": "#1F2A37",
+    "color": "#FFFFFF",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Growth",
     "box": [
-     276.9,
+     295.8,
      28,
-     46.2,
+     44.5,
      16
     ],
-    "size": 13.5,
-    "weight": 400,
-    "color": "#5F6B7A",
+    "size": 13,
+    "weight": 600,
+    "color": "#DADAF2",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Channels",
     "box": [
-     365.3,
-     27,
-     61.4,
+     408.9,
+     28,
+     54.1,
      16
     ],
-    "size": 13.5,
+    "size": 13,
     "weight": 600,
-    "color": "#1F2A37",
+    "color": "#0B0B45",
     "align": "left",
     "lines": 1
    },
@@ -620,12 +620,12 @@
     "box": [
      836,
      8,
-     67.8,
-     14
+     62,
+     13
     ],
     "size": 11,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#A3B5D9",
     "align": "left",
     "lines": 1
    },
@@ -634,12 +634,12 @@
     "box": [
      962,
      8,
-     48.6,
-     14
+     44.2,
+     13
     ],
     "size": 11,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#A3B5D9",
     "align": "left",
     "lines": 1
    },
@@ -648,12 +648,12 @@
     "box": [
      1148,
      8,
-     73.5,
-     14
+     68.8,
+     13
     ],
     "size": 11,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#A3B5D9",
     "align": "left",
     "lines": 1
    },
@@ -662,12 +662,12 @@
     "box": [
      32,
      92,
-     633.4,
-     26
+     666.8,
+     29
     ],
-    "size": 22,
+    "size": 24,
     "weight": 600,
-    "color": "#1F2A37",
+    "color": "#FFFFFF",
     "align": "left",
     "lines": 1
    },
@@ -675,181 +675,181 @@
     "text": "Where payments happen, how that mix has shifted, and what each payment is worth in 2024 prices.",
     "box": [
      32,
-     124,
-     613.7,
+     127,
+     568.8,
      16
     ],
     "size": 13,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#A3B5D9",
     "align": "left",
     "lines": 1
    },
    {
     "text": "POS and mobile took share from web transfers",
     "box": [
-     51,
-     317,
-     313.7,
+     50,
+     316,
+     301.2,
      17
     ],
     "size": 14,
     "weight": 600,
-    "color": "#1F2A37",
+    "color": "#0B0B45",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Share of core payments by count, per month",
     "box": [
-     51,
-     339,
-     253.2,
+     50,
+     338,
+     236.3,
      15
     ],
     "size": 12,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#4A4F7A",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Web transfers still lead on count",
     "box": [
-     827,
-     317,
-     217.9,
+     826,
+     316,
+     208.8,
      17
     ],
     "size": 14,
     "weight": 600,
-    "color": "#1F2A37",
+    "color": "#0B0B45",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Payments by channel in the year in focus",
     "box": [
-     827,
-     339,
-     232.4,
+     826,
+     338,
+     215.4,
      15
     ],
     "size": 12,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#4A4F7A",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Shifts since 2021",
     "box": [
-     1139,
-     317,
-     114.8,
+     1138,
+     316,
+     107.6,
      17
     ],
     "size": 14,
     "weight": 600,
-    "color": "#1F2A37",
+    "color": "#0B0B45",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Year in focus vs 2021",
     "box": [
-     1139,
-     339,
-     120.8,
+     1138,
+     338,
+     111,
      15
     ],
     "size": 12,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#4A4F7A",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Mobile payments got smaller in real terms",
     "box": [
-     51,
-     649,
-     282.2,
+     50,
+     648,
+     272.5,
      17
     ],
     "size": 14,
     "weight": 600,
-    "color": "#1F2A37",
+    "color": "#0B0B45",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Average payment, 2024 prices. Cheque (about ₦1.2m) left out.",
     "box": [
-     51,
-     671,
-     355,
+     50,
+     670,
+     329.8,
      15
     ],
     "size": 12,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#4A4F7A",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Prices have kept rising since 2021",
     "box": [
-     547,
-     649,
-     229.4,
+     546,
+     648,
+     215.8,
      17
     ],
     "size": 14,
     "weight": 600,
-    "color": "#1F2A37",
+    "color": "#0B0B45",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Headline CPI, 2024 = 100 (NBS, rebased)",
     "box": [
-     547,
-     671,
-     234.1,
+     546,
+     670,
+     214.1,
      15
     ],
     "size": 12,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#4A4F7A",
     "align": "left",
     "lines": 1
    },
    {
     "text": "The naira lost most of its value in 2023 and 2024",
     "box": [
-     1003,
-     649,
-     329.4,
+     1002,
+     648,
+     312.4,
      17
     ],
     "size": 14,
     "weight": 600,
-    "color": "#1F2A37",
+    "color": "#0B0B45",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Naira per US dollar, CBN official window, monthly average",
     "box": [
-     1003,
-     671,
-     328.1,
+     1002,
+     670,
+     306.9,
      15
     ],
     "size": 12,
     "weight": 400,
-    "color": "#5F6B7A",
+    "color": "#4A4F7A",
     "align": "left",
     "lines": 1
    },
@@ -858,82 +858,82 @@
     "box": [
      32,
      932,
-     745.2,
-     14
+     688.4,
+     13
     ],
     "size": 11,
     "weight": 400,
-    "color": "#7D8896",
+    "color": "#A3B5D9",
     "align": "left",
     "lines": 1
    },
    {
     "text": "23 warehouse checks passed, 4 warnings shown",
     "box": [
-     910.5,
+     948.3,
      932,
-     256.8,
-     14
+     231.8,
+     13
     ],
     "size": 11,
     "weight": 400,
-    "color": "#7D8896",
+    "color": "#A3B5D9",
     "align": "left",
     "lines": 1
    },
    {
     "text": "·",
     "box": [
-     1173.2,
+     1186,
      932,
-     3.2,
-     14
+     2.4,
+     13
     ],
     "size": 11,
     "weight": 400,
-    "color": "#7D8896",
+    "color": "#A3B5D9",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Built by Mayowa Oluyole",
     "box": [
-     1182.4,
+     1194.4,
      932,
-     127.5,
-     14
+     120.6,
+     13
     ],
     "size": 11,
     "weight": 400,
-    "color": "#7D8896",
+    "color": "#A3B5D9",
     "align": "left",
     "lines": 1
    },
    {
     "text": "·",
     "box": [
-     1315.9,
+     1321,
      932,
-     3.2,
-     14
+     2.4,
+     13
     ],
     "size": 11,
     "weight": 400,
-    "color": "#7D8896",
+    "color": "#A3B5D9",
     "align": "left",
     "lines": 1
    },
    {
     "text": "Code on GitHub",
     "box": [
-     1325,
+     1329.4,
      932,
-     83,
-     14
+     78.6,
+     13
     ],
     "size": 11,
     "weight": 400,
-    "color": "#007FFF",
+    "color": "#F28C28",
     "align": "left",
     "lines": 1
    }

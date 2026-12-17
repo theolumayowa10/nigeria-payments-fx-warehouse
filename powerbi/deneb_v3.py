@@ -9,7 +9,7 @@ in the "Year in focus" slicer), so nothing on the page is hard-coded to 2025."""
 FONT = "Segoe UI"   # Power BI's own font; weight 600 is drawn with Segoe UI Semibold
 CHANNELS = ["WEB", "MOBILE", "POS", "ATM", "CHEQUE"]
 CH_LABEL = {"WEB": "Web transfers", "MOBILE": "Mobile app", "POS": "POS", "ATM": "ATM", "CHEQUE": "Cheque"}
-GOOD, BAD = "#17945F", "#E04F5F"
+GOOD, BAD = "#12804F", "#C62F3E"
 
 # Each theme names colours by the job they do, so a chart never picks a hex by itself.
 THEMES = {
@@ -19,21 +19,24 @@ THEMES = {
         BAR_UP="#3FBFB0", BAR_DOWN="#F08A95", ZERO="#B8C7C6", HOVER="#9FBFBB", BAND="rgba(13,148,136,0.06)",
         MULT=("#8FD6CD", "#F3A6AE", "#AFC0F4"), MULT_AXIS="#C9D6D5",
         CPI_C="#9C7DE8", FX_C="#6383E8", ROW_HOVER="#0D9488",
+        CARD="#FFFFFF", ACCENT="#D9A13B", ACCENT_TEXT="#B7822A",
         CH_COLOR=["#0D9488", "#6383E8", "#3FBFB0", "#9C7DE8", "#D9A13B"], CH_TEXT=["#0D9488", "#6383E8", "#3FBFB0", "#9C7DE8", "#D9A13B"]),
-    # Blue (the report's theme): one blue (#007FFF) for the series a chart is about, greys for context,
-    # green and red only for up and down. Channels: POS and mobile (the story) in blue, the rest in grey.
+    # Blue (the report's theme), from Mayowa's Dark Blue palette: deep blue #00008B is the page and the main series,
+    # #A3B5D9 and #DADAF2 are the cards and context, orange is the one accent (year in focus, active page).
+    # Green and red only for up and down. Channels: mobile and POS (the story) in strong blues, the rest muted.
     "blue": dict(
-        INK="#1F2A37", MUTED="#5F6B7A", FAINT="#8A95A3", GRID="#E8EBEF",
-        PRIMARY="#007FFF", SECOND="#9AA4B1",
-        BAR_UP="#007FFF", BAR_DOWN="#D64550", ZERO="#B5BDC8", HOVER="#9AA4B1", BAND="rgba(31,42,55,0.045)",
-        MULT=("#007FFF", "#D64550", "#9AA4B1"), MULT_AXIS="#C9CFD8",
-        CPI_C="#007FFF", FX_C="#007FFF", ROW_HOVER="#1F2A37",
-        CH_COLOR=["#C3CAD4", "#007FFF", "#66B2FF", "#6E7A89", "#DDE1E7"],
-        CH_TEXT=["#5F6B7A", "#007FFF", "#2F86E0", "#5F6B7A", "#8A95A3"]),
+        INK="#0B0B45", MUTED="#4A4F7A", FAINT="#6B7099", GRID="#C5C9E8", CARD="#DADAF2",
+        PRIMARY="#00008B", SECOND="#8A93BF", ACCENT="#F28C28", ACCENT_TEXT="#B85A0E",
+        BAR_UP="#00008B", BAR_DOWN="#C62F3E", ZERO="#9AA0C8", HOVER="#6B7099", BAND="rgba(242,140,40,0.13)",
+        MULT=("#00008B", "#C62F3E", "#8A93BF"), MULT_AXIS="#9AA0C8",
+        CPI_C="#00008B", FX_C="#00008B", ROW_HOVER="#00008B",
+        CH_COLOR=["#A3B5D9", "#00008B", "#4F5FD0", "#6B7099", "#BCC2E4"],
+        CH_TEXT=["#4A4F7A", "#00008B", "#3A48B8", "#4A4F7A", "#6B7099"]),
 }
 THEME = "blue"
 INK = MUTED = FAINT = GRID = PRIMARY = SECOND = BAR_UP = BAR_DOWN = ZERO = HOVER = BAND = ROW_HOVER = None
 MULT = MULT_AXIS = CPI_C = FX_C = CH_COLOR = CH_TEXT = CONFIG = None
+CARD = ACCENT = ACCENT_TEXT = None
 NEUTRAL = None
 
 
@@ -128,7 +131,7 @@ def _year_band(x, top):
             "layer": [
                 {"mark": {"type": "rect", "color": BAND, "y": top, "y2": {"expr": "height"}},
                  "encoding": {"x": dict(x, field="_b0", axis=None), "x2": {"field": "_b1"}}},
-                {"mark": {"type": "text", "y": top + 9, "fontSize": 10, "color": MUTED},
+                {"mark": {"type": "text", "y": top + 9, "fontSize": 10, "fontWeight": 600, "color": ACCENT_TEXT},
                  "encoding": {"x": dict(x, field="_b0", axis=None), "text": {"field": "_yl"}, "xOffset": {"value": 14}}}]}
 
 
@@ -400,16 +403,16 @@ def share_area():
     tip = [{"field": "_tM", "title": "Month"}] + [{"field": f"_t{c}", "title": CH_LABEL[c]} for c in CHANNELS]
     return {"padding": {"left": 0, "right": 4, "top": 2, "bottom": 2}, "transform": st, "layer": header(
         "isValid(datum.hv) ? format(datum.hv, '.1%') : '–'", "pp", note_expr=f"'POS + mobile share, ' + {YR} + ' vs ' + {PY}", hx=-34) + [
-        {"mark": {"type": "area", "interpolate": "monotone", "stroke": "white", "strokeWidth": 1, "opacity": 1},
+        {"mark": {"type": "area", "interpolate": "monotone", "stroke": CARD, "strokeWidth": 1, "opacity": 1},
          "encoding": {"x": x, "y": {"field": "_y0", "type": "quantitative", "scale": yscale, "axis": {"labelAlign": "right", "labelBaseline": "middle", "labelPadding": 6, "labelOffset": 0, "format": ".0%", "tickCount": 4}}, "y2": {"field": "_y1"},
                       "color": {"field": "channel", "scale": _ch_scale()}, "order": {"field": "_o"}}},
         {"transform": [{"joinaggregate": [{"op": "max", "field": "_tm", "as": "_last"}]},
                        {"filter": "datum._tm == datum._last && datum.channel != 'CHEQUE'"},
                        {"calculate": "(datum._y0 + datum._y1) / 2", "as": "_mid"},
-                       {"calculate": _lookup("channel", CH_LABEL) + " + ' ' + format(datum._y1 - datum._y0, '.0%')", "as": "_t"}],
+                       {"calculate": _lookup("channel", CH_LABEL) + " + ' ' + format(datum._y1 - datum._y0, '.0%')", "as": "_t"}, {"calculate": _lookup("channel", dict(zip(CHANNELS, CH_TEXT))), "as": "_lc"}],
          "mark": {"type": "text", "align": "left", "dx": 8, "fontSize": 11, "fontWeight": 600},
          "encoding": {"x": x, "y": {"field": "_mid", "type": "quantitative", "scale": yscale}, "text": {"field": "_t"},
-                      "color": {"field": "channel", "scale": {"domain": CHANNELS, "range": CH_TEXT}}}},
+                      "color": {"field": "_lc", "scale": None}}},
         {"transform": piv, "layer": [
             {"params": [{"name": "hover", "select": {"type": "point", "fields": ["_tm"], "nearest": True, "on": "mouseover", "clear": "mouseout"}}],
              "mark": {"type": "rule", "color": "white", "strokeWidth": 1.6, "y": 48, "y2": {"expr": "height"}},
@@ -425,7 +428,8 @@ def ticket_lines():
     lines = ["WEB", "MOBILE", "POS", "ATM"]
     lab = [{"joinaggregate": [{"op": "max", "field": "year", "as": "_my"}]}, {"filter": "datum.year == datum._my"},
            {"calculate": _lookup("channel", {"WEB": "Web", "MOBILE": "Mobile", "POS": "POS", "ATM": "ATM"}), "as": "_t"},
-           {"calculate": "datum.channel == 'ATM' ? -7 : datum.channel == 'MOBILE' ? 7 : 0", "as": "_dy"}]
+           {"calculate": "datum.channel == 'ATM' ? -7 : datum.channel == 'MOBILE' ? 7 : 0", "as": "_dy"},
+           {"calculate": _lookup("channel", dict(zip(CHANNELS, CH_TEXT))), "as": "_lc"}]
     piv = [{"pivot": "channel", "value": "t", "groupby": ["year"]},
            {"calculate": "datum.year == 2026 ? 'Jan–Mar 2026' : '' + datum.year", "as": "_tY"}] + [
            {"calculate": f"isValid(datum.{c}) ? '₦' + format(datum.{c}, ',.1f') + 'k' : '–'", "as": f"_t{c}"} for c in lines]
@@ -437,7 +441,7 @@ def ticket_lines():
         {"transform": [{"filter": {"param": "hover", "empty": False}}],
          "mark": {"type": "point", "filled": True, "size": 90, "stroke": "white", "strokeWidth": 2, "opacity": 1}, "encoding": {"x": x, "y": y, "color": col}},
         {"transform": lab, "mark": {"type": "text", "align": "left", "dx": 8, "fontSize": 11, "fontWeight": 600},
-         "encoding": {"x": x, "y": y, "text": {"field": "_t"}, "color": {"field": "channel", "scale": {"domain": CHANNELS, "range": CH_TEXT}}, "yOffset": {"field": "_dy", "scale": None}}},
+         "encoding": {"x": x, "y": y, "text": {"field": "_t"}, "color": {"field": "_lc", "scale": None}, "yOffset": {"field": "_dy", "scale": None}}},
         {"transform": piv, "params": [{"name": "hover", "select": {"type": "point", "fields": ["year"], "nearest": True, "on": "mouseover", "clear": "mouseout"}}],
          "mark": {"type": "rule", "color": HOVER, "strokeDash": [3, 3]},
          "encoding": {"x": x, "opacity": {"condition": {"param": "hover", "empty": False, "value": 1}, "value": 0}, "tooltip": tip}},

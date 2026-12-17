@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "76695c3f29195c6c9899",
   "position": {
-    "x": 1138,
-    "y": 314.2,
+    "x": 1137,
+    "y": 313.2,
     "z": 26000,
-    "width": 198.5,
+    "width": 189.1,
     "height": 23.6,
     "tabOrder": 26000
   },
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "10.5pt",
-                      "color": "#1F2A37"
+                      "color": "#0B0B45"
                     }
                   }
                 ],

@@ -3,10 +3,10 @@
   "name": "846ed48cbdb45985a867",
   "position": {
     "x": 31,
-    "y": 87.6,
+    "y": 87.2,
     "z": 20000,
-    "width": 793.4,
-    "height": 34.8,
+    "width": 836.3,
+    "height": 37.6,
     "tabOrder": 20000
   },
   "visual": {
@@ -22,8 +22,8 @@
                     "value": "Payments boomed in naira since 2021, but most of the growth is inflation",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "16.5pt",
-                      "color": "#1F2A37"
+                      "fontSize": "18pt",
+                      "color": "#FFFFFF"
                     }
                   }
                 ],

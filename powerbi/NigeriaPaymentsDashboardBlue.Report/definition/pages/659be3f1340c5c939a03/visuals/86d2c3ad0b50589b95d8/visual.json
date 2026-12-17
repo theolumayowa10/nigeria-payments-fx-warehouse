@@ -5,7 +5,7 @@
     "x": 31,
     "y": 929.8,
     "z": 34000,
-    "width": 769.2,
+    "width": 712.4,
     "height": 19.4,
     "tabOrder": 34000
   },
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "8pt",
-                      "color": "#7D8896"
+                      "color": "#A3B5D9"
                     }
                   }
                 ],

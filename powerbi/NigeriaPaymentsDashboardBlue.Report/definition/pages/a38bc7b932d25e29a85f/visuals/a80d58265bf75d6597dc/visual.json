@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "a80d58265bf75d6597dc",
   "position": {
-    "x": 969,
-    "y": 177,
+    "x": 968,
+    "y": 176,
     "z": 6000,
     "width": 194,
-    "height": 92,
+    "height": 94,
     "tabOrder": 6000
   },
   "visual": {
@@ -78,14 +78,14 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\n \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n \"data\": {\n  \"name\": \"dataset\"\n },\n \"autosize\": {\n  \"type\": \"fit\",\n  \"contains\": \"padding\"\n },\n \"padding\": 0,\n \"transform\": [\n  {\n   \"calculate\": \"''Payments, '' + datum.y\",\n   \"as\": \"_l\"\n  },\n  {\n   \"calculate\": \"''vs '' + (datum.y - 1)\",\n   \"as\": \"_c\"\n  },\n  {\n   \"calculate\": \"isValid(datum.v) ? format(datum.v, '',.1f'') + ''bn'' : ''–''\",\n   \"as\": \"_v\"\n  },\n  {\n   \"calculate\": \"(isValid(datum.d) && isFinite(datum.d) ? (datum.d >= 0 ? ''↑ '' : ''↓ '') + format(abs(datum.d), ''.1%'') : '''')\",\n   \"as\": \"_d\"\n  },\n  {\n   \"calculate\": \"length(datum._d) * 7 + 10\",\n   \"as\": \"_x\"\n  }\n ],\n \"layer\": [\n  {\n   \"mark\": {\n    \"type\": \"text\",\n    \"x\": 0,\n    \"y\": 8,\n    \"align\": \"left\",\n    \"baseline\": \"middle\",\n    \"fontSize\": 12,\n    \"color\": \"#5F6B7A\"\n   },\n   \"encoding\": {\n    \"text\": {\n     \"field\": \"_l\"\n    }\n   }\n  },\n  {\n   \"mark\": {\n    \"type\": \"text\",\n    \"x\": 0,\n    \"y\": 42,\n    \"align\": \"left\",\n    \"baseline\": \"middle\",\n    \"fontSize\": 24,\n    \"fontWeight\": 600,\n    \"color\": \"#1F2A37\"\n   },\n   \"encoding\": {\n    \"text\": {\n     \"field\": \"_v\"\n    }\n   }\n  },\n  {\n   \"mark\": {\n    \"type\": \"text\",\n    \"x\": 0,\n    \"y\": 78,\n    \"align\": \"left\",\n    \"baseline\": \"middle\",\n    \"fontSize\": 12,\n    \"fontWeight\": 600,\n    \"color\": {\n     \"expr\": \"datum.d >= 0 ? ''#17945F'' : ''#E04F5F''\"\n    }\n   },\n   \"encoding\": {\n    \"text\": {\n     \"field\": \"_d\"\n    }\n   }\n  },\n  {\n   \"mark\": {\n    \"type\": \"text\",\n    \"y\": 78,\n    \"align\": \"left\",\n    \"baseline\": \"middle\",\n    \"fontSize\": 12,\n    \"color\": \"#8A95A3\"\n   },\n   \"encoding\": {\n    \"text\": {\n     \"field\": \"_c\"\n    },\n    \"x\": {\n     \"field\": \"_x\",\n     \"type\": \"quantitative\",\n     \"scale\": null\n    }\n   }\n  }\n ]\n}'"
+                  "Value": "'{\n \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n \"data\": {\n  \"name\": \"dataset\"\n },\n \"autosize\": {\n  \"type\": \"fit\",\n  \"contains\": \"padding\"\n },\n \"padding\": 0,\n \"transform\": [\n  {\n   \"calculate\": \"''Payments, '' + datum.y\",\n   \"as\": \"_l\"\n  },\n  {\n   \"calculate\": \"''vs '' + (datum.y - 1)\",\n   \"as\": \"_c\"\n  },\n  {\n   \"calculate\": \"isValid(datum.v) ? format(datum.v, '',.1f'') + ''bn'' : ''–''\",\n   \"as\": \"_v\"\n  },\n  {\n   \"calculate\": \"(isValid(datum.d) && isFinite(datum.d) ? (datum.d >= 0 ? ''↑ '' : ''↓ '') + format(abs(datum.d), ''.1%'') : '''')\",\n   \"as\": \"_d\"\n  },\n  {\n   \"calculate\": \"length(datum._d) * 7 + 10\",\n   \"as\": \"_x\"\n  }\n ],\n \"layer\": [\n  {\n   \"mark\": {\n    \"type\": \"text\",\n    \"x\": 0,\n    \"y\": 8,\n    \"align\": \"left\",\n    \"baseline\": \"middle\",\n    \"fontSize\": 12,\n    \"color\": \"#4A4F7A\"\n   },\n   \"encoding\": {\n    \"text\": {\n     \"field\": \"_l\"\n    }\n   }\n  },\n  {\n   \"mark\": {\n    \"type\": \"text\",\n    \"x\": 0,\n    \"y\": 42,\n    \"align\": \"left\",\n    \"baseline\": \"middle\",\n    \"fontSize\": 24,\n    \"fontWeight\": 600,\n    \"color\": \"#0B0B45\"\n   },\n   \"encoding\": {\n    \"text\": {\n     \"field\": \"_v\"\n    }\n   }\n  },\n  {\n   \"mark\": {\n    \"type\": \"text\",\n    \"x\": 0,\n    \"y\": 78,\n    \"align\": \"left\",\n    \"baseline\": \"middle\",\n    \"fontSize\": 12,\n    \"fontWeight\": 600,\n    \"color\": {\n     \"expr\": \"datum.d >= 0 ? ''#12804F'' : ''#C62F3E''\"\n    }\n   },\n   \"encoding\": {\n    \"text\": {\n     \"field\": \"_d\"\n    }\n   }\n  },\n  {\n   \"mark\": {\n    \"type\": \"text\",\n    \"y\": 78,\n    \"align\": \"left\",\n    \"baseline\": \"middle\",\n    \"fontSize\": 12,\n    \"color\": \"#6B7099\"\n   },\n   \"encoding\": {\n    \"text\": {\n     \"field\": \"_c\"\n    },\n    \"x\": {\n     \"field\": \"_x\",\n     \"type\": \"quantitative\",\n     \"scale\": null\n    }\n   }\n  }\n ]\n}'"
                 }
               }
             },
             "jsonConfig": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\n \"font\": \"Segoe UI\",\n \"background\": null,\n \"view\": {\n  \"stroke\": null\n },\n \"axis\": {\n  \"labelColor\": \"#5F6B7A\",\n  \"labelFontSize\": 11,\n  \"domain\": false,\n  \"ticks\": false,\n  \"gridColor\": \"#E8EBEF\",\n  \"title\": null,\n  \"labelPadding\": 6\n },\n \"axisX\": {\n  \"grid\": false,\n  \"domain\": true,\n  \"domainColor\": \"#E8EBEF\"\n },\n \"axisY\": {\n  \"labelAlign\": \"left\",\n  \"labelBaseline\": \"bottom\",\n  \"labelPadding\": 0,\n  \"tickSize\": 0,\n  \"labelOffset\": -2,\n  \"labelFontSize\": 10\n },\n \"legend\": {\n  \"disable\": true\n },\n \"text\": {\n  \"font\": \"Segoe UI\",\n  \"color\": \"#1F2A37\"\n }\n}'"
+                  "Value": "'{\n \"font\": \"Segoe UI\",\n \"background\": null,\n \"view\": {\n  \"stroke\": null\n },\n \"axis\": {\n  \"labelColor\": \"#4A4F7A\",\n  \"labelFontSize\": 11,\n  \"domain\": false,\n  \"ticks\": false,\n  \"gridColor\": \"#C5C9E8\",\n  \"title\": null,\n  \"labelPadding\": 6\n },\n \"axisX\": {\n  \"grid\": false,\n  \"domain\": true,\n  \"domainColor\": \"#C5C9E8\"\n },\n \"axisY\": {\n  \"labelAlign\": \"left\",\n  \"labelBaseline\": \"bottom\",\n  \"labelPadding\": 0,\n  \"tickSize\": 0,\n  \"labelOffset\": -2,\n  \"labelFontSize\": 10\n },\n \"legend\": {\n  \"disable\": true\n },\n \"text\": {\n  \"font\": \"Segoe UI\",\n  \"color\": \"#0B0B45\"\n }\n}'"
                 }
               }
             },

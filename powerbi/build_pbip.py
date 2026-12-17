@@ -544,7 +544,7 @@ FIELDS = {
 PAGES = [("growth", "Growth", "pg1", "bg_growth"), ("channels", "Channels", "pg2", "bg_channels")]
 OFF = [{"properties": {"show": lit(False)}}]
 REPORTS = {"blue": NAME + "Blue"}
-OUTSPACE = {"blue": "#F4F6F8"}
+OUTSPACE = {"blue": "#00008B"}
 
 
 def deneb_visual(slot, specs):
@@ -591,8 +591,8 @@ def slicer_visual(slot):
         "data": [{"properties": {"mode": lit(mode)}}],
         "header": OFF,
         "items": [{"properties": {"fontColor": _solid(DV.INK), "textSize": lit(10), "fontFamily": lit("'Segoe UI'"),
-                                  "background": _solid("#FFFFFF"), "outline": lit("None")}}],
-        "date": [{"properties": {"fontColor": _solid(DV.INK), "textSize": lit(9), "fontFamily": lit("'Segoe UI'"), "background": _solid("#FFFFFF")}}],
+                                  "background": _solid(DV.CARD), "outline": lit("None")}}],
+        "date": [{"properties": {"fontColor": _solid(DV.INK), "textSize": lit(9), "fontFamily": lit("'Segoe UI'"), "background": _solid(DV.CARD)}}],
         "slider": [{"properties": {"show": lit(True), "color": _solid(DV.PRIMARY)}}],
         "selection": [{"properties": {"strictSingleSelect": lit(single), "singleSelect": lit(single), "selectAllCheckboxEnabled": lit(not single)}}],
     }
