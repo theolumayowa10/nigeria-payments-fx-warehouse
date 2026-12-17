@@ -5,7 +5,7 @@
     "x": 676,
     "y": 626.0,
     "z": 43000,
-    "width": 207.1,
+    "width": 175.9,
     "height": 25.0,
     "tabOrder": 43000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Headline CPI, 2024 = 100",
+                    "value": "Consumer prices (CPI)",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "11pt",

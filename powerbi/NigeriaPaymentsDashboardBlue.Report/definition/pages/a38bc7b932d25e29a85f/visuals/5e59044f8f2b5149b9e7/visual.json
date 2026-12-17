@@ -5,7 +5,7 @@
     "x": 257,
     "y": 74.4,
     "z": 31000,
-    "width": 422.4,
+    "width": 486.6,
     "height": 22.2,
     "tabOrder": 31000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Is Nigeria’s card and digital payments boom real, or is it inflation?",
+                    "value": "Is the boom in Nigeria’s card and digital payments real, or is it just higher prices?",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "10pt",

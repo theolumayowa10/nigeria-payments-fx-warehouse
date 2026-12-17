@@ -5,7 +5,7 @@
     "x": 276,
     "y": 626.0,
     "z": 41000,
-    "width": 186.7,
+    "width": 232.3,
     "height": 25.0,
     "tabOrder": 41000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Real size of a payment",
+                    "value": "Average payment, 2024 prices",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "11pt",

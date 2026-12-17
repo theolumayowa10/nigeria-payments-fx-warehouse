@@ -5,7 +5,7 @@
     "x": 257,
     "y": 32.6,
     "z": 30000,
-    "width": 239.5,
+    "width": 375.8,
     "height": 41.8,
     "tabOrder": 30000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Growth overview",
+                    "value": "Payments growth vs inflation",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "20pt",

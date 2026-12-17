@@ -5,7 +5,7 @@
     "x": 276,
     "y": 648.7,
     "z": 42000,
-    "width": 320,
+    "width": 215.1,
     "height": 20.1,
     "tabOrder": 42000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Average ticket, 2024 prices. Cheque (≈₦1.2m) left out.",
+                    "value": "By channel. Cheque (≈₦1.2m) left out.",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "8.5pt",

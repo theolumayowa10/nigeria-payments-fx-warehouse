@@ -5,7 +5,7 @@
     "x": 784,
     "y": 270.0,
     "z": 37000,
-    "width": 181.5,
+    "width": 141.6,
     "height": 25.0,
     "tabOrder": 37000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Where the value went",
+                    "value": "Value by channel",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "11pt",
