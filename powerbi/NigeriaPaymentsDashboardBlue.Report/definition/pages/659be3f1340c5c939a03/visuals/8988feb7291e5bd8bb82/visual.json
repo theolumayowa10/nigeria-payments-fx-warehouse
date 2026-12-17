@@ -3,9 +3,9 @@
   "name": "8988feb7291e5bd8bb82",
   "position": {
     "x": 31,
-    "y": 124.4,
+    "y": 121.4,
     "z": 21000,
-    "width": 592.8,
+    "width": 637.7,
     "height": 22.2,
     "tabOrder": 21000
   },
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "10pt",
-                      "color": "#A3B5D9"
+                      "color": "#5F6B7A"
                     }
                   }
                 ],

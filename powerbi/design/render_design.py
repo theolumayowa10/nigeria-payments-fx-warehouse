@@ -4,8 +4,6 @@ Dev tool, not needed to open the report. Needs pandas, plus vega, vega-lite and 
     npm install --prefix /tmp/vega vega@5 vega-lite@5 vega-embed@6
     python powerbi/design/render_design.py --node-modules /tmp/vega/node_modules
     node powerbi/design/render_design.js    # screenshots bg_*.png, mockup_*.png and layout.json into this folder
-Segoe UI (Power BI's font) is not on Linux. For a mockup that looks like Desktop, pass --font-dir with Microsoft's
-open-source Selawik (its Segoe UI fallback, same metrics): npm pack @fontsource/selawik, untar, --font-dir package/files.
 The same Vega-Lite specs (powerbi/deneb_v3.py) drive the Deneb visuals, so the mockup is what Power BI shows.
 """
 import argparse, json, sys
@@ -14,7 +12,6 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import pandas as pd, deneb_v3 as S
 ap = argparse.ArgumentParser(); ap.add_argument('--node-modules', default='/tmp/vega/node_modules'); ap.add_argument('--out', default=str(HERE / 'build')); ap.add_argument('--theme', default='blue', choices=['green', 'blue'])
-ap.add_argument('--font-dir', default=None, help='folder with Selawik woff2 files (npm pack @fontsource/selawik), used as a Segoe UI stand-in')
 A = ap.parse_args(); OUT = Path(A.out) / A.theme; OUT.mkdir(parents=True, exist_ok=True); S.set_theme(A.theme)
 X = str(HERE.parents[1] / 'exports' / 'powerbi') + '/'
 p = pd.read_csv(X+'fact_payments.csv'); d = pd.read_csv(X+'dim_date.csv'); c = pd.read_csv(X+'dim_channel.csv')
@@ -94,7 +91,7 @@ def row(y, h, ws, items):
     return out
 def kpis(pre, lead, rest):
     y, h, hw = 156, 128, 440
-    out = f'<div class="card lead" style="left:{M}px;top:{y}px;width:{hw}px;height:{h}px"><div class="ch" style="left:22px;right:22px;top:12px;bottom:8px"><div id="{pre}{lead}" style="width:100%;height:100%"></div></div></div>'
+    out = f'<div class="card" style="left:{M}px;top:{y}px;width:{hw}px;height:{h}px"><div class="ch" style="left:22px;right:22px;top:12px;bottom:8px"><div id="{pre}{lead}" style="width:100%;height:100%"></div></div></div>'
     x0 = M + hw + GAP; sw = W - M - x0; cw = sw / len(rest)
     out += f'<div class="card" style="left:{x0}px;top:{y}px;width:{sw}px;height:{h}px">'
     for i, k in enumerate(rest):
@@ -107,9 +104,9 @@ SLICERS = [('s_year', 'Year in focus', 110, f'<div class="dd"><span>2025</span>{
            ('s_chan', 'Channels', 170, f'<div class="dd"><span>All</span>{CHEV}</div>'),
            ('s_months', 'Trend window', 260, '<div class="rng"><span class="db">1/1/2021</span><span class="db">3/1/2026</span></div>')]
 def top(active, title, sub):
-    tabs, x = '', 264
+    tabs, x = '', 252
     for i, t in enumerate(['Growth', 'Channels']):
-        tabs += f'<div class="nav{" on" if i == active else ""}" style="left:{x}px;width:108px"><span>{t}</span></div>'; x += 108 + 10
+        tabs += f'<div class="nav{" on" if i == active else ""}" style="left:{x}px;width:96px"><span>{t}</span></div>'; x += 96
     sl, x = '', W - M
     for id_, lab, w, mock in reversed(SLICERS):
         x -= w
@@ -138,31 +135,27 @@ p2 = top(1, 'Nigerians are moving from web transfers to POS and mobile',
     row(*R3, [('d2', 'Mobile payments got smaller in real terms', 'Average payment, 2024 prices. Cheque (about ₦1.2m) left out.'),
               ('e2', 'Prices have kept rising since 2021', 'Headline CPI, 2024 = 100 (NBS, rebased)'),
               ('f2', 'The naira lost most of its value in 2023 and 2024', 'Naira per US dollar, CBN official window, monthly average')]) + FOOT
-ROOT = ':root{--ink:#0B0B45;--muted:#4A4F7A;--line:#C5C9E8;--page:#00008B;--card:#DADAF2;--mid:#A3B5D9;--acc:#F28C28}'
-FONT_FACE = ''.join(f'@font-face{{font-family:"Segoe UI";font-weight:{w};src:url("file://{Path(A.font_dir).resolve()}/selawik-latin-{w}-normal.woff2")}}'
-                    for w in (400, 600, 700)) if A.font_dir else ''
+ROOT = ':root{--ink:#1F2A37;--sub:#5F6B7A;--muted:#5F6B7A;--faint:#7D8896;--line:#E3E7EC;--acc:#007FFF;--page:#F4F6F8}'
 N = A.node_modules.rstrip('/') + '/'
 html = f'''<!doctype html><html><head><meta charset="utf-8">
 <script src="file://{N}vega/build/vega.min.js"></script><script src="file://{N}vega-lite/build/vega-lite.min.js"></script><script src="file://{N}vega-embed/build/vega-embed.min.js"></script>
 <style>
-{FONT_FACE}
 {ROOT}
-body{{margin:0;background:#101060;font-family:"Segoe UI",Selawik,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}}
+body{{margin:0;background:#E9ECF0;font-family:"Segoe UI",Selawik,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}}
 .page{{position:relative;width:1440px;height:960px;overflow:hidden;margin-bottom:20px;background:var(--page)}}
-.abs{{position:absolute}} h1{{font-size:24px;font-weight:600;margin:0;color:#fff}} .sub{{font-size:13px;color:var(--mid);margin-top:6px}}
-.bar{{position:absolute;left:0;top:0;width:1440px;height:72px;border-bottom:1px solid rgba(163,181,217,.35);box-sizing:border-box}}
-.brand{{position:absolute;left:32px;top:25px;font-size:16px;font-weight:600;color:#fff}}
-.nav{{position:absolute;top:19px;height:34px;box-sizing:border-box;border-radius:4px;border:1px solid var(--mid);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--card)}}
-.nav.on{{background:var(--acc);border-color:var(--acc);color:var(--ink)}}
-.fl{{position:absolute;top:8px;font-size:11px;color:var(--mid)}}
+.abs{{position:absolute}} h1{{font-size:22px;font-weight:600;margin:0}} .sub{{font-size:13px;color:var(--sub);margin-top:6px}}
+.bar{{position:absolute;left:0;top:0;width:1440px;height:72px;background:#fff;border-bottom:1px solid var(--line);box-sizing:border-box}}
+.brand{{position:absolute;left:32px;top:26px;font-size:15px;font-weight:600}}
+.nav{{position:absolute;top:0;height:72px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:13.5px;color:var(--muted)}}
+.nav.on{{color:var(--ink);font-weight:600;border-bottom:2px solid var(--acc)}}
+.fl{{position:absolute;top:8px;font-size:11px;color:var(--muted)}}
 .fs{{position:absolute;top:27px;height:36px}}
-.dd{{height:30px;box-sizing:border-box;background:var(--card);border-radius:3px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:12.5px}}
-.rng{{display:flex;gap:8px}} .db{{flex:1;height:30px;box-sizing:border-box;background:var(--card);border-radius:3px;font-size:12px;display:flex;align-items:center;padding-left:8px}}
-.card{{position:absolute;box-sizing:border-box;background:var(--card);border-radius:6px}}
-.card.lead{{border-left:5px solid var(--acc)}}
+.dd{{height:30px;box-sizing:border-box;border:1px solid #CDD3DA;background:#fff;border-radius:2px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:12.5px}}
+.rng{{display:flex;gap:8px}} .db{{flex:1;height:30px;box-sizing:border-box;border:1px solid #CDD3DA;background:#fff;border-radius:2px;font-size:12px;display:flex;align-items:center;padding-left:8px}}
+.card{{position:absolute;box-sizing:border-box;background:#fff;border:1px solid var(--line);border-radius:6px}}
 .ch{{position:absolute}} .vr{{position:absolute;top:18px;bottom:18px;width:1px;background:var(--line)}}
 .ct{{position:absolute;left:18px;right:18px;top:16px;font-size:14px;font-weight:600}} .cs{{position:absolute;left:18px;right:18px;top:38px;font-size:12px;color:var(--muted)}}
-.foot{{position:absolute;left:32px;top:932px;font-size:11px;color:var(--mid);display:flex;gap:6px}} .foot.r{{left:auto;right:32px}}
+.foot{{position:absolute;left:32px;top:932px;font-size:11px;color:var(--faint);display:flex;gap:6px}} .foot.r{{left:auto;right:32px}}
 .btn{{color:var(--acc)}}
 </style></head><body>
 ''' + ''.join(f'<div class="page" id="pg{i}">{body}</div>' for i, body in [(1, p1), (2, p2)]) + '''
