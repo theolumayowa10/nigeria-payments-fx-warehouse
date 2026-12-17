@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "f3dd2ea92cfd5c7d91af",
   "position": {
-    "x": 101,
-    "y": 55.3,
+    "x": 31,
+    "y": 23.0,
     "z": 14000,
-    "width": 126.5,
-    "height": 26.4,
+    "width": 188.8,
+    "height": 25.0,
     "tabOrder": 14000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "NG Payments",
+                    "value": "Nigeria Payments & FX",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "12pt",
-                      "color": "#0B1B33"
+                      "fontSize": "11pt",
+                      "color": "#1F2A37"
                     }
                   }
                 ],

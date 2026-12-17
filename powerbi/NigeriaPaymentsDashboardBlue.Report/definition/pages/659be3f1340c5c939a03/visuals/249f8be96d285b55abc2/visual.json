@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "249f8be96d285b55abc2",
   "position": {
-    "x": 276,
-    "y": 270.0,
+    "x": 909.5,
+    "y": 929.8,
     "z": 35000,
-    "width": 243.4,
-    "height": 25.0,
+    "width": 280.8,
+    "height": 19.4,
     "tabOrder": 35000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Share of payments by channel",
+                    "value": "23 warehouse checks passed, 4 warnings shown",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "11pt",
-                      "color": "#0B1B33"
+                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontSize": "8pt",
+                      "color": "#7D8896"
                     }
                   }
                 ],

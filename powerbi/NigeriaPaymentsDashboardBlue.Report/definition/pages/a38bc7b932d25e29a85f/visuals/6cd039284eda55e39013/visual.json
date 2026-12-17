@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "6cd039284eda55e39013",
   "position": {
-    "x": 96,
-    "y": 875.5,
+    "x": 50,
+    "y": 646.2,
     "z": 28000,
-    "width": 123.8,
-    "height": 21.5,
+    "width": 277.5,
+    "height": 23.6,
     "tabOrder": 28000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Mayowa Oluyole",
+                    "value": "Prices and volume did the multiplying",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "9.5pt",
-                      "color": "#0B1B33"
+                      "fontSize": "10.5pt",
+                      "color": "#1F2A37"
                     }
                   }
                 ],

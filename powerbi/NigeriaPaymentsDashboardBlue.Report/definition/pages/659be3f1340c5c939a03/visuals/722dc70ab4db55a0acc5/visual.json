@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "722dc70ab4db55a0acc5",
   "position": {
-    "x": 1130,
-    "y": 270.0,
+    "x": 1324,
+    "y": 929.8,
     "z": 39000,
-    "width": 127.8,
-    "height": 25.0,
+    "width": 107,
+    "height": 19.4,
     "tabOrder": 39000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Channel shifts",
+                    "value": "Code on GitHub",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "11pt",
-                      "color": "#0B1B33"
+                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontSize": "8pt",
+                      "color": "#007FFF"
                     }
                   }
                 ],

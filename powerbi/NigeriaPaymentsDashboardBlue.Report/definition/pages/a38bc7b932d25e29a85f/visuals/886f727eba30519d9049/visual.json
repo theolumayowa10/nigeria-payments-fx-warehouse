@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "886f727eba30519d9049",
   "position": {
-    "x": 81,
-    "y": 252.7,
+    "x": 1147,
+    "y": 5.8,
     "z": 19000,
-    "width": 152.2,
-    "height": 20.1,
+    "width": 97.5,
+    "height": 19.4,
     "tabOrder": 19000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "CBN and NBS data only",
+                    "value": "Trend window",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
-                      "fontSize": "8.5pt",
-                      "color": "#52637A"
+                      "fontSize": "8pt",
+                      "color": "#5F6B7A"
                     }
                   }
                 ],

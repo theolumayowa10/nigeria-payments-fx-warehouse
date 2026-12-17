@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "c741793bc5085275b132",
   "position": {
-    "x": 1126,
-    "y": 38.1,
+    "x": 31,
+    "y": 929.8,
     "z": 34000,
-    "width": 110.3,
-    "height": 17.3,
+    "width": 769.2,
+    "height": 19.4,
     "tabOrder": 34000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "TREND WINDOW",
+                    "value": "Source: Central Bank of Nigeria; National Bureau of Statistics. Monthly, Jan 2021 to Mar 2026. Core channels: Web, Mobile, POS, ATM, Cheque.",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "8pt",
-                      "color": "#9AAAC0"
+                      "color": "#7D8896"
                     }
                   }
                 ],

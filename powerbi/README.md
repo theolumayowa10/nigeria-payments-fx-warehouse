@@ -18,16 +18,16 @@ JSON, so every measure, relationship and visual is reviewable in git. It is gene
 3. Click **Refresh**. Check: the first tile on *Growth* reads **₦3,062.0tn**.
 
 Or regenerate with your own path: `python powerbi/build_pbip.py --csv-folder "D:\work\repo\exports\powerbi"`.
-In Desktop, Ctrl+click the sidebar items to switch pages (plain click in the Service).
+In Desktop, Ctrl+click the page tabs in the top bar to switch pages (plain click in the Service).
 
 ## Slicers and hover
 
-- **Year in focus** (2022 to 2025, default 2025): every tile, list, donut, scorecard and chart header follows it, and
+- **Year in focus** (2022 to 2025, default 2025): every tile, list, bar chart, scorecard and chart header follows it, and
   the trend charts shade that year. **Channels** (core channels): filters every visual; single-channel tiles such as
   *POS payments* keep their channel. **Trend window** (month range): zooms the monthly charts; tiles stay on full years.
   The three slicers are synced across both pages.
 - Hover any line or area for a tooltip on the nearest month (nominal, real, change vs a year earlier, price level, or
-  every channel's share); hover a bar, donut slice, scorecard row or multiplier for its details.
+  every channel's share); hover a bar, scorecard row or multiplier for its details.
 
 ## Pages
 
@@ -38,11 +38,11 @@ In Desktop, Ctrl+click the sidebar items to switch pages (plain click in the Ser
 
 ## How it is built
 
-- **Design layer + Deneb.** The page chrome (background, glass cards, sidebar, titles) is one image per page,
+- **Design layer + Deneb.** The page chrome (flat cards, top bar, tab underline) is one image per page,
   `design/bg_*.png`, rendered from HTML by `design/render_design.py` and `render_design.js`. Every number and chart is
   a transparent Deneb visual placed in its card slot (`design/layout.json`). The Vega-Lite specs live in
   [`deneb_v3.py`](deneb_v3.py) and drive both the browser mockup and Power BI, so the mockup is what Desktop shows.
-- **All text in Power BI's own fonts.** The background carries shapes and icons only. Titles, card headers and sidebar
+- **All text in Power BI's own fonts.** The background carries shapes only. Titles, card headers, tabs and footer
   text are native text boxes in Segoe UI and Segoe UI Semibold (positions measured from the design into
   `layout.json` under `texts`), so they render with Desktop's fonts and can be edited there. Deneb text uses Segoe UI,
   and the theme sets Segoe UI Semibold for titles and DIN for card callouts.
@@ -64,7 +64,7 @@ In Desktop, Ctrl+click the sidebar items to switch pages (plain click in the Ser
 - **Deneb instead of native visuals.** Native visuals cannot do in-chart headers, callouts, icon lists or a log-scale
   multiplier chain; Deneb gives full Vega-Lite control while staying a certified visual.
 - **Native slicers over the designed header instead of Deneb buttons.** They filter the model for real, sync across
-  pages and keep the Power BI filter pane honest; the background only draws their glass panels.
+  pages and keep the Power BI filter pane honest.
 - **Tooltips on a nearest-month rule instead of on the line itself.** The whole plot is the hover target, so users get
   the reading without aiming at a 2px line.
 - **A designed background instead of dozens of shapes.** One image keeps the layout pixel-exact and the file light;

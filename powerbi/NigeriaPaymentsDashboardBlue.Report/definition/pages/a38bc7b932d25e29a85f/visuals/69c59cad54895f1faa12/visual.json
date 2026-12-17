@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "69c59cad54895f1faa12",
   "position": {
-    "x": 784,
-    "y": 270.0,
+    "x": 1181.4,
+    "y": 929.8,
     "z": 37000,
-    "width": 181.5,
-    "height": 25.0,
+    "width": 151.5,
+    "height": 19.4,
     "tabOrder": 37000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Where the value went",
+                    "value": "Built by Mayowa Oluyole",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "11pt",
-                      "color": "#0B1B33"
+                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontSize": "8pt",
+                      "color": "#7D8896"
                     }
                   }
                 ],

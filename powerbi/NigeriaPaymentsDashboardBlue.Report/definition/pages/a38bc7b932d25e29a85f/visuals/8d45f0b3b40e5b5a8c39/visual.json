@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "8d45f0b3b40e5b5a8c39",
   "position": {
-    "x": 987.2,
-    "y": 273.75,
+    "x": 1314.9,
+    "y": 929.8,
     "z": 38000,
-    "width": 89.8,
-    "height": 18.5,
+    "width": 27.2,
+    "height": 19.4,
     "tabOrder": 38000
   },
   "visual": {
@@ -19,15 +19,15 @@
               {
                 "textRuns": [
                   {
-                    "value": "Year in focus",
+                    "value": "·",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "8pt",
-                      "color": "#33465F"
+                      "color": "#7D8896"
                     }
                   }
                 ],
-                "horizontalTextAlignment": "center"
+                "horizontalTextAlignment": "left"
               }
             ]
           }

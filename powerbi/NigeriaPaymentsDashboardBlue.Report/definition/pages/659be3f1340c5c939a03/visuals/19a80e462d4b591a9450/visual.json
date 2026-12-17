@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "19a80e462d4b591a9450",
   "position": {
-    "x": 628.1,
-    "y": 273.75,
+    "x": 1172.2,
+    "y": 929.8,
     "z": 36000,
-    "width": 102.9,
-    "height": 18.5,
+    "width": 27.2,
+    "height": 19.4,
     "tabOrder": 36000
   },
   "visual": {
@@ -19,15 +19,15 @@
               {
                 "textRuns": [
                   {
-                    "value": "Monthly · count",
+                    "value": "·",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "8pt",
-                      "color": "#33465F"
+                      "color": "#7D8896"
                     }
                   }
                 ],
-                "horizontalTextAlignment": "center"
+                "horizontalTextAlignment": "left"
               }
             ]
           }

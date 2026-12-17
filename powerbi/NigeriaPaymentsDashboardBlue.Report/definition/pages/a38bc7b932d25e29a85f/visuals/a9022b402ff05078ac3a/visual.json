@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "a9022b402ff05078ac3a",
   "position": {
-    "x": 784,
-    "y": 38.1,
+    "x": 1002,
+    "y": 646.2,
     "z": 32000,
-    "width": 106.4,
-    "height": 17.3,
+    "width": 269.3,
+    "height": 23.6,
     "tabOrder": 32000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "YEAR IN FOCUS",
+                    "value": "Real growth turned negative in 2025",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "8pt",
-                      "color": "#9AAAC0"
+                      "fontSize": "10.5pt",
+                      "color": "#1F2A37"
                     }
                   }
                 ],
