@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "ef3e9073b2f75468b61e",
   "position": {
-    "x": 1138,
-    "y": 336.6,
+    "x": 96,
+    "y": 865.1,
     "z": 27000,
-    "width": 144.8,
-    "height": 20.8,
+    "width": 57.3,
+    "height": 17.3,
     "tabOrder": 27000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Year in focus vs 2021",
+                    "value": "Built by",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
-                      "fontSize": "9pt",
-                      "color": "#5F6B7A"
+                      "fontSize": "8pt",
+                      "color": "#6B7C93"
                     }
                   }
                 ],

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "7792042637755b2aa716",
   "position": {
-    "x": 50,
-    "y": 314.2,
+    "x": 61,
+    "y": 693.6,
     "z": 22000,
-    "width": 337.7,
-    "height": 23.6,
+    "width": 102,
+    "height": 22.9,
     "tabOrder": 22000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "POS and mobile took share from web transfers",
+                    "value": "Data quality",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "10.5pt",
-                      "color": "#1F2A37"
+                      "fontSize": "10pt",
+                      "color": "#0B1B33"
                     }
                   }
                 ],

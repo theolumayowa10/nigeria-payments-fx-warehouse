@@ -544,7 +544,7 @@ FIELDS = {
 PAGES = [("growth", "Growth", "pg1", "bg_growth"), ("channels", "Channels", "pg2", "bg_channels")]
 OFF = [{"properties": {"show": lit(False)}}]
 REPORTS = {"blue": NAME + "Blue"}
-OUTSPACE = {"blue": "#F4F6F8"}
+OUTSPACE = {"blue": "#E3EFFC"}
 
 
 def deneb_visual(slot, specs):

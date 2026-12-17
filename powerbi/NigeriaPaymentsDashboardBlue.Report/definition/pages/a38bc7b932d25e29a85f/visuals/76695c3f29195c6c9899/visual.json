@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "76695c3f29195c6c9899",
   "position": {
-    "x": 1138,
-    "y": 314.2,
+    "x": 56,
+    "y": 873.5,
     "z": 26000,
-    "width": 198.5,
-    "height": 23.6,
+    "width": 32,
+    "height": 26.0,
     "tabOrder": 26000
   },
   "visual": {
@@ -19,15 +19,15 @@
               {
                 "textRuns": [
                   {
-                    "value": "What changed since 2021",
+                    "value": "M",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "10.5pt",
-                      "color": "#1F2A37"
+                      "fontSize": "12pt",
+                      "color": "#0062CC"
                     }
                   }
                 ],
-                "horizontalTextAlignment": "left"
+                "horizontalTextAlignment": "center"
               }
             ]
           }
