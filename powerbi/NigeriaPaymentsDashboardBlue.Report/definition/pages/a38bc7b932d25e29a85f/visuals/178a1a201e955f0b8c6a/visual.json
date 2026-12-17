@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "178a1a201e955f0b8c6a",
   "position": {
-    "x": 184,
-    "y": 799.6,
+    "x": 826,
+    "y": 336.6,
     "z": 25000,
-    "width": 29,
+    "width": 232.1,
     "height": 20.8,
     "tabOrder": 25000
   },
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "›",
+                    "value": "Value by channel in the year in focus",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "9pt",
-                      "color": "#FFFFFF"
+                      "color": "#5F6B7A"
                     }
                   }
                 ],

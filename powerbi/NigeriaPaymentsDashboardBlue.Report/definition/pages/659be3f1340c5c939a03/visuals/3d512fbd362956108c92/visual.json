@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "3d512fbd362956108c92",
   "position": {
-    "x": 96,
-    "y": 891.1,
+    "x": 50,
+    "y": 668.6,
     "z": 29000,
-    "width": 130.2,
-    "height": 17.3,
+    "width": 379,
+    "height": 20.8,
     "tabOrder": 29000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Python · SQL · Power BI",
+                    "value": "Average payment, 2024 prices. Cheque (about ₦1.2m) left out.",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
-                      "fontSize": "8pt",
-                      "color": "#6B7C93"
+                      "fontSize": "9pt",
+                      "color": "#5F6B7A"
                     }
                   }
                 ],

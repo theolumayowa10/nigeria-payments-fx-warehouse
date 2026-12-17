@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "8988feb7291e5bd8bb82",
   "position": {
-    "x": 81,
-    "y": 319.7,
+    "x": 31,
+    "y": 121.4,
     "z": 21000,
-    "width": 141,
-    "height": 36.2,
+    "width": 637.7,
+    "height": 22.2,
     "tabOrder": 21000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Core: Web, Mobile, POS, ATM, Cheque",
+                    "value": "Where payments happen, how that mix has shifted, and what each payment is worth in 2024 prices.",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
-                      "fontSize": "8.5pt",
-                      "color": "#52637A"
+                      "fontSize": "10pt",
+                      "color": "#5F6B7A"
                     }
                   }
                 ],

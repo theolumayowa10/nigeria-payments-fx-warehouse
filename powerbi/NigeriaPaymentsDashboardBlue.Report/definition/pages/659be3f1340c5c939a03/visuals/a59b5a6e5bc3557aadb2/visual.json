@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "a59b5a6e5bc3557aadb2",
   "position": {
-    "x": 101,
-    "y": 77.3,
+    "x": 275.9,
+    "y": 25.3,
     "z": 15000,
-    "width": 108.7,
-    "height": 19.4,
+    "width": 70.2,
+    "height": 22.9,
     "tabOrder": 15000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "& FX warehouse",
+                    "value": "Growth",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
-                      "fontSize": "8pt",
-                      "color": "#6B7C93"
+                      "fontSize": "10pt",
+                      "color": "#5F6B7A"
                     }
                   }
                 ],

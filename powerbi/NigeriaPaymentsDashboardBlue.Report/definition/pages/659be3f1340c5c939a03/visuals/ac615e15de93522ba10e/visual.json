@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "ac615e15de93522ba10e",
   "position": {
-    "x": 81,
-    "y": 278.7,
+    "x": 31,
+    "y": 87.6,
     "z": 20000,
-    "width": 141,
-    "height": 36.2,
+    "width": 657.4,
+    "height": 34.8,
     "tabOrder": 20000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Monthly, Jan 2021 to Mar 2026",
+                    "value": "Nigerians are moving from web transfers to POS and mobile",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
-                      "fontSize": "8.5pt",
-                      "color": "#52637A"
+                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+                      "fontSize": "16.5pt",
+                      "color": "#1F2A37"
                     }
                   }
                 ],

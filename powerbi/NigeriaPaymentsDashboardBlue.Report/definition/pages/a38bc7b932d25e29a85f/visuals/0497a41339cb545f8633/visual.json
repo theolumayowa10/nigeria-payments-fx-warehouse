@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "0497a41339cb545f8633",
   "position": {
-    "x": 257,
-    "y": 32.6,
+    "x": 546,
+    "y": 646.2,
     "z": 30000,
-    "width": 239.5,
-    "height": 41.8,
+    "width": 173.3,
+    "height": 23.6,
     "tabOrder": 30000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Growth overview",
+                    "value": "How each channel did",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "20pt",
-                      "color": "#0B1B33"
+                      "fontSize": "10.5pt",
+                      "color": "#1F2A37"
                     }
                   }
                 ],

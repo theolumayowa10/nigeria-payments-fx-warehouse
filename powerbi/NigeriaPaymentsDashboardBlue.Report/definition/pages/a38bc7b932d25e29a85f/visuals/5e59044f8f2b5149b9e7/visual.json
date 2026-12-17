@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "5e59044f8f2b5149b9e7",
   "position": {
-    "x": 257,
-    "y": 74.4,
+    "x": 546,
+    "y": 668.6,
     "z": 31000,
-    "width": 422.4,
-    "height": 22.2,
+    "width": 315.1,
+    "height": 20.8,
     "tabOrder": 31000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Is Nigeria’s card and digital payments boom real, or is it inflation?",
+                    "value": "Year in focus: value, and change vs the year before",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
-                      "fontSize": "10pt",
-                      "color": "#52637A"
+                      "fontSize": "9pt",
+                      "color": "#5F6B7A"
                     }
                   }
                 ],
