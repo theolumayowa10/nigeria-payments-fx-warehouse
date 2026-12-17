@@ -6,7 +6,7 @@ Interactivity: line and area charts carry a nearest-month hover rule with a tool
 table rows highlight on hover and carry tooltips. Labels that name a year read the field `y` (the year picked
 in the "Year in focus" slicer), so nothing on the page is hard-coded to 2025."""
 
-FONT = "Segoe UI, Inter, Helvetica Neue, Arial, sans-serif"
+FONT = "Segoe UI"   # Power BI's own font; weight 600 is drawn with Segoe UI Semibold
 CHANNELS = ["WEB", "MOBILE", "POS", "ATM", "CHEQUE"]
 CH_LABEL = {"WEB": "Web transfers", "MOBILE": "Mobile app", "POS": "POS", "ATM": "ATM", "CHEQUE": "Cheque"}
 GOOD, BAD = "#17945F", "#E04F5F"
@@ -161,7 +161,7 @@ def header(value_expr, delta_unit="pct", tone="up_good", note_expr="''", legend=
             {"calculate": f"length(datum._hv) * 13.6 + 12 + {hx}", "as": "_x1"},
             {"calculate": "datum._x1 + (length(datum._hd) > 0 ? length(datum._hd) * 7 + 12 : 0)", "as": "_x2"}]
     sub = [
-        {"mark": {"type": "text", "x": hx, "y": y, "align": "left", "baseline": "middle", "fontSize": 24, "fontWeight": 700, "color": INK},
+        {"mark": {"type": "text", "x": hx, "y": y, "align": "left", "baseline": "middle", "fontSize": 24, "fontWeight": 600, "color": INK},
          "encoding": {"text": {"field": "_hv"}}},
         {"mark": {"type": "text", "y": y + 1, "align": "left", "baseline": "middle", "fontSize": 12, "fontWeight": 600, "color": _delta_color("hd", tone)},
          "encoding": {"x": X("_x1"), "text": {"field": "_hd"}}},
@@ -189,7 +189,7 @@ def kpi_tile(label_expr, icon, tint, value_expr, cmp_expr=f"'vs ' + {PY}", unit=
         {"mark": {"type": "point", "filled": True, "shape": "circle", "size": 2000, "color": bg, "x": 40, "y": 46}},
         {"mark": {"type": "point", "filled": False, "shape": ICON[icon], "size": 330, "stroke": fg, "strokeWidth": 1.8, "x": 40, "y": 46, "strokeCap": "round", "strokeJoin": "round"}},
         {"mark": {"type": "text", "x": 76, "y": 34, "align": "left", "baseline": "middle", "fontSize": 11.5, "color": MUTED}, "encoding": {"text": {"field": "_l"}}},
-        {"mark": {"type": "text", "x": 76, "y": 60, "align": "left", "baseline": "middle", "fontSize": 22, "fontWeight": 700, "color": INK},
+        {"mark": {"type": "text", "x": 76, "y": 60, "align": "left", "baseline": "middle", "fontSize": 22, "fontWeight": 600, "color": INK},
          "encoding": {"text": {"field": "_v"}}},
         {"mark": {"type": "text", "x": 76, "y": 96, "align": "left", "baseline": "middle", "fontSize": 11.5, "fontWeight": 600, "color": _delta_color("d", tone)},
          "encoding": {"text": {"field": "_d"}}},
@@ -258,7 +258,7 @@ def donut(center_expr, note_expr, value_fmt, prev_fmt):
          "mark": {"type": "arc", "innerRadius": 50, "outerRadius": 72, "padAngle": 0.02, "cornerRadius": 4, "x": cx, "y": cy, "stroke": "white", "strokeWidth": 0},
          "encoding": {"theta": {"field": "v", "type": "quantitative", "stack": True}, "order": {"field": "_o"},
                       "color": {"field": "channel", "scale": _ch_scale()}, "opacity": op, "tooltip": tip}},
-        _first({"mark": {"type": "text", "x": cx, "y": {"expr": "height / 2 - 7"}, "fontSize": 15, "fontWeight": 700, "baseline": "middle"},
+        _first({"mark": {"type": "text", "x": cx, "y": {"expr": "height / 2 - 7"}, "fontSize": 15, "fontWeight": 600, "baseline": "middle"},
                 "encoding": {"text": {"field": "_c"}}, "transform": [{"calculate": center_expr, "as": "_c"}]}),
         _first({"mark": {"type": "text", "x": cx, "y": {"expr": "height / 2 + 12"}, "fontSize": 10.5, "color": MUTED, "baseline": "middle"},
                 "encoding": {"text": {"field": "_c"}}, "transform": [{"calculate": note_expr, "as": "_c"}]}),
@@ -296,7 +296,7 @@ def icon_list(row_h=52, start=8):
          "encoding": {"y": Y, "text": {"field": "title"}}},
         {"mark": {"type": "text", "x": 50, "align": "left", "baseline": "middle", "fontSize": 11, "color": MUTED, "yOffset": 9},
          "encoding": {"y": Y, "text": {"field": "sub"}}},
-        {"mark": {"type": "text", "x": {"expr": "width - 2"}, "align": "right", "baseline": "middle", "fontSize": 13, "fontWeight": 700},
+        {"mark": {"type": "text", "x": {"expr": "width - 2"}, "align": "right", "baseline": "middle", "fontSize": 13, "fontWeight": 600},
          "encoding": {"y": Y, "text": {"field": "val"}, "color": {"field": "_tc", "scale": None}}},
     ]}
 
@@ -319,15 +319,15 @@ def multipliers():
         _first({"mark": {"type": "rect", "x": 0, "x2": {"expr": "width"}, "y": 0, "y2": 102, "cornerRadius": 14, "fill": grad}}),
         _first({"mark": {"type": "text", "x": 18, "y": 22, "align": "left", "baseline": "middle", "fontSize": 11, "color": "white", "opacity": 0.85},
                 "encoding": {"text": {"field": "_h"}}, "transform": [{"calculate": "'Core value, ' + datum.y + ' vs 2021'", "as": "_h"}]}),
-        _first({"mark": {"type": "text", "x": 18, "y": 56, "align": "left", "baseline": "middle", "fontSize": 32, "fontWeight": 700, "color": "white"},
+        _first({"mark": {"type": "text", "x": 18, "y": 56, "align": "left", "baseline": "middle", "fontSize": 32, "fontWeight": 600, "color": "white"},
                 "encoding": {"text": {"field": "_n"}}, "transform": [{"calculate": "format(datum.n, '.2f') + 'x'", "as": "_n"}]}),
         _first({"mark": {"type": "text", "x": 18, "y": 86, "align": "left", "baseline": "middle", "fontSize": 11, "color": "white", "opacity": 0.85},
                 "encoding": W("in nominal naira")}),
-        _first({"mark": {"type": "text", "x": {"expr": "width - 14"}, "y": 36, "align": "right", "baseline": "middle", "fontSize": 18, "fontWeight": 700, "color": "white"},
+        _first({"mark": {"type": "text", "x": {"expr": "width - 14"}, "y": 36, "align": "right", "baseline": "middle", "fontSize": 18, "fontWeight": 600, "color": "white"},
                 "encoding": {"text": {"field": "_r"}}, "transform": [{"calculate": "format(datum.r, '.2f') + 'x'", "as": "_r"}]}),
         _first({"mark": {"type": "text", "x": {"expr": "width - 14"}, "y": 54, "align": "right", "baseline": "middle", "fontSize": 10.5, "color": "white", "opacity": 0.85},
                 "encoding": W("after inflation")}),
-        _first({"mark": {"type": "text", "x": {"expr": "width - 14"}, "y": 76, "align": "right", "baseline": "middle", "fontSize": 18, "fontWeight": 700, "color": "white"},
+        _first({"mark": {"type": "text", "x": {"expr": "width - 14"}, "y": 76, "align": "right", "baseline": "middle", "fontSize": 18, "fontWeight": 600, "color": "white"},
                 "encoding": {"text": {"field": "_u"}}, "transform": [{"calculate": "format(datum.u, '.2f') + 'x'", "as": "_u"}]}),
         _first({"mark": {"type": "text", "x": {"expr": "width - 14"}, "y": 94, "align": "right", "baseline": "middle", "fontSize": 10.5, "color": "white", "opacity": 0.85},
                 "encoding": W("in US dollars")}),
@@ -397,7 +397,7 @@ def yoy_bars():
             {"calculate": _signed_pct("g"), "as": "_tg"},
             {"calculate": "toNumber(substring(datum.m, 0, 4)) == datum.y", "as": "_sel"}]
     return {"padding": {"left": 0, "right": 4, "top": 2, "bottom": 0}, "transform": prep, "layer": [
-        _first({"mark": {"type": "text", "x": 0, "y": 14, "align": "left", "baseline": "middle", "fontSize": 24, "fontWeight": 700},
+        _first({"mark": {"type": "text", "x": 0, "y": 14, "align": "left", "baseline": "middle", "fontSize": 24, "fontWeight": 600},
                 "encoding": {"text": {"field": "_t"}},
                 "transform": [{"calculate": "isValid(datum.hv) ? (datum.hv < 0 ? '−' : '+') + format(abs(datum.hv), '.1%') : '–'", "as": "_t"}]}),
         _first({"mark": {"type": "text", "y": 15, "align": "left", "baseline": "middle", "fontSize": 11, "color": MUTED},

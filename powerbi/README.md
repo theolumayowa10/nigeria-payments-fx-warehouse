@@ -42,6 +42,10 @@ In Desktop, Ctrl+click the sidebar items to switch pages (plain click in the Ser
   `design/bg_*.png`, rendered from HTML by `design/render_design.py` and `render_design.js`. Every number and chart is
   a transparent Deneb visual placed in its card slot (`design/layout.json`). The Vega-Lite specs live in
   [`deneb_v3.py`](deneb_v3.py) and drive both the browser mockup and Power BI, so the mockup is what Desktop shows.
+- **All text in Power BI's own fonts.** The background carries shapes and icons only. Titles, card headers and sidebar
+  text are native text boxes in Segoe UI and Segoe UI Semibold (positions measured from the design into
+  `layout.json` under `texts`), so they render with Desktop's fonts and can be edited there. Deneb text uses Segoe UI,
+  and the theme sets Segoe UI Semibold for titles and DIN for card callouts.
 - **One disconnected year table, read by `[Sel Year]`.** Tile and header measures in `_Measures` (folder *Report*)
   compute the year in focus (CY) and the year before (PY) with `REMOVEFILTERS(dim_date)`, so the trend window cannot
   turn a full-year number into a part-year one. YoY measures return blank, not -100%, when a side is blank.

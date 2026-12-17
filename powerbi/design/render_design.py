@@ -144,7 +144,7 @@ body{{margin:0;background:var(--out);font-family:"Segoe UI",Inter,sans-serif;col
  radial-gradient(600px 400px at 60% 55%,var(--glow),transparent 70%),linear-gradient(140deg,var(--bg1) 0%,var(--bg2) 45%,var(--bg3) 100%)}}
 .waves{{position:absolute;inset:0;pointer-events:none}}
 .frame{{position:absolute;left:14px;top:14px;right:14px;bottom:14px;border-radius:28px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.75);box-shadow:0 20px 60px rgba(var(--sh),.10);backdrop-filter:blur(6px)}}
-.abs{{position:absolute}} h1{{font-size:27px;font-weight:700;margin:0;letter-spacing:-.4px}} .sub{{font-size:13px;color:var(--sub);margin-top:6px}}
+.abs{{position:absolute}} h1{{font-size:27px;font-weight:600;margin:0;letter-spacing:-.4px}} .sub{{font-size:13px;color:var(--sub);margin-top:6px}}
 .card{{position:absolute;box-sizing:border-box;background:rgba(255,255,255,.66);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);border-radius:18px;
  box-shadow:0 10px 28px rgba(var(--sh),.07),inset 0 1px 0 rgba(255,255,255,.7)}}
 .ch{{position:absolute}} .ct{{position:absolute;left:20px;top:18px;font-size:15px;font-weight:600}} .cs{{position:absolute;left:20px;top:40px;font-size:11.5px;color:var(--muted)}}
@@ -158,7 +158,7 @@ body{{margin:0;background:var(--out);font-family:"Segoe UI",Inter,sans-serif;col
 .sl{{position:relative;margin:9px 10px 0;height:4px;border-radius:2px;background:var(--acc)}} .sl b{{position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--acc);box-sizing:border-box;margin:0 -7px}}
 .side{{position:absolute;left:30px;top:30px;width:202px;bottom:30px;border-radius:22px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.9);backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(var(--sh),.06)}}
 .logo{{display:flex;gap:11px;align-items:center;margin:26px 0 0 22px}} .mark{{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--g1),var(--g2));display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(var(--acc-rgb),.3)}}
-.lt{{font-size:16px;font-weight:700;letter-spacing:-.2px}} .ls{{font-size:11px;color:var(--muted);margin-top:1px}}
+.lt{{font-size:16px;font-weight:600;letter-spacing:-.2px}} .ls{{font-size:11px;color:var(--muted);margin-top:1px}}
 .navs{{margin:30px 12px 0}} .nav{{display:flex;gap:12px;align-items:center;font-size:13.5px;color:var(--nav);padding:11px 14px;border-radius:12px;margin-bottom:4px}} .nav svg{{color:var(--sub)}}
 .nav.on{{background:rgba(var(--acc-rgb),.11);color:var(--acc-d);font-weight:600}} .nav.on svg{{color:var(--acc)}}
 .sec{{font-size:10px;letter-spacing:.8px;color:var(--sec);font-weight:600;margin:26px 0 8px 26px}}
@@ -167,7 +167,7 @@ body{{margin:0;background:var(--out);font-family:"Segoe UI",Inter,sans-serif;col
 .dqi{{width:34px;height:34px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center}} .dqt{{font-size:13.5px;font-weight:600;margin-top:10px}}
 .dqs{{font-size:11px;color:var(--sub);line-height:1.45;margin-top:5px}} .btn{{margin-top:12px;background:var(--btn);color:#fff;font-size:12px;font-weight:600;border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between}}
 .me{{position:absolute;left:14px;right:14px;bottom:16px;display:flex;gap:9px;align-items:center;border-radius:14px;background:rgba(255,255,255,.6);padding:9px 11px}}
-.av{{flex:none;width:32px;height:32px;border-radius:50%;background:var(--av);color:var(--acc-d);font-weight:700;display:flex;align-items:center;justify-content:center}} .mb{{font-size:9.5px;color:var(--muted)}} .mt{{font-size:12.5px;white-space:nowrap;font-weight:600}} .ms{{font-size:9.5px;white-space:nowrap;color:var(--muted)}}
+.av{{flex:none;width:32px;height:32px;border-radius:50%;background:var(--av);color:var(--acc-d);font-weight:600;display:flex;align-items:center;justify-content:center}} .mb{{font-size:9.5px;color:var(--muted)}} .mt{{font-size:12.5px;white-space:nowrap;font-weight:600}} .ms{{font-size:9.5px;white-space:nowrap;color:var(--muted)}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><filter id="bl"><feGaussianBlur stdDeviation="18"/></filter></defs></svg>
 ''' + ''.join(f'''<div class="page" id="pg{i}"><svg class="waves" viewBox="0 0 1440 960"><g filter="url(#bl)" fill="none" stroke="white" stroke-opacity=".55">
@@ -179,5 +179,7 @@ Promise.all(Object.entries(specs).map(([k, s]) => vegaEmbed('#' + k, s, {actions
  .then(() => setTimeout(() => document.body.dataset.done = 1, 600));
 </script></body></html>'''
 (OUT / 'mockup.html').write_text(html, encoding='utf-8')
-(OUT / 'background.html').write_text(html.replace('</style>', '.ch,.fs{visibility:hidden}</style>'), encoding='utf-8')
+# The background keeps shapes and icons only: every word on the page is a native Power BI text box (Segoe UI),
+# placed by build_pbip.py from the 'texts' that render_design.js measures in mockup.html.
+(OUT / 'background.html').write_text(html.replace('</style>', '.ch,.fs{visibility:hidden} .page *{-webkit-text-fill-color:transparent}</style>'), encoding='utf-8')
 print('wrote', OUT)

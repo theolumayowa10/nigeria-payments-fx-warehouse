@@ -14,6 +14,18 @@
   "background": "#FFFFFF",
   "tableAccent": "#007FFF",
   "textClasses": {
+    "callout": {
+      "fontFace": "DIN",
+      "color": "#0B1B33"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0B1B33"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0B1B33"
+    },
     "label": {
       "fontFace": "Segoe UI",
       "color": "#0B1B33"
