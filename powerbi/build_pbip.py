@@ -626,6 +626,35 @@ def button(link):
     }
 
 
+# Power BI's own fonts, as Desktop writes them when you pick one in the font menu.
+PBI_FONT = {"regular": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+            "semibold": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"}
+
+
+def textbox_visual(t):
+    """A native text box for one piece of page text measured from the design (see design/render_design.js)."""
+    size = max(8, round(t["size"] * 0.75 * 2) / 2)   # CSS px -> pt; 8pt is the smallest size worth reading
+    style = {"fontFamily": PBI_FONT["semibold" if t["weight"] >= 600 else "regular"], "fontSize": f"{size:g}pt", "color": t["color"]}
+    return {
+        "visualType": "textbox",
+        "objects": {"general": [{"properties": {"paragraphs": [
+            {"textRuns": [{"value": t["text"], "textStyle": style}], "horizontalTextAlignment": t["align"]}]}}]},
+        "visualContainerObjects": {"background": OFF, "border": OFF, "title": OFF, "dropShadow": OFF, "visualHeader": OFF,
+                                   "padding": [{"properties": {k: lit(0) for k in ("top", "bottom", "left", "right")}}]},
+        "drillFilterOtherVisuals": True,
+    }
+
+
+def textbox_box(t):
+    """Box for a text box: a little wider and taller than the measured text, since Segoe UI sets wider than the
+    browser font the design is measured in, and a text box adds line spacing."""
+    x, y, w, h = t["box"]
+    if t["align"] == "center":
+        return [x, y + (h - t["size"] * 1.5) / 2, w, round(t["size"] * 1.5 + 2, 1)]
+    lines = t["lines"]
+    return [round(x - 1, 1), round(y - t["size"] * 0.2, 1), round(w + (8 if lines > 1 else 24), 1), round(lines * t["size"] * 1.4 + 4, 1)]
+
+
 def page_visuals(key, slot_page, layout, specs):
     out = []
 
@@ -644,6 +673,8 @@ def page_visuals(key, slot_page, layout, specs):
             add(slot, box, deneb_visual(slot, specs))
         elif slot in SLICERS:
             add(slot, box, slicer_visual(slot))
+    for i, t in enumerate(layout[slot_page].get("texts", [])):
+        add(f"text{i}", textbox_box(t), textbox_visual(t))
     for i, (pkey, _, _, _) in enumerate(PAGES):
         add(f"nav{i}", layout[slot_page][f"nav{i}"], button({"type": lit("PageNavigation"), "navigationSection": lit(vid("page", pkey + "-v3"))}))
     add("github", layout[slot_page]["btn"], button({"type": lit("WebUrl"), "webUrl": lit(GITHUB)}))
@@ -653,7 +684,10 @@ def page_visuals(key, slot_page, layout, specs):
 def theme_json():
     return {"name": "NGPay", "dataColors": DV.CH_COLOR + [DV.SECOND, DV.BAD, "#17945F"],
             "foreground": DV.INK, "background": "#FFFFFF", "tableAccent": DV.PRIMARY,
-            "textClasses": {"label": {"fontFace": "Segoe UI", "color": DV.INK}}}
+            "textClasses": {"callout": {"fontFace": "DIN", "color": DV.INK},
+                            "title": {"fontFace": "Segoe UI Semibold", "color": DV.INK},
+                            "header": {"fontFace": "Segoe UI Semibold", "color": DV.INK},
+                            "label": {"fontFace": "Segoe UI", "color": DV.INK}}}
 
 
 def write_report(root: Path, theme: str = "blue") -> None:

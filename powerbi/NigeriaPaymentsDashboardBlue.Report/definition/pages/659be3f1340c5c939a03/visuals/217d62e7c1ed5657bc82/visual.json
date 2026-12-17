@@ -100,7 +100,7 @@
             "jsonConfig": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\n \"font\": \"Segoe UI, Inter, Helvetica Neue, Arial, sans-serif\",\n \"background\": null,\n \"view\": {\n  \"stroke\": null\n },\n \"axis\": {\n  \"labelColor\": \"#6B7C93\",\n  \"labelFontSize\": 10.5,\n  \"domain\": false,\n  \"ticks\": false,\n  \"gridColor\": \"#E7EEF7\",\n  \"title\": null,\n  \"labelPadding\": 6\n },\n \"axisX\": {\n  \"grid\": false,\n  \"domain\": true,\n  \"domainColor\": \"#E7EEF7\"\n },\n \"axisY\": {\n  \"labelAlign\": \"left\",\n  \"labelBaseline\": \"bottom\",\n  \"labelPadding\": 0,\n  \"tickSize\": 0,\n  \"labelOffset\": -2,\n  \"labelFontSize\": 10\n },\n \"legend\": {\n  \"disable\": true\n },\n \"text\": {\n  \"font\": \"Segoe UI, Inter, Helvetica Neue, Arial, sans-serif\",\n  \"color\": \"#0B1B33\"\n }\n}'"
+                  "Value": "'{\n \"font\": \"Segoe UI\",\n \"background\": null,\n \"view\": {\n  \"stroke\": null\n },\n \"axis\": {\n  \"labelColor\": \"#6B7C93\",\n  \"labelFontSize\": 10.5,\n  \"domain\": false,\n  \"ticks\": false,\n  \"gridColor\": \"#E7EEF7\",\n  \"title\": null,\n  \"labelPadding\": 6\n },\n \"axisX\": {\n  \"grid\": false,\n  \"domain\": true,\n  \"domainColor\": \"#E7EEF7\"\n },\n \"axisY\": {\n  \"labelAlign\": \"left\",\n  \"labelBaseline\": \"bottom\",\n  \"labelPadding\": 0,\n  \"tickSize\": 0,\n  \"labelOffset\": -2,\n  \"labelFontSize\": 10\n },\n \"legend\": {\n  \"disable\": true\n },\n \"text\": {\n  \"font\": \"Segoe UI\",\n  \"color\": \"#0B1B33\"\n }\n}'"
                 }
               }
             },
