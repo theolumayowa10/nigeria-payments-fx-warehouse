@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "3230507231fe5e99a5b1",
   "position": {
-    "x": 1060,
-    "y": 656.0,
+    "x": 1066,
+    "y": 686.7,
     "z": 44000,
-    "width": 219.4,
-    "height": 25.0,
+    "width": 329.5,
+    "height": 20.1,
     "tabOrder": 44000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Real growth vs a year earlier",
+                    "value": "Each month vs the same month a year before, in 2024 prices",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "11pt",
-                      "color": "#0B1B33"
+                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontSize": "8.5pt",
+                      "color": "#6B7C93"
                     }
                   }
                 ],

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "4d17dc6a92da5bb08535",
   "position": {
-    "x": 923,
-    "y": 659.25,
+    "x": 1066,
+    "y": 664.0,
     "z": 43000,
-    "width": 84,
-    "height": 18.5,
+    "width": 219.4,
+    "height": 25.0,
     "tabOrder": 43000
   },
   "visual": {
@@ -19,15 +19,15 @@
               {
                 "textRuns": [
                   {
-                    "value": "Year in focus",
+                    "value": "Real growth vs a year earlier",
                     "textStyle": {
-                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
-                      "fontSize": "8pt",
-                      "color": "#33465F"
+                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+                      "fontSize": "11pt",
+                      "color": "#0B1B33"
                     }
                   }
                 ],
-                "horizontalTextAlignment": "center"
+                "horizontalTextAlignment": "left"
               }
             ]
           }
