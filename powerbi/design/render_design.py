@@ -89,9 +89,15 @@ def card(id_, x, y, w, h, title=None, sub=None, pill=None, pad=20, top=None):
         head = f'<div class="ct">{title}</div>' + (f'<div class="cs">{sub}</div>' if sub else '') + (f'<span class="pill">{pill}</span>' if pill else '')
     t = top if top is not None else (66 if sub else 50) if title else pad
     return f'<div class="card" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">{head}<div class="ch" style="left:{pad}px;right:{pad}px;top:{t}px;bottom:{pad - 4}px"><div id="{id_}" style="width:100%;height:100%"></div></div></div>'
-def tiles(pre):
-    w = (W0 - 4*GAP)/5
-    return ''.join(f'<div class="card" style="left:{MX + i*(w+GAP):.1f}px;top:116px;width:{w:.1f}px;height:122px"><div class="ch" style="left:0;right:0;top:4px;bottom:4px"><div id="{pre}{i}" style="width:100%;height:100%"></div></div></div>' for i in range(5))
+def tiles(pre, lead=1, lead_w=360):
+    """The headline tile (slot lead) comes first and wide; the other four share the rest of the row."""
+    w = (W0 - lead_w - 4*GAP)/4
+    order, out, x = [lead] + [i for i in range(5) if i != lead], '', MX
+    for i in order:
+        ww = lead_w if i == lead else w
+        out += f'<div class="card" style="left:{x:.1f}px;top:116px;width:{ww:.1f}px;height:122px"><div class="ch" style="left:0;right:0;top:4px;bottom:4px"><div id="{pre}{i}" style="width:100%;height:100%"></div></div></div>'
+        x += ww + GAP
+    return out
 def row(y, h, ws, items):
     out, x = '', MX
     for w, it in zip(ws, items):
@@ -121,11 +127,11 @@ def head(title, sub):
         x -= 10
     return f'''<div class="abs" style="left:{MX + 2}px;top:38px"><h1>{title}</h1><div class="sub">{sub}</div></div>{out}'''
 p1 = side(0) + head('Payments growth vs inflation', 'Is the boom in Nigeria’s card and digital payments real, or is it just higher prices?') + tiles('k1') + \
-    row(254, 340, [492, 330, 298], [('a1', 'Payments value: nominal vs real', None, 'Monthly · ₦ trillion'), ('b1', 'Value by channel', None, 'Year in focus'), ('c1', 'Biggest changes', None, 'Since 2021')]) + \
-    row(610, 318, [384, 368, 368], [('d1', 'Why value grew since 2021', None), ('e1', 'Channel performance', None, 'Year in focus'), ('f1', 'Real growth vs a year earlier', 'Each month vs the same month a year before, in 2024 prices')])
+    row(254, 370, [564, 290, 266], [('a1', 'Payments value: nominal vs real', None, 'Monthly · ₦ trillion'), ('b1', 'Value by channel', None, 'Year in focus'), ('c1', 'Biggest changes', None, 'Since 2021')]) + \
+    row(640, 288, [384, 368, 368], [('d1', 'Why value grew since 2021', None), ('e1', 'Channel performance', None, 'Year in focus'), ('f1', 'Real growth vs a year earlier', 'Each month vs the same month a year before, in 2024 prices')])
 p2 = side(1) + head('Where Nigerians pay', 'How payments split across channels, and what each payment is really worth.') + tiles('k2') + \
-    row(254, 340, [492, 330, 298], [('a2', 'Share of payments by channel', None, 'Monthly · count'), ('b2', 'Payment count by channel', None, 'Year in focus'), ('c2', 'Share gained or lost', None, 'Since 2021')]) + \
-    row(610, 318, [384, 368, 368], [('d2', 'Average payment, 2024 prices', 'By channel. Cheque (≈₦1.2m) left out.'), ('e2', 'Consumer prices (CPI)', 'Headline index, 2024 = 100. NBS, rebased'), ('f2', 'Exchange rate (₦ per US$)', 'CBN official window, monthly average')])
+    row(254, 370, [564, 290, 266], [('a2', 'Share of payments by channel', None, 'Monthly · count'), ('b2', 'Payments by channel', None, 'Year in focus'), ('c2', 'Share gained or lost', None, 'Since 2021')]) + \
+    row(640, 288, [384, 368, 368], [('d2', 'Average payment, 2024 prices', 'By channel. Cheque (≈₦1.2m) left out.'), ('e2', 'Consumer prices (CPI)', 'Headline index, 2024 = 100. NBS, rebased'), ('f2', 'Exchange rate (₦ per US$)', 'CBN official window, monthly average')])
 THEME_CSS = {
     'green': dict(ink='#14302C', sub='#5E7472', muted='#76888A', nav='#3E5654', line='#E3ECEB', acc='#0D9488', **{'acc-d': '#0B6F66', 'acc-rgb': '13,148,136'},
                   sh='31,84,80', g1='#0B7D73', g2='#3FBFB0', sec='#A0AFAF', icon='#8FA2A1', soft='#DDF3F0', btn='#0D7F75', av='#CDEDE8', out='#cfdedd',
