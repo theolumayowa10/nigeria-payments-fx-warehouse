@@ -33,8 +33,8 @@ In Desktop, Ctrl+click the sidebar items to switch pages (plain click in the Ser
 
 | Page | Question it answers | Visuals |
 |---|---|---|
-| Growth | Is the payments boom real, or inflation? | 5 KPI tiles vs the year before; monthly nominal vs real value; value by channel; key signals since 2021; what multiplied value (volume x real ticket x prices, then ÷ naira per $); channel scorecard; monthly real growth vs a year earlier |
-| Channels | Where do Nigerians pay, and what is each payment worth? | 5 KPI tiles; monthly share of payments by channel; payments by channel; channel shifts; real average ticket by channel; headline CPI; naira per US dollar |
+| Payments growth vs inflation | Is the boom in card and digital payments real, or just higher prices? | 5 KPI tiles vs the year before; monthly nominal vs real value; value by channel; key signals since 2021; what multiplied value (volume x real ticket x prices, then ÷ naira per $); channel scorecard; monthly real growth vs a year earlier |
+| Where Nigerians pay | How do payments split across channels, and what is each payment really worth? | 5 KPI tiles; monthly share of payments by channel; payments by channel; channel shifts; real average ticket by channel; headline CPI; naira per US dollar |
 
 ## How it is built
 
