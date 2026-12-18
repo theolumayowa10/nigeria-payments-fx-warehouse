@@ -102,7 +102,7 @@ committed; `fetch` downloads them and `exports/powerbi/manifest.json` records th
 | 4. SQL analysis: YoY, rolling, channel share, real and USD views | [step4_analysis.md](step4_analysis.md) |
 | 5. Python decomposition into volume, inflation and FX effects | [step5_decomposition.md](step5_decomposition.md) |
 | 6. Findings, ERD, Power BI export | [data_model.md](data_model.md), [findings.md](findings.md), [exports/powerbi](../exports/powerbi/README.md) |
-| 7. Power BI report | [powerbi/](../powerbi/README.md): 2 Deneb pages (growth, channels) with year, channel and month slicers and hover tooltips |
+| 7. Power BI report | [powerbi/](../powerbi/README.md): 2 Deneb pages (Payments growth vs inflation, Where Nigerians pay) with year, channel and month slicers and hover tooltips |
 
 Each write-up explains the choices made and why each beats the alternative.
 

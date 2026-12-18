@@ -53,16 +53,16 @@ erDiagram
   expects a contiguous daily date table. The measures also blank YoY when the two sides have different month counts,
   so Jan to Mar 2026 is compared with Jan to Mar 2025, never with all of 2025.
 
-## Suggested pages
+## Report pages
 
-1. **Overview:** cards for Core Value on each basis (2021 vs 2025); line of Core Value by `month_start` with the
-   basis slicer.
-2. **Channel mix:** 100% stacked area of `[Value Share]` and `[Volume Share]` by month and `channel_code`.
-3. **Decomposition:** stacked bar of `volume_log`, `real_ticket_log`, `inflation_log` by `period` from
-   `decomposition_total`, with `nominal_log` as a marker; table of the multipliers.
-4. **Context:** `[CPI Headline (2024=100)]` and `[NGN per USD (avg)]` as two separate line charts (never one chart
-   with two axes).
-5. **Data quality:** the `data_quality` table, filtered to `status = fail`.
+The finished report has two pages. See [`powerbi/README.md`](../../powerbi/README.md) for what each visual shows.
+
+1. **Payments growth vs inflation:** is the boom in card and digital payments real, or just higher prices?
+
+   ![Payments growth vs inflation page](../../docs/img/dashboard/page1-growth.png)
+2. **Where Nigerians pay:** how payments split across channels, and what each payment is really worth.
+
+   ![Where Nigerians pay page](../../docs/img/dashboard/page2-channels.png)
 
 Source attribution required on every page: *Central Bank of Nigeria; National Bureau of Statistics. Derived data,
 not an official series.*
