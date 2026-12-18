@@ -20,13 +20,13 @@ A two-page Power BI report built on the warehouse, with year, channel and month-
 tooltips. Screenshots are taken in Power BI Desktop with the year slicer on 2025.
 [How it is built and how to open it](powerbi/README.md).
 
-**Growth overview:** is the payments boom real, or is it inflation?
+**Payments growth vs inflation:** is the boom in card and digital payments real, or just higher prices?
 
-![Growth overview page](docs/img/dashboard/growth_blue.png)
+![Payments growth vs inflation page](docs/img/dashboard/page1-growth.png)
 
-**Channel mix:** where Nigerians pay, and how much each payment is really worth.
+**Where Nigerians pay:** how payments split across channels, and what each payment is really worth.
 
-![Channel mix page](docs/img/dashboard/channels_blue.png)
+![Where Nigerians pay page](docs/img/dashboard/page2-channels.png)
 
 ## What the answer rests on
 
